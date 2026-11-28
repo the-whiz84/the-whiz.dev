@@ -86,6 +86,7 @@ export const profile = {
 export const navItems: NavItem[] = [
   { label: 'Overview', href: '/' },
   { label: '/now', href: '/now' },
+  { label: '/books', href: '/books' },
   { label: '/colophon', href: '/colophon' },
 ];
 
@@ -98,6 +99,7 @@ export const socials: SocialLink[] = [
 export const commandItems: CommandItem[] = [
   { id: 'home', label: 'Go to Overview', hint: '/', kind: 'route', value: '/' },
   { id: 'now', label: 'Go to /now', hint: '/now', kind: 'route', value: '/now' },
+  { id: 'books', label: 'Go to /books', hint: '/books', kind: 'route', value: '/books' },
   { id: 'colophon', label: 'Go to /colophon', hint: '/colophon', kind: 'route', value: '/colophon' },
   { id: 'privacy', label: 'Go to /privacy', hint: '/privacy', kind: 'route', value: '/privacy' },
   {
@@ -326,6 +328,30 @@ export const colophonEntries: SpecEntry[] = [
     label: 'Navigation',
     detail:
       'Press ⌘K (or Ctrl+K) anywhere on the site for instant route jumping, theme switching, and direct email sending.',
+  },
+];
+
+export const booksEntries: SpecEntry[] = [
+  {
+    label: 'The Series',
+    detail:
+      'Practical Systems Field Guides: hands-on Linux operations books where every command runs on a live lab server before it goes into print, and every file ships in a public companion repository.',
+  },
+  {
+    label: 'Book 1',
+    detail:
+      'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. In final production for Kindle and 6×9 paperback. Companion labs, source archive, and errata: ',
+    link: { href: '/shdc', text: 'the-whiz.dev/shdc', suffix: '.' },
+  },
+  {
+    label: 'Book 2 · Planned',
+    detail:
+      'Hardening Linux Servers: A Field Guide. Host-level defense on Ubuntu LTS: SSH certificates, nftables policy, AppArmor, systemd sandboxing, sysctl tuning, auditd, and CIS-aligned audit scripts.',
+  },
+  {
+    label: 'Book 3 · Planned',
+    detail:
+      'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrics and log pipelines, multi-node Proxmox homelab operations, automated disaster-recovery testing, and incident postmortems.',
   },
 ];
 

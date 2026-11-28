@@ -1,0 +1,13 @@
+---
+import SpecSheetPage from '../components/SpecSheetPage.astro';
+import { booksEntries, profile } from '../data/site';
+---
+
+<SpecSheetPage
+  title={`/books — ${profile.name} (${profile.handle})`}
+  description="Practical Systems Field Guides by Radu Chiriac: tested Linux operations books with public companion lab repositories."
+  canonicalPath="/books"
+  heading="/books"
+  subtitle="Practical Systems Field Guides · Tested labs in every book"
+  entries={booksEntries}
+/>
