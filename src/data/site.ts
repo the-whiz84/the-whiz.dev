@@ -288,6 +288,12 @@ export const nowMeta = {
         'Preparing for AWS Certified DevOps Engineer – Professional alongside practical infrastructure automation and disciplined AI-assisted engineering workflows.',
     },
     {
+      label: 'Publishing',
+      detail:
+        'Taking Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, through final production for Kindle and paperback, and preparing its tested companion lab repository for public release. Readers can find the labs and errata at ',
+      link: { href: '/shdc', text: 'the-whiz.dev/shdc', suffix: '.' },
+    },
+    {
       label: 'Off-Hours',
       detail:
         'Linux tinkering, refining local editor and terminal tooling (Zed, Ghostty), and diving into deep videogames.',
@@ -320,6 +326,48 @@ export const colophonEntries: SpecEntry[] = [
     label: 'Navigation',
     detail:
       'Press ⌘K (or Ctrl+K) anywhere on the site for instant route jumping, theme switching, and direct email sending.',
+  },
+];
+
+const shdcRepoUrl = 'https://github.com/the-whiz84/self-hosting-docker-compose-labs';
+
+export const shdcEntries: SpecEntry[] = [
+  {
+    label: 'The Book',
+    detail:
+      'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, in final production for Kindle and 6×9 paperback.',
+  },
+  {
+    label: 'Lab Repository',
+    detail:
+      'Every Docker Compose file, systemd unit, configuration file, and verification script from Chapters 1 through 11, tagged v1.0 to match the first edition: ',
+    link: { href: shdcRepoUrl, text: 'self-hosting-docker-compose-labs', suffix: '.' },
+  },
+  {
+    label: 'Source Archive',
+    detail: 'For servers without Git, download the v1.0 release as a single ',
+    link: { href: `${shdcRepoUrl}/archive/refs/tags/v1.0.zip`, text: 'ZIP archive', suffix: '.' },
+  },
+  {
+    label: 'Clone',
+    detail:
+      'Same command as Chapter 1: git clone https://github.com/the-whiz84/self-hosting-docker-compose-labs.git ~/shdc-labs',
+  },
+  {
+    label: 'Tested On',
+    detail:
+      'Ubuntu 26.04.1 LTS, Docker Engine 29.10.1, Docker Compose v5.8.0, Traefik v3.7.19, Tailscale v1.104.7, Restic v0.20.0, PostgreSQL 18.7, and Valkey 9.2.0.',
+  },
+  {
+    label: 'Errata',
+    detail:
+      'No corrections published yet. Fixes land here and in the repository README. Found an error in the book or a lab? Email ',
+    link: { href: `mailto:${profile.email}`, text: profile.email, suffix: '.' },
+  },
+  {
+    label: 'License',
+    detail:
+      'Lab scripts, configuration files, and templates are MIT licensed. The book text and diagrams remain under copyright.',
   },
 ];
 
