@@ -44,6 +44,9 @@ const { title, description, canonicalPath, heading, subtitle, entries } = Astro.
                     entry.link && (
                       <><a
                         href={entry.link.href}
+                        {...(/^https?:\/\//.test(entry.link.href)
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
                         class="border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
                       >{entry.link.text}</a>{entry.link.suffix ?? ''}</>
                     )
