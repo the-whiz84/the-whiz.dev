@@ -70,9 +70,9 @@ export const profile = {
   domain: 'the-whiz.dev',
   role: 'HPC & Linux Infrastructure Engineer',
   lead: {
-    en: 'Keeping mission-critical automotive HPC infrastructure reliable from Romania. Fifteen years climbing from hardware diagnostics and Okta IAM to RHEL fleet automation, Puppet, MN4DCM monitoring, and AWS architecture.',
-    ro: 'Asigur din România funcționarea fiabilă a infrastructurii HPC critice pentru industria auto. Cincisprezece ani de evoluție, de la diagnoză hardware și Okta IAM la automatizarea flotelor RHEL, Puppet, monitorizare MN4DCM și arhitectură AWS.',
-    de: 'Zuverlässiger Betrieb geschäftskritischer HPC-Infrastruktur für die Automobilindustrie – von Rumänien aus. Fünfzehn Jahre Entwicklung von Hardware-Diagnose und Okta IAM bis hin zu RHEL-Flottenautomatisierung, Puppet, MN4DCM-Monitoring und AWS-Architektur.',
+    en: 'Keeping mission-critical HPC infrastructure reliable for a major German automaker, from Romania. Fifteen years climbing from a Level 1 call center through hardware diagnostics and Okta IAM to RHEL fleet automation with Puppet, Icinga monitoring, and AWS architecture.',
+    ro: 'Asigur din România funcționarea fiabilă a infrastructurii HPC critice pentru un mare producător auto german. Cincisprezece ani de evoluție, de la un call center de nivel 1, prin diagnoză hardware și Okta IAM, la automatizarea flotelor RHEL cu Puppet, monitorizare Icinga și arhitectură AWS.',
+    de: 'Zuverlässiger Betrieb geschäftskritischer HPC-Infrastruktur für einen großen deutschen Automobilhersteller – von Rumänien aus. Fünfzehn Jahre Entwicklung vom First-Level-Callcenter über Hardware-Diagnose und Okta IAM bis hin zu RHEL-Flottenautomatisierung mit Puppet, Icinga-Monitoring und AWS-Architektur.',
   },
   email: 'radu@the-whiz.dev',
   resumeUrl: { en: '/files/Resume.pdf', ro: '/files/CV.pdf', de: '/files/Lebenslauf.pdf' },
