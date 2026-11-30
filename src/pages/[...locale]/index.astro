@@ -68,7 +68,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
             {t.emailCta[locale]} {profile.email}
           </a>
           <a
-            href={profile.resumeUrl}
+            href={profile.resumeUrl[locale]}
             target="_blank"
             rel="noopener noreferrer"
             class="rounded-[3px] border border-[var(--rule)] bg-transparent px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"

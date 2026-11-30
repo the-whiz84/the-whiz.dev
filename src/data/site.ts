@@ -75,7 +75,7 @@ export const profile = {
     de: 'Zuverlässiger Betrieb geschäftskritischer HPC-Infrastruktur für die Automobilindustrie – von Rumänien aus. Fünfzehn Jahre Entwicklung von Hardware-Diagnose und Okta IAM bis hin zu RHEL-Flottenautomatisierung, Puppet, MN4DCM-Monitoring und AWS-Architektur.',
   },
   email: 'radu@the-whiz.dev',
-  resumeUrl: '/files/Resume.pdf',
+  resumeUrl: { en: '/files/Resume.pdf', ro: '/files/CV.pdf', de: '/files/Lebenslauf.pdf' },
   location: { en: 'Sibiu, Romania', ro: 'Sibiu, România', de: 'Sibiu (Hermannstadt), Rumänien' },
   locationUrl: 'https://maps.app.goo.gl/riqMDNYqAJRaxHdr9',
   timezone: BUCHAREST_TIMEZONE,

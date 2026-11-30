@@ -1,0 +1,357 @@
+"""Resume text per language. English is the source; Romanian and German translate it.
+
+Job titles, product names and certification names stay in English, as on the site.
+When the LinkedIn profile changes, update both locales here and rebuild.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+NBSP = " "
+YM = tuple[int, int]  # (year, month)
+
+
+@dataclass(frozen=True)
+class Job:
+    title: str
+    start: YM
+    end: YM | None  # None = current role; no duration is printed, so it never goes stale.
+    place: str | None
+    lines: list[str]
+    company: str = ""
+
+
+@dataclass(frozen=True)
+class Employer:
+    name: str
+    jobs: list[Job]
+
+
+@dataclass(frozen=True)
+class Labels:
+    contact: str
+    skills: str
+    languages: str
+    certifications: str
+    summary: str
+    experience: str
+    education: str
+    footer: str
+    present: str
+
+
+def months_between(start: YM, end: YM) -> int:
+    """Inclusive month count, as LinkedIn computes it (Jul 2023 - Jan 2026 = 31)."""
+    return (end[0] - start[0]) * 12 + end[1] - start[1] + 1
+
+
+@dataclass(frozen=True)
+class Resume:
+    lang: str
+    filename: str
+    pdf_title: str
+    labels: Labels
+    month_names: list[str]
+    name: str
+    headline: str
+    location: str
+    email: str
+    linkedin: str
+    skills: list[str]
+    languages: list[tuple[str, str]]
+    certifications: list[str]
+    summary: list[str]
+    employers: list[Employer]
+    education: list[tuple[str, str]]
+    year_words: tuple[str, str] = ("", "")
+    month_words: tuple[str, str] = ("", "")
+    joiner: str = " "
+
+    def month(self, ym: YM) -> str:
+        return f"{self.month_names[ym[1] - 1]} {ym[0]}"
+
+    def duration(self, months: int) -> str:
+        years, rest = divmod(months, 12)
+        parts = []
+        if years:
+            parts.append(f"{years} {self.year_words[0] if years == 1 else self.year_words[1]}")
+        if rest:
+            parts.append(f"{rest} {self.month_words[0] if rest == 1 else self.month_words[1]}")
+        return self.joiner.join(parts)
+
+    def period(self, start: YM, end: YM | None) -> str:
+        span = f"{self.month(start)}{NBSP}-{NBSP}{self.month(end) if end else self.labels.present}"
+        return span if end is None else f"{span} ({self.duration(months_between(start, end))})"
+
+    def total(self, employer: Employer) -> str:
+        starts = [j.start for j in employer.jobs]
+        ends = [j.end for j in employer.jobs if j.end]
+        return self.duration(months_between(min(starts), max(ends)))
+
+
+COMMON = dict(
+    name="Radu Chiriac",
+    headline="HPC Technical Engineer",
+    email="radu@the-whiz.dev",
+    linkedin="www.linkedin.com/in/radu-chiriac",
+    skills=["Linux", "High Performance Computing", "Python"],
+    certifications=[
+        "AWS Certified Solutions Architect – Associate",
+        "Decoding DevOps – From Basics to Advanced Projects with AI",
+        "100 Days of Code: The Complete Python Pro Bootcamp",
+    ],
+)
+
+# ---------------------------------------------------------------- English
+
+_en_automaker = "Supporting the server infrastructure for a German automaker on one of its most critical projects."
+_en_puppet = "Using Puppet for configuration management and automatic patching of RHEL 7.9 servers."
+_en_mn4dcm = "Monitoring the infrastructure using ManageNow for Datacenter Monitoring (MN4DCM) from Fujitsu."
+_en_migration = "Participating in a project to migrate existing remote locations to a more streamlined solution."
+
+EN = Resume(
+    lang="en-US",
+    filename="Resume.pdf",
+    pdf_title="Radu Chiriac - Resume",
+    labels=Labels(
+        contact="Contact",
+        skills="Top Skills",
+        languages="Languages",
+        certifications="Certifications",
+        summary="Summary",
+        experience="Experience",
+        education="Education",
+        footer="Page {page} of {total}",
+        present="Present",
+    ),
+    month_names=[
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+    ],
+    year_words=("year", "years"),
+    month_words=("month", "months"),
+    location="Sibiu, Romania",
+    languages=[
+        ("English", "Full Professional"),
+        ("Italian", "Limited Working"),
+        ("Romanian", "Native or Bilingual"),
+    ],
+    summary=[
+        "I have been working in the IT and Tech Support fields for over 15 years, starting from a Level 1 Call Center Agent up to my current position in High Performance Computing.",
+        "Out of a desire to continuously improve and acquire new skills, I have also learned Python Programming, Cloud Computing and DevOps.",
+        "I have also created a few websites for different Python projects during the 100 Days of Code course. See the Projects section on my LinkedIn profile or my GitHub for details.",
+    ],
+    employers=[
+        Employer("Bull", [Job("HPC Technical Engineer", (2026, 1), None, "Timișoara, Romania",
+            [f"- {_en_automaker}", f"- {_en_puppet}", f"- {_en_mn4dcm}", f"- {_en_migration}",
+             "- Migrated servers from RHEL 7.9 to 8.10 and monitoring tools from MN4DCM to Icinga."], company="Bull")]),
+        Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov, Romania",
+            ["- Eviden is an Atos business.", f"- {_en_automaker}", f"- {_en_puppet}", f"- {_en_mn4dcm}", f"- {_en_migration}"],
+            company="Eviden")]),
+        Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov, Romania",
+            [f"- {_en_automaker}",
+             "- Reviewing all the existing technical documentation and updating it according to the current requirements.",
+             f"- {_en_puppet}", f"- {_en_mn4dcm}"],
+            company="Atos IT Solutions and Services A/S")]),
+        Employer("CGS Romania", [
+            Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov, Romania", [
+                "Handling support tickets raised by admins that use an IDaaS to integrate their business needs with cloud applications.",
+                "This implies gathering all relevant data and logs, researching the root cause, finding a solution and applying it in the customer's tenant.",
+            ]),
+            Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov, Romania", [
+                "The position entails providing guidance and technical advice to the team, improving the quality of the service provided and escalating complex issues to Level 3 and above teams.",
+            ]),
+            Job("Technical Support Agent", (2014, 10), (2018, 4), "Bucharest, Romania", [
+                "Responsible for providing warranty and technical support for Lenovo's business customers based in the UK and Ireland.",
+                "Support is offered by phone, email and remote connection.",
+            ]),
+            Job("Back Office Employee", (2012, 8), (2014, 10), None, [
+                "- Performing eligibility checks for the employees of one of the USA's major telecom companies and processing orders for them;",
+                "- Customer support by email;",
+                "- Offering support to my colleagues when the Team Leader is busy or absent;",
+                "- Helping new hires settle into the work environment and procedures.",
+            ]),
+        ]),
+        Employer("Mediafax", [Job("Monitoring Editor", (2009, 8), (2010, 4), None,
+            ["Responsible for writing short reviews based on keywords that appeared in TV news, for the company's clients."],
+            company="Mediafax")]),
+    ],
+    education=[
+        ("Universitatea „Spiru Haret” din București",
+         f"International Relations and European Studies, International Relations and Affairs · (October{NBSP}2003{NBSP}-{NBSP}July{NBSP}2007)"),
+        ("Technical College „Gheorghe Cartianu”",
+         f"Baccalaureate, Mechanical Engineering Related Technologies/Technicians · (September{NBSP}1999{NBSP}-{NBSP}June{NBSP}2003)"),
+    ],
+    **COMMON,
+)
+
+# ---------------------------------------------------------------- Romanian
+
+_ro_automaker = "Suport pentru infrastructura de servere a unui producător auto german, în cadrul unuia dintre cele mai critice proiecte ale acestuia."
+_ro_puppet = "Utilizarea Puppet pentru managementul configurației și patching-ul automat al serverelor RHEL 7.9."
+_ro_mn4dcm = "Monitorizarea infrastructurii cu ManageNow for Datacenter Monitoring (MN4DCM) de la Fujitsu."
+_ro_migration = "Participare la un proiect de migrare a locațiilor la distanță existente către o soluție mai eficientă."
+
+RO = Resume(
+    lang="ro-RO",
+    filename="CV.pdf",
+    pdf_title="Radu Chiriac - CV",
+    labels=Labels(
+        contact="Contact",
+        skills="Competențe principale",
+        languages="Limbi",
+        certifications="Certificări",
+        summary="Rezumat",
+        experience="Experiență profesională",
+        education="Educație",
+        footer="Pagina {page} din {total}",
+        present="prezent",
+    ),
+    month_names=[
+        "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie",
+        "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie",
+    ],
+    year_words=("an", "ani"),
+    month_words=("lună", "luni"),
+    joiner=" și ",
+    location="Sibiu, România",
+    languages=[
+        ("Engleză", "avansat"),
+        ("Italiană", "intermediar"),
+        ("Română", "limbă maternă"),
+    ],
+    summary=[
+        "Lucrez de peste 15 ani în IT și suport tehnic, de la agent de call center de nivel 1 până la poziția actuală în High Performance Computing.",
+        "Din dorința de a mă perfecționa continuu și de a dobândi noi competențe, am învățat și programare în Python, Cloud Computing și DevOps.",
+        "În cadrul cursului 100 Days of Code am creat și câteva site-uri pentru diferite proiecte Python. Detalii în secțiunea Proiecte de pe LinkedIn sau pe GitHub.",
+    ],
+    employers=[
+        Employer("Bull", [Job("HPC Technical Engineer", (2026, 1), None, "Timișoara, România",
+            [f"- {_ro_automaker}", f"- {_ro_puppet}", f"- {_ro_mn4dcm}", f"- {_ro_migration}",
+             "- Migrarea serverelor de la RHEL 7.9 la 8.10 și a instrumentelor de monitorizare de la MN4DCM la Icinga."], company="Bull")]),
+        Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov, România",
+            ["- Eviden este o companie a grupului Atos.", f"- {_ro_automaker}", f"- {_ro_puppet}", f"- {_ro_mn4dcm}", f"- {_ro_migration}"],
+            company="Eviden")]),
+        Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov, România",
+            [f"- {_ro_automaker}",
+             "- Revizuirea întregii documentații tehnice existente și actualizarea ei conform cerințelor curente.",
+             f"- {_ro_puppet}", f"- {_ro_mn4dcm}"],
+            company="Atos IT Solutions and Services A/S")]),
+        Employer("CGS Romania", [
+            Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov, România", [
+                "Gestionarea tichetelor de suport deschise de administratori care folosesc un IDaaS pentru a-și integra nevoile de business cu aplicații cloud.",
+                "Activitatea presupune colectarea datelor și a logurilor relevante, investigarea cauzei principale, identificarea unei soluții și aplicarea ei în tenantul clientului.",
+            ]),
+            Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov, România", [
+                "Îndrumare și consultanță tehnică pentru echipă, îmbunătățirea calității serviciilor oferite și escaladarea problemelor complexe către echipele de nivel 3 și superioare.",
+            ]),
+            Job("Technical Support Agent", (2014, 10), (2018, 4), "București, România", [
+                "Garanție și suport tehnic pentru clienții business Lenovo din Regatul Unit și Irlanda.",
+                "Suportul este oferit prin telefon, e-mail și conexiune la distanță.",
+            ]),
+            Job("Back Office Employee", (2012, 8), (2014, 10), None, [
+                "- Verificarea eligibilității angajaților unei mari companii de telecomunicații din SUA și procesarea comenzilor acestora;",
+                "- Suport pentru clienți prin e-mail;",
+                "- Sprijin pentru colegi atunci când Team Leaderul este ocupat sau absent;",
+                "- Integrarea noilor angajați în mediul de lucru și familiarizarea lor cu procedurile.",
+            ]),
+        ]),
+        Employer("Mediafax", [Job("Monitoring Editor", (2009, 8), (2010, 4), None,
+            ["Realizarea de rezumate scurte pe baza cuvintelor-cheie apărute în știrile TV, pentru clienții companiei."],
+            company="Mediafax")]),
+    ],
+    education=[
+        ("Universitatea „Spiru Haret” din București",
+         f"Relații Internaționale și Studii Europene · (octombrie{NBSP}2003{NBSP}-{NBSP}iulie{NBSP}2007)"),
+        ("Colegiul Tehnic „Gheorghe Cartianu”",
+         f"Bacalaureat, profil tehnic - mecanică · (septembrie{NBSP}1999{NBSP}-{NBSP}iunie{NBSP}2003)"),
+    ],
+    **COMMON,
+)
+
+# ---------------------------------------------------------------- German
+
+_de_automaker = "Betreuung der Serverinfrastruktur eines deutschen Automobilherstellers für eines seiner kritischsten Projekte."
+_de_puppet = "Einsatz von Puppet für Konfigurationsmanagement und automatisiertes Patching von RHEL-7.9-Servern."
+_de_mn4dcm = "Überwachung der Infrastruktur mit ManageNow for Datacenter Monitoring (MN4DCM) von Fujitsu."
+_de_migration = "Mitarbeit an einem Projekt zur Migration bestehender Remote-Standorte auf eine schlankere Lösung."
+
+DE = Resume(
+    lang="de-DE",
+    filename="Lebenslauf.pdf",
+    pdf_title="Radu Chiriac - Lebenslauf",
+    labels=Labels(
+        contact="Kontakt",
+        skills="Kernkompetenzen",
+        languages="Sprachen",
+        certifications="Zertifizierungen",
+        summary="Profil",
+        experience="Berufserfahrung",
+        education="Ausbildung",
+        footer="Seite {page} von {total}",
+        present="heute",
+    ),
+    month_names=[
+        "Januar", "Februar", "März", "April", "Mai", "Juni",
+        "Juli", "August", "September", "Oktober", "November", "Dezember",
+    ],
+    year_words=("Jahr", "Jahre"),
+    month_words=("Monat", "Monate"),
+    joiner=", ",
+    location="Sibiu (Hermannstadt), Rumänien",
+    languages=[
+        ("Englisch", "verhandlungssicher"),
+        ("Italienisch", "gute Kenntnisse"),
+        ("Rumänisch", "Muttersprache"),
+    ],
+    summary=[
+        "Seit über 15 Jahren arbeite ich in der IT und im technischen Support – vom First-Level-Agenten im Callcenter bis zu meiner heutigen Position im High Performance Computing.",
+        "Aus dem Wunsch heraus, mich stetig weiterzuentwickeln und neue Fähigkeiten zu erwerben, habe ich mir außerdem Python-Programmierung, Cloud Computing und DevOps angeeignet.",
+        "Im Rahmen des Kurses „100 Days of Code“ habe ich zudem mehrere Websites für verschiedene Python-Projekte erstellt. Details finden Sie im Projektbereich meines LinkedIn-Profils oder auf GitHub.",
+    ],
+    employers=[
+        Employer("Bull", [Job("HPC Technical Engineer", (2026, 1), None, "Timișoara (Temeswar), Rumänien",
+            [f"- {_de_automaker}", f"- {_de_puppet}", f"- {_de_mn4dcm}", f"- {_de_migration}",
+             "- Migration der Server von RHEL 7.9 auf 8.10 sowie der Monitoring-Tools von MN4DCM auf Icinga."], company="Bull")]),
+        Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov (Kronstadt), Rumänien",
+            ["- Eviden ist ein Unternehmen der Atos-Gruppe.", f"- {_de_automaker}", f"- {_de_puppet}", f"- {_de_mn4dcm}", f"- {_de_migration}"],
+            company="Eviden")]),
+        Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov (Kronstadt), Rumänien",
+            [f"- {_de_automaker}",
+             "- Überprüfung der gesamten bestehenden technischen Dokumentation und Aktualisierung gemäß den aktuellen Anforderungen.",
+             f"- {_de_puppet}", f"- {_de_mn4dcm}"],
+            company="Atos IT Solutions and Services A/S")]),
+        Employer("CGS Romania", [
+            Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov (Kronstadt), Rumänien", [
+                "Bearbeitung von Support-Tickets von Administratoren, die eine IDaaS-Lösung nutzen, um ihre Geschäftsanforderungen mit Cloud-Anwendungen zu integrieren.",
+                "Dazu gehören das Sammeln relevanter Daten und Logs, die Ursachenanalyse sowie das Erarbeiten und Umsetzen einer Lösung im Tenant des Kunden.",
+            ]),
+            Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov (Kronstadt), Rumänien", [
+                "Fachliche Anleitung und technische Beratung des Teams, Verbesserung der Servicequalität und Eskalation komplexer Fälle an Level-3- und höhere Teams.",
+            ]),
+            Job("Technical Support Agent", (2014, 10), (2018, 4), "Bukarest, Rumänien", [
+                "Garantieabwicklung und technischer Support für Lenovo-Geschäftskunden in Großbritannien und Irland.",
+                "Der Support erfolgt per Telefon, E-Mail und Fernzugriff.",
+            ]),
+            Job("Back Office Employee", (2012, 8), (2014, 10), None, [
+                "- Berechtigungsprüfungen für Mitarbeitende eines großen US-Telekommunikationsunternehmens und Bearbeitung ihrer Bestellungen;",
+                "- Kundensupport per E-Mail;",
+                "- Unterstützung der Kolleginnen und Kollegen, wenn die Teamleitung ausgelastet oder abwesend ist;",
+                "- Einarbeitung neuer Mitarbeitender in Arbeitsumfeld und Abläufe.",
+            ]),
+        ]),
+        Employer("Mediafax", [Job("Monitoring Editor", (2009, 8), (2010, 4), None,
+            ["Erstellung kurzer Zusammenfassungen von TV-Nachrichten anhand von Schlüsselwörtern für die Kunden des Unternehmens."],
+            company="Mediafax")]),
+    ],
+    education=[
+        ("Universitatea „Spiru Haret“ din București",
+         f"Internationale Beziehungen und Europastudien · (Oktober{NBSP}2003{NBSP}-{NBSP}Juli{NBSP}2007)"),
+        ("Colegiul Tehnic „Gheorghe Cartianu“",
+         f"Bacalaureat (Abitur), Fachrichtung Maschinenbautechnik · (September{NBSP}1999{NBSP}-{NBSP}Juni{NBSP}2003)"),
+    ],
+    **COMMON,
+)
+
+LOCALES = [EN, RO, DE]

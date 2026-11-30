@@ -54,8 +54,8 @@ export const ui = {
     email: { en: 'Email {email}', ro: 'E-mail către {email}', de: 'E-Mail an {email}' },
     resume: {
       en: 'Open Resume.pdf',
-      ro: 'Deschidere Resume.pdf (EN)',
-      de: 'Resume.pdf öffnen (EN)',
+      ro: 'Deschidere CV.pdf',
+      de: 'Lebenslauf.pdf öffnen',
     },
     theme: {
       en: 'Toggle Light / Dark theme',
@@ -72,7 +72,7 @@ export const ui = {
   home: {
     onlineAs: { en: 'Online as', ro: 'Online ca', de: 'Online als' },
     emailCta: { en: 'Email', ro: 'E-mail', de: 'E-Mail' },
-    resume: { en: 'Resume.pdf', ro: 'Resume.pdf (EN)', de: 'Resume.pdf (EN)' },
+    resume: { en: 'Resume.pdf', ro: 'CV.pdf', de: 'Lebenslauf.pdf' },
     summaryLabel: { en: 'Engineering summary', ro: 'Rezumat tehnic', de: 'Technische Übersicht' },
     currentRole: { en: 'Current Role', ro: 'Rol actual', de: 'Aktuelle Rolle' },
     location: { en: 'Location', ro: 'Locație', de: 'Standort' },

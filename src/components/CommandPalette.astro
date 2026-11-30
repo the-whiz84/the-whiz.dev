@@ -33,7 +33,7 @@ const commandItems: CommandItem[] = [
     kind: 'mailto',
     value: `mailto:${profile.email}`,
   },
-  { label: t.resume[locale], hint: '↗', kind: 'external', value: profile.resumeUrl },
+  { label: t.resume[locale], hint: '↗', kind: 'external', value: profile.resumeUrl[locale] },
   { label: t.theme[locale], hint: 'T', kind: 'theme' },
   ...LOCALES.filter((l) => l !== locale).map(
     (l): CommandItem => ({
