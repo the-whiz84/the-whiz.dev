@@ -158,11 +158,11 @@ export const stackLayers: StackLayer[] = [
       de: 'Rechenzentrums-Monitoring & Plattformmigrationen',
     },
     description: {
-      en: 'Operated Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) and executed RHV-Manager to vSphere cluster migrations alongside remote-site infrastructure transitions.',
-      ro: 'Operarea Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) și migrarea clusterelor din RHV-Manager în vSphere, alături de tranziții ale infrastructurii din locații la distanță.',
-      de: 'Betrieb von Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) sowie Cluster-Migrationen von RHV-Manager zu vSphere und Infrastruktur-Transitionen an Remote-Standorten.',
+      en: 'Operated Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) and moved monitoring to Icinga; executed RHEL 7.9 → 8.10 server migrations and RHV-Manager to vSphere cluster migrations alongside remote-site infrastructure transitions.',
+      ro: 'Operarea Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) și trecerea monitorizării pe Icinga; migrarea serverelor de la RHEL 7.9 la 8.10 și a clusterelor din RHV-Manager în vSphere, alături de tranziții ale infrastructurii din locații la distanță.',
+      de: 'Betrieb von Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) und Umstellung des Monitorings auf Icinga; Migration der Server von RHEL 7.9 auf 8.10, Cluster-Migrationen von RHV-Manager zu vSphere und Infrastruktur-Transitionen an Remote-Standorten.',
     },
-    tags: ['Fujitsu MN4DCM', 'RHV → vSphere', 'Migrations'],
+    tags: ['MN4DCM → Icinga', 'RHEL 7.9 → 8.10', 'RHV → vSphere'],
     scope: {
       en: 'High-availability infrastructure cutovers',
       ro: 'Cutover-uri de infrastructură cu disponibilitate ridicată',
@@ -223,9 +223,9 @@ export const career: CareerEntry[] = [
       de: 'Bull Romania ← Eviden ← ATOS (durchgehend)',
     },
     summary: {
-      en: 'Continuous 4+ year automotive HPC infrastructure engagement across corporate spin-offs: RHEL fleet automation with Puppet, Fujitsu MN4DCM monitoring, RHV → vSphere cluster migrations, and remote-site transitions.',
-      ro: 'Peste 4 ani de activitate continuă pe infrastructura HPC auto, de-a lungul mai multor spin-off-uri corporative: automatizarea flotelor RHEL cu Puppet, monitorizare Fujitsu MN4DCM, migrări de clustere RHV → vSphere și tranziții ale locațiilor la distanță.',
-      de: 'Über 4 Jahre durchgehender Einsatz in der Automotive-HPC-Infrastruktur über mehrere Unternehmensausgründungen hinweg: RHEL-Flottenautomatisierung mit Puppet, Fujitsu-MN4DCM-Monitoring, Cluster-Migrationen von RHV zu vSphere und Transitionen von Remote-Standorten.',
+      en: 'Continuous 4+ year automotive HPC infrastructure engagement across corporate spin-offs: RHEL fleet automation with Puppet, Fujitsu MN4DCM monitoring and its move to Icinga, RHEL 7.9 → 8.10 and RHV → vSphere migrations, and remote-site transitions.',
+      ro: 'Peste 4 ani de activitate continuă pe infrastructura HPC auto, de-a lungul mai multor spin-off-uri corporative: automatizarea flotelor RHEL cu Puppet, monitorizare Fujitsu MN4DCM și trecerea la Icinga, migrări RHEL 7.9 → 8.10 și RHV → vSphere, precum și tranziții ale locațiilor la distanță.',
+      de: 'Über 4 Jahre durchgehender Einsatz in der Automotive-HPC-Infrastruktur über mehrere Unternehmensausgründungen hinweg: RHEL-Flottenautomatisierung mit Puppet, Fujitsu-MN4DCM-Monitoring und dessen Umstellung auf Icinga, Migrationen von RHEL 7.9 auf 8.10 und von RHV zu vSphere sowie Transitionen von Remote-Standorten.',
     },
   },
   {
@@ -348,9 +348,9 @@ export const nowMeta = {
     {
       label: { en: 'Work', ro: 'Profesional', de: 'Beruf' },
       detail: {
-        en: 'Running automotive HPC infrastructure at Bull Romania—keeping RHEL fleets reliable with Puppet automation, datacenter monitoring, and clean platform migrations.',
-        ro: 'Operez infrastructură HPC auto la Bull Romania: flote RHEL fiabile prin automatizare Puppet, monitorizare de datacenter și migrări de platformă curate.',
-        de: 'Betrieb von Automotive-HPC-Infrastruktur bei Bull Romania – zuverlässige RHEL-Flotten durch Puppet-Automatisierung, Rechenzentrums-Monitoring und saubere Plattformmigrationen.',
+        en: 'Running automotive HPC infrastructure at Bull Romania—keeping RHEL fleets reliable with Puppet automation, moving servers from RHEL 7.9 to 8.10, and migrating monitoring from MN4DCM to Icinga.',
+        ro: 'Operez infrastructură HPC auto la Bull Romania: flote RHEL fiabile prin automatizare Puppet, migrarea serverelor de la RHEL 7.9 la 8.10 și a monitorizării de la MN4DCM la Icinga.',
+        de: 'Betrieb von Automotive-HPC-Infrastruktur bei Bull Romania – zuverlässige RHEL-Flotten durch Puppet-Automatisierung, Migration der Server von RHEL 7.9 auf 8.10 und des Monitorings von MN4DCM auf Icinga.',
       },
     },
     {
