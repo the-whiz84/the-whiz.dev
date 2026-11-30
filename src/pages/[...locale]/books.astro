@@ -14,11 +14,11 @@ const { locale } = Astro.props;
 ---
 
 <SpecSheetPage
-  title={`/books — ${profile.name} (${profile.handle})`}
+  title={`${ui.pages.books[locale]} — ${profile.name} (${profile.handle})`}
   description={ui.meta.booksDescription[locale]}
   canonicalPath="/books"
   locale={locale}
-  heading="/books"
+  heading={ui.pages.books[locale]}
   subtitle={ui.meta.booksSubtitle[locale]}
   entries={booksEntries}
 />

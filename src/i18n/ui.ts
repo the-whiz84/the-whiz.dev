@@ -22,6 +22,13 @@ export const ui = {
     back: { en: '← Back to overview', ro: '← Înapoi la prezentare', de: '← Zurück zur Übersicht' },
     privacy: { en: 'Privacy', ro: 'Confidențialitate', de: 'Datenschutz' },
   },
+  /** Page names, styled as paths. The URLs themselves stay English (`/de/now`). */
+  pages: {
+    now: { en: '/now', ro: '/acum', de: '/jetzt' },
+    books: { en: '/books', ro: '/cărți', de: '/bücher' },
+    colophon: { en: '/colophon', ro: '/colofon', de: '/kolophon' },
+    privacy: { en: '/privacy', ro: '/confidențialitate', de: '/datenschutz' },
+  },
   theme: {
     toggle: { en: 'Toggle color theme', ro: 'Comutare temă', de: 'Farbschema umschalten' },
     toLight: {

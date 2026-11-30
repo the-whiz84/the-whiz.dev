@@ -134,7 +134,7 @@ const controlClass =
     aria-label={ui.nav.mobileLabel[locale]}
     class="border-t border-[var(--rule)] bg-[var(--paper-alt)] sm:hidden"
   >
-    <div class="mx-auto flex w-full max-w-[1360px] items-center gap-6 px-5 py-2.5 text-[13px]">
+    <div class="mx-auto flex w-full max-w-[1360px] items-center gap-6 px-5 py-2.5 text-[13px] max-[360px]:gap-4">
       {
         navItems.map((item) => {
           const isActive = activePath === item.href;

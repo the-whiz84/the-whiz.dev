@@ -50,13 +50,13 @@ const t = ui.notFound;
                 href={localizePath(locale, '/now')}
                 class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
               >
-                /now
+                {ui.pages.now[locale]}
               </a>
               <a
                 href={localizePath(locale, '/colophon')}
                 class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
               >
-                /colophon
+                {ui.pages.colophon[locale]}
               </a>
             </div>
           </div>

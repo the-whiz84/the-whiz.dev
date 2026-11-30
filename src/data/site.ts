@@ -1,5 +1,6 @@
 import { BUCHAREST_TIMEZONE } from '../lib/clock';
 import { same, type L10n, type RoutePath } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 
 export { formatBucharestClock } from '../lib/clock';
 
@@ -91,9 +92,9 @@ export const profile = {
 
 export const navItems: NavItem[] = [
   { label: { en: 'Overview', ro: 'Prezentare', de: 'Übersicht' }, href: '/' },
-  { label: same('/now'), href: '/now' },
-  { label: same('/books'), href: '/books' },
-  { label: same('/colophon'), href: '/colophon' },
+  { label: ui.pages.now, href: '/now' },
+  { label: ui.pages.books, href: '/books' },
+  { label: ui.pages.colophon, href: '/colophon' },
 ];
 
 export const socials: SocialLink[] = [
@@ -103,7 +104,7 @@ export const socials: SocialLink[] = [
 ];
 
 /** Routes listed in the ⌘K palette, in order. */
-export const paletteRoutes: NavItem[] = [...navItems, { label: same('/privacy'), href: '/privacy' }];
+export const paletteRoutes: NavItem[] = [...navItems, { label: ui.pages.privacy, href: '/privacy' }];
 
 export const stackLayers: StackLayer[] = [
   {

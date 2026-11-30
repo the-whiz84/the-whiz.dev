@@ -19,11 +19,11 @@ const updatedAt = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : locale, {
 ---
 
 <SpecSheetPage
-  title={`/now — ${profile.name} (${profile.handle})`}
+  title={`${ui.pages.now[locale]} — ${profile.name} (${profile.handle})`}
   description={ui.meta.nowDescription[locale]}
   canonicalPath="/now"
   locale={locale}
-  heading="/now"
+  heading={ui.pages.now[locale]}
   subtitle={fill(ui.meta.nowSubtitle[locale], { date: updatedAt })}
   entries={nowMeta.entries}
 />

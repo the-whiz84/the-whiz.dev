@@ -14,11 +14,11 @@ const { locale } = Astro.props;
 ---
 
 <SpecSheetPage
-  title={`/privacy — ${profile.name} (${profile.handle})`}
+  title={`${ui.pages.privacy[locale]} — ${profile.name} (${profile.handle})`}
   description={ui.meta.privacyDescription[locale]}
   canonicalPath="/privacy"
   locale={locale}
-  heading="/privacy"
+  heading={ui.pages.privacy[locale]}
   subtitle={ui.meta.privacySubtitle[locale]}
   entries={privacyEntries}
 />

@@ -14,11 +14,11 @@ const { locale } = Astro.props;
 ---
 
 <SpecSheetPage
-  title={`/colophon — ${profile.name} (${profile.handle})`}
+  title={`${ui.pages.colophon[locale]} — ${profile.name} (${profile.handle})`}
   description={ui.meta.colophonDescription[locale]}
   canonicalPath="/colophon"
   locale={locale}
-  heading="/colophon"
+  heading={ui.pages.colophon[locale]}
   subtitle={fill(ui.meta.colophonSubtitle[locale], { domain: profile.domain })}
   entries={colophonEntries}
 />
