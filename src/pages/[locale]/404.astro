@@ -1,0 +1,21 @@
+---
+import NotFound from '../../views/NotFound.astro';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/locales';
+
+// Served by Vercel for unknown paths under /ro and /de (see notFoundByLocale in
+// astro.config.mjs); /404 covers everything else in English.
+export function getStaticPaths() {
+  return LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => ({
+    params: { locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<NotFound locale={locale} />

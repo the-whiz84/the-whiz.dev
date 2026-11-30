@@ -222,6 +222,7 @@ export const ui = {
     },
   },
   notFound: {
+    title: { en: 'Route Not Found', ro: 'Rută inexistentă', de: 'Route nicht gefunden' },
     description: {
       en: 'The requested route does not exist on the-whiz.dev.',
       ro: 'Ruta cerută nu există pe the-whiz.dev.',
