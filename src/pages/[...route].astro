@@ -1,0 +1,31 @@
+---
+import Books from '../views/Books.astro';
+import Colophon from '../views/Colophon.astro';
+import Home from '../views/Home.astro';
+import Now from '../views/Now.astro';
+import Privacy from '../views/Privacy.astro';
+import Shdc from '../views/Shdc.astro';
+import { routeStaticPaths, type Locale, type RoutePath } from '../i18n/locales';
+
+// One route for every page so each locale can have its own slugs (/de/buecher).
+export const getStaticPaths = routeStaticPaths;
+
+interface Props {
+  locale: Locale;
+  path: RoutePath;
+}
+
+const VIEWS = {
+  '/': Home,
+  '/now': Now,
+  '/books': Books,
+  '/colophon': Colophon,
+  '/privacy': Privacy,
+  '/shdc': Shdc,
+} satisfies Record<RoutePath, unknown>;
+
+const { locale, path } = Astro.props;
+const View = VIEWS[path];
+---
+
+<View locale={locale} />

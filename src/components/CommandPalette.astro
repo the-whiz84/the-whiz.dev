@@ -10,7 +10,7 @@ interface Props {
 }
 
 type CommandItem =
-  | { label: string; hint: string; kind: 'route'; value: RoutePath }
+  | { label: string; hint: string; kind: 'route'; value: string }
   | { label: string; hint: string; kind: 'mailto'; value: `mailto:${string}` }
   | { label: string; hint: string; kind: 'external'; value: string }
   | { label: string; hint: string; kind: 'theme' };
@@ -22,7 +22,7 @@ const commandItems: CommandItem[] = [
   ...paletteRoutes.map(
     (route): CommandItem => ({
       label: fill(t.goTo[locale], { page: route.label[locale] }),
-      hint: route.href,
+      hint: localizePath(locale, route.href),
       kind: 'route',
       value: localizePath(locale, route.href),
     }),

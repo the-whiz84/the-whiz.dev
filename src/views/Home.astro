@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import GitHubActivity from '../../components/GitHubActivity.astro';
-import GitHubActivityView from '../../components/GitHubActivityView.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
-import StackSchematic from '../../components/StackSchematic.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import GitHubActivityView from '../components/GitHubActivityView.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import StackSchematic from '../components/StackSchematic.astro';
 import {
   career,
   certifications,
@@ -11,13 +11,11 @@ import {
   profile,
   publicRepos,
   socials,
-} from '../../data/site';
-import { formatBucharestClock } from '../../lib/clock';
-import { FALLBACK_GITHUB_SNAPSHOT } from '../../lib/github';
-import { localeStaticPaths, type Locale } from '../../i18n/locales';
-import { ui } from '../../i18n/ui';
-
-export const getStaticPaths = localeStaticPaths;
+} from '../data/site';
+import { formatBucharestClock } from '../lib/clock';
+import { FALLBACK_GITHUB_SNAPSHOT } from '../lib/github';
+import type { Locale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -301,8 +299,8 @@ const initialClock = formatBucharestClock(new Date(), locale);
 </BaseLayout>
 
 <script>
-  import { isLocale } from '../../i18n/locales';
-  import { formatBucharestClock } from '../../lib/clock';
+  import { isLocale } from '../i18n/locales';
+  import { formatBucharestClock } from '../lib/clock';
 
   const lang = document.documentElement.lang;
   const locale = isLocale(lang) ? lang : 'en';

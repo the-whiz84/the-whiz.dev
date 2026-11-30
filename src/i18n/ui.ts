@@ -22,12 +22,15 @@ export const ui = {
     back: { en: '← Back to overview', ro: '← Înapoi la prezentare', de: '← Zurück zur Übersicht' },
     privacy: { en: 'Privacy', ro: 'Confidențialitate', de: 'Datenschutz' },
   },
-  /** Page names, styled as paths. The URLs themselves stay English (`/de/now`). */
+  /**
+   * Page names, styled as paths. German capitalizes them as titles. The URL
+   * slugs are ASCII (`/de/buecher`) and live in `SLUGS` in locales.ts.
+   */
   pages: {
-    now: { en: '/now', ro: '/acum', de: '/jetzt' },
-    books: { en: '/books', ro: '/cărți', de: '/bücher' },
-    colophon: { en: '/colophon', ro: '/colofon', de: '/kolophon' },
-    privacy: { en: '/privacy', ro: '/confidențialitate', de: '/datenschutz' },
+    now: { en: '/now', ro: '/acum', de: '/Jetzt' },
+    books: { en: '/books', ro: '/cărți', de: '/Bücher' },
+    colophon: { en: '/colophon', ro: '/colofon', de: '/Kolophon' },
+    privacy: { en: '/privacy', ro: '/confidențialitate', de: '/Datenschutz' },
   },
   theme: {
     toggle: { en: 'Toggle color theme', ro: 'Comutare temă', de: 'Farbschema umschalten' },

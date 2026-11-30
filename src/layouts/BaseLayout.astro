@@ -5,13 +5,13 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { profile } from '../data/site';
-import { LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
 
 interface Props {
   title: string;
   description: string;
-  /** Locale-neutral path of the page (`/books`, not `/de/books`). */
-  canonicalPath: RoutePath;
+  /** Locale-neutral path of the page (`/books`, not `/de/buecher`). The 404 page has no translated twins. */
+  canonicalPath: RoutePath | '/404';
   locale: Locale;
   noindex?: boolean;
 }
@@ -19,13 +19,12 @@ interface Props {
 const { title, description, canonicalPath, locale, noindex = false } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${profile.domain}`;
-const canonicalUrl = `${siteOrigin}${localizePath(locale, canonicalPath)}`;
-const alternates = LOCALES.map((l) => ({
-  hreflang: l,
-  href: `${siteOrigin}${localizePath(l, canonicalPath)}`,
-}));
-// Non-indexed pages (404) have no translated twin, so switch languages via the overview.
-const switcherPath: RoutePath = noindex ? '/' : canonicalPath;
+const route = canonicalPath === '/404' ? undefined : canonicalPath;
+const pageUrl = (l: Locale) => `${siteOrigin}${route ? localizePath(l, route) : canonicalPath}`;
+const canonicalUrl = pageUrl(locale);
+const alternates = LOCALES.map((l) => ({ hreflang: l, href: pageUrl(l) }));
+// The 404 page has no translated twin, so switch languages via the overview.
+const switcherPath: RoutePath = route ?? '/';
 const ogImageUrl = `${siteOrigin}/og-card.png`;
 ---
 
@@ -61,7 +60,7 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
     }
     {
       !noindex && (
-        <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${canonicalPath}`} />
+        <link rel="alternate" hreflang="x-default" href={pageUrl(DEFAULT_LOCALE)} />
       )
     }
 
@@ -88,7 +87,7 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)]">
     <div class="flex min-h-dvh w-full flex-col bg-[var(--paper)] text-[var(--ink)]">
-      <SiteHeader currentPath={canonicalPath} switcherPath={switcherPath} locale={locale} />
+      <SiteHeader currentPath={route} switcherPath={switcherPath} locale={locale} />
       <main class="flex-1">
         <slot />
       </main>

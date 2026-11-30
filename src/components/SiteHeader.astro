@@ -6,15 +6,13 @@ import { ui } from '../i18n/ui';
 
 interface Props {
   /** Locale-neutral path of the current page, used for the active nav state. */
-  currentPath: RoutePath;
+  currentPath: RoutePath | undefined;
   /** Locale-neutral path the language switcher links to. */
   switcherPath: RoutePath;
   locale: Locale;
 }
 
 const { currentPath, switcherPath, locale } = Astro.props;
-const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
-const activePath = normalize(currentPath);
 
 const navLinkClass = (isActive: boolean) => [
   'border-b-[1.5px] py-0.5 no-underline transition-colors',
@@ -41,7 +39,7 @@ const controlClass =
     <nav aria-label={ui.nav.primaryLabel[locale]} class="hidden items-center gap-7 text-[13px] sm:inline-flex">
       {
         navItems.map((item) => {
-          const isActive = activePath === item.href;
+          const isActive = currentPath === item.href;
           return (
             <a
               href={localizePath(locale, item.href)}
@@ -137,7 +135,7 @@ const controlClass =
     <div class="mx-auto flex w-full max-w-[1360px] items-center gap-6 px-5 py-2.5 text-[13px] max-[360px]:gap-4">
       {
         navItems.map((item) => {
-          const isActive = activePath === item.href;
+          const isActive = currentPath === item.href;
           return (
             <a
               href={localizePath(locale, item.href)}

@@ -10,7 +10,26 @@ export function same(value: string): L10n {
   return { en: value, ro: value, de: value };
 }
 
-export type RoutePath = `/${string}`;
+/** Every page, by its English path. Code refers to pages by these keys. */
+export const ROUTES = ['/', '/now', '/books', '/colophon', '/privacy', '/shdc'] as const;
+export type RoutePath = (typeof ROUTES)[number];
+
+/**
+ * URL slug of each page per locale. ASCII only: umlauts and diacritics in a path
+ * get percent-encoded when shared, and filenames with them can change Unicode
+ * normalization between macOS and the host.
+ */
+const SLUGS: Record<Exclude<RoutePath, '/'>, L10n> = {
+  '/now': { en: 'now', ro: 'acum', de: 'jetzt' },
+  '/books': { en: 'books', ro: 'carti', de: 'buecher' },
+  '/colophon': { en: 'colophon', ro: 'colofon', de: 'kolophon' },
+  '/privacy': { en: 'privacy', ro: 'confidentialitate', de: 'datenschutz' },
+  '/shdc': same('shdc'),
+};
+
+export function isRoutePath(value: string): value is RoutePath {
+  return (ROUTES as readonly string[]).includes(value);
+}
 
 export const LOCALE_META: Record<Locale, { label: string; name: string; ogLocale: string }> = {
   en: { label: 'EN', name: 'English', ogLocale: 'en_US' },
@@ -22,33 +41,52 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === 'string' && (LOCALES as readonly string[]).includes(value);
 }
 
+/** (`de`, `/books`) → `/de/buecher`; (`en`, `/books`) → `/books`. */
+export function localizePath(locale: Locale, path: RoutePath): string {
+  const slug = path === '/' ? '' : `/${SLUGS[path][locale]}`;
+  if (locale === DEFAULT_LOCALE) return slug || '/';
+  return `/${locale}${slug}`;
+}
+
+/** `/de/buecher` → { locale: `de`, path: `/books` }; unknown URLs → undefined. */
+export function parsePath(url: string): { locale: Locale; path: RoutePath } | undefined {
+  const target = url.replace(/\/+$/, '') || '/';
+  for (const locale of LOCALES) {
+    for (const path of ROUTES) {
+      if (localizePath(locale, path) === target) return { locale, path };
+    }
+  }
+  return undefined;
+}
+
+/** `getStaticPaths` for `src/pages/[...route].astro`: every page in every locale. */
+export function routeStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    ROUTES.map((path) => ({
+      params: { route: localizePath(locale, path).slice(1) || undefined },
+      props: { locale, path },
+    })),
+  );
+}
+
 /**
- * `getStaticPaths` for pages under `src/pages/[...locale]/`.
- * English keeps the unprefixed URLs (`/`, `/now`); the others get `/ro`, `/de`.
+ * Old English-slug URLs under /ro and /de (`/de/books`), redirected to the
+ * translated slugs. Pages whose slug is the same in every locale need none.
  */
-export function localeStaticPaths() {
-  return LOCALES.map((locale) => ({
-    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
-    props: { locale },
-  }));
+export function legacyRedirects(): Record<string, string> {
+  const redirects: Record<string, string> = {};
+  for (const locale of LOCALES) {
+    if (locale === DEFAULT_LOCALE) continue;
+    for (const path of ROUTES) {
+      const from = path === '/' ? '' : `/${locale}${path}`;
+      const to = localizePath(locale, path);
+      if (from && from !== to) redirects[from] = to;
+    }
+  }
+  return redirects;
 }
 
-/** `/de/books` → `/books`; `/ro` → `/`. */
-export function stripLocale(path: string): RoutePath {
-  const match = path.match(/^\/([a-z]{2})(?=\/|$)/);
-  const prefix = match?.[1];
-  const rest = prefix && prefix !== DEFAULT_LOCALE && isLocale(prefix) ? path.slice(3) : path;
-  return (rest === '' ? '/' : rest) as RoutePath;
-}
-
-/** (`de`, `/books`) → `/de/books`; (`en`, `/books`) → `/books`. */
-export function localizePath(locale: Locale, path: RoutePath): RoutePath {
-  if (locale === DEFAULT_LOCALE) return path;
-  return path === '/' ? `/${locale}` : `/${locale}${path}`;
-}
-
-/** Localize same-site absolute paths; leave external, mailto, and file links alone. */
+/** Localize same-site page links; leave external, mailto, and file links alone. */
 export function localizeHref(locale: Locale, href: string): string {
-  const isPageRoute = href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/files/');
-  return isPageRoute ? localizePath(locale, href as RoutePath) : href;
+  return isRoutePath(href) ? localizePath(locale, href) : href;
 }
