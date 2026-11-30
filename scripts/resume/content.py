@@ -110,6 +110,12 @@ _en_puppet = "Using Puppet for configuration management and automatic patching o
 _en_mn4dcm = "Monitoring the infrastructure using ManageNow for Datacenter Monitoring (MN4DCM) from Fujitsu."
 _en_migration = "Participating in a project to migrate existing remote locations to a more streamlined solution."
 
+# Past-tense versions for the roles that have ended (Eviden, Atos).
+_en_automaker_past = "Supported the server infrastructure for a German automaker on one of its most critical projects."
+_en_puppet_past = "Used Puppet for configuration management and automatic patching of RHEL 7.9 servers."
+_en_mn4dcm_past = "Monitored the infrastructure using ManageNow for Datacenter Monitoring (MN4DCM) from Fujitsu."
+_en_migration_past = "Participated in a project to migrate existing remote locations to a more streamlined solution."
+
 EN = Resume(
     lang="en-US",
     filename="Resume.pdf",
@@ -147,30 +153,32 @@ EN = Resume(
             [f"- {_en_automaker}", f"- {_en_puppet}", f"- {_en_mn4dcm}", f"- {_en_migration}",
              "- Migrated servers from RHEL 7.9 to 8.10 and monitoring tools from MN4DCM to Icinga."], company="Bull")]),
         Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov, Romania",
-            ["- Eviden is an Atos business.", f"- {_en_automaker}", f"- {_en_puppet}", f"- {_en_mn4dcm}", f"- {_en_migration}"],
+            ["- Eviden is an Atos business.", f"- {_en_automaker_past}", f"- {_en_puppet_past}", f"- {_en_mn4dcm_past}", f"- {_en_migration_past}"],
             company="Eviden")]),
         Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov, Romania",
-            [f"- {_en_automaker}",
-             "- Reviewing all the existing technical documentation and updating it according to the current requirements.",
-             f"- {_en_puppet}", f"- {_en_mn4dcm}"],
+            [f"- {_en_automaker_past}",
+             "- Reviewed all the existing technical documentation and updated it according to the current requirements.",
+             f"- {_en_puppet_past}", f"- {_en_mn4dcm_past}"],
             company="Atos IT Solutions and Services A/S")]),
         Employer("CGS Romania", [
             Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov, Romania", [
-                "Handling support tickets raised by admins that use an IDaaS to integrate their business needs with cloud applications.",
-                "This implies gathering all relevant data and logs, researching the root cause, finding a solution and applying it in the customer's tenant.",
+                "- Resolved escalated Okta identity tickets for enterprise administrators, covering SSO, MFA policies and user lifecycle management.",
+                "- Troubleshot federation across SAML 2.0, OIDC, SCIM provisioning and the on-premises Okta Access Gateway.",
+                "- Gathered logs and diagnostic data, identified root causes and applied fixes in customers' tenants.",
             ]),
             Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov, Romania", [
-                "The position entails providing guidance and technical advice to the team, improving the quality of the service provided and escalating complex issues to Level 3 and above teams.",
+                "- Guided the support team through hardware and OS root-cause diagnostics for Dell customers.",
+                "- Wrote training materials and raised the quality of service across the team.",
+                "- Managed escalations of complex issues to Level 3 teams in Jira.",
             ]),
             Job("Technical Support Agent", (2014, 10), (2018, 4), "Bucharest, Romania", [
-                "Responsible for providing warranty and technical support for Lenovo's business customers based in the UK and Ireland.",
-                "Support is offered by phone, email and remote connection.",
+                "- Provided warranty and technical support to Lenovo business customers in the UK and Ireland, by phone, email and remote connection.",
             ]),
             Job("Back Office Employee", (2012, 8), (2014, 10), None, [
-                "- Performing eligibility checks for the employees of one of the USA's major telecom companies and processing orders for them;",
-                "- Customer support by email;",
-                "- Offering support to my colleagues when the Team Leader is busy or absent;",
-                "- Helping new hires settle into the work environment and procedures.",
+                "- Performed eligibility checks for employees of Sprint, a major US telecom company, and processed their orders.",
+                "- Provided customer support by email.",
+                "- Supported colleagues when the Team Leader was busy or absent.",
+                "- Onboarded new hires to the work environment and procedures.",
             ]),
         ]),
         Employer("Mediafax", [Job("Monitoring Editor", (2009, 8), (2010, 4), None,
@@ -240,20 +248,22 @@ RO = Resume(
             company="Atos IT Solutions and Services A/S")]),
         Employer("CGS Romania", [
             Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov, România", [
-                "Gestionarea tichetelor de suport deschise de administratori care folosesc un IDaaS pentru a-și integra nevoile de business cu aplicații cloud.",
-                "Activitatea presupune colectarea datelor și a logurilor relevante, investigarea cauzei principale, identificarea unei soluții și aplicarea ei în tenantul clientului.",
+                "- Rezolvarea tichetelor Okta escaladate de administratori enterprise: SSO, politici MFA și gestionarea ciclului de viață al utilizatorilor.",
+                "- Depanarea federării pe SAML 2.0, OIDC, provisioning SCIM și Okta Access Gateway on-premises.",
+                "- Colectarea logurilor și a datelor de diagnostic, identificarea cauzei principale și aplicarea soluțiilor în tenantul clienților.",
             ]),
             Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov, România", [
-                "Îndrumare și consultanță tehnică pentru echipă, îmbunătățirea calității serviciilor oferite și escaladarea problemelor complexe către echipele de nivel 3 și superioare.",
+                "- Îndrumarea echipei de suport în diagnoza cauzelor principale ale problemelor hardware și de sistem de operare, pentru clienții Dell.",
+                "- Redactarea materialelor de training și creșterea calității serviciilor la nivelul echipei.",
+                "- Gestionarea escaladărilor problemelor complexe către echipele de nivel 3, în Jira.",
             ]),
             Job("Technical Support Agent", (2014, 10), (2018, 4), "București, România", [
-                "Garanție și suport tehnic pentru clienții business Lenovo din Regatul Unit și Irlanda.",
-                "Suportul este oferit prin telefon, e-mail și conexiune la distanță.",
+                "- Garanție și suport tehnic pentru clienții business Lenovo din Regatul Unit și Irlanda, prin telefon, e-mail și conexiune la distanță.",
             ]),
             Job("Back Office Employee", (2012, 8), (2014, 10), None, [
-                "- Verificarea eligibilității angajaților unei mari companii de telecomunicații din SUA și procesarea comenzilor acestora;",
-                "- Suport pentru clienți prin e-mail;",
-                "- Sprijin pentru colegi atunci când Team Leaderul este ocupat sau absent;",
+                "- Verificarea eligibilității angajaților Sprint, o mare companie de telecomunicații din SUA, și procesarea comenzilor acestora.",
+                "- Suport pentru clienți prin e-mail.",
+                "- Sprijin pentru colegi atunci când Team Leaderul era ocupat sau absent.",
                 "- Integrarea noilor angajați în mediul de lucru și familiarizarea lor cu procedurile.",
             ]),
         ]),
@@ -324,20 +334,22 @@ DE = Resume(
             company="Atos IT Solutions and Services A/S")]),
         Employer("CGS Romania", [
             Job("Technical Support Engineer", (2020, 4), (2022, 2), "Brașov (Kronstadt), Rumänien", [
-                "Bearbeitung von Support-Tickets von Administratoren, die eine IDaaS-Lösung nutzen, um ihre Geschäftsanforderungen mit Cloud-Anwendungen zu integrieren.",
-                "Dazu gehören das Sammeln relevanter Daten und Logs, die Ursachenanalyse sowie das Erarbeiten und Umsetzen einer Lösung im Tenant des Kunden.",
+                "- Lösung eskalierter Okta-Identitätstickets von Enterprise-Administratoren: SSO, MFA-Richtlinien und Benutzer-Lifecycle-Management.",
+                "- Troubleshooting der Föderation über SAML 2.0, OIDC, SCIM-Provisioning und das On-Premises Okta Access Gateway.",
+                "- Sammeln von Logs und Diagnosedaten, Ursachenanalyse und Umsetzung von Lösungen im Tenant der Kunden.",
             ]),
             Job("L2 Technical Mentor", (2018, 4), (2020, 4), "Brașov (Kronstadt), Rumänien", [
-                "Fachliche Anleitung und technische Beratung des Teams, Verbesserung der Servicequalität und Eskalation komplexer Fälle an Level-3- und höhere Teams.",
+                "- Fachliche Anleitung des Support-Teams bei der Root-Cause-Diagnose von Hardware- und Betriebssystemproblemen für Dell-Kunden.",
+                "- Erstellung von Schulungsunterlagen und Steigerung der Servicequalität im Team.",
+                "- Management von Eskalationen komplexer Fälle an Level-3-Teams in Jira.",
             ]),
             Job("Technical Support Agent", (2014, 10), (2018, 4), "Bukarest, Rumänien", [
-                "Garantieabwicklung und technischer Support für Lenovo-Geschäftskunden in Großbritannien und Irland.",
-                "Der Support erfolgt per Telefon, E-Mail und Fernzugriff.",
+                "- Garantieabwicklung und technischer Support für Lenovo-Geschäftskunden in Großbritannien und Irland per Telefon, E-Mail und Fernzugriff.",
             ]),
             Job("Back Office Employee", (2012, 8), (2014, 10), None, [
-                "- Berechtigungsprüfungen für Mitarbeitende eines großen US-Telekommunikationsunternehmens und Bearbeitung ihrer Bestellungen;",
-                "- Kundensupport per E-Mail;",
-                "- Unterstützung der Kolleginnen und Kollegen, wenn die Teamleitung ausgelastet oder abwesend ist;",
+                "- Berechtigungsprüfungen für Mitarbeitende von Sprint, einem großen US-Telekommunikationsunternehmen, und Bearbeitung ihrer Bestellungen.",
+                "- Kundensupport per E-Mail.",
+                "- Unterstützung der Kolleginnen und Kollegen, wenn die Teamleitung ausgelastet oder abwesend war.",
                 "- Einarbeitung neuer Mitarbeitender in Arbeitsumfeld und Abläufe.",
             ]),
         ]),
