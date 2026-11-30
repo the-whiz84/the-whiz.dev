@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile } from '../data/site';
+import { navItems, profile } from '../data/site';
 import { DEFAULT_LOCALE, LOCALES, localizePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
@@ -46,18 +46,18 @@ const t = ui.notFound;
               >
                 {t.overview[locale]}
               </a>
-              <a
-                href={localizePath(locale, '/now')}
-                class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
-              >
-                {ui.pages.now[locale]}
-              </a>
-              <a
-                href={localizePath(locale, '/colophon')}
-                class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
-              >
-                {ui.pages.colophon[locale]}
-              </a>
+              {
+                navItems
+                  .filter((item) => item.href !== '/')
+                  .map((item) => (
+                    <a
+                      href={localizePath(locale, item.href)}
+                      class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
+                    >
+                      {item.label[locale]}
+                    </a>
+                  ))
+              }
             </div>
           </div>
         ))
