@@ -116,7 +116,6 @@ _en_migration = "Participating in a project to migrate existing remote locations
 _en_automaker_past = "Supported the server infrastructure for a German automaker on one of its most critical projects."
 _en_puppet_past = "Used Puppet for configuration management and automatic patching of RHEL 7.9 servers."
 _en_mn4dcm_past = "Monitored the infrastructure using ManageNow for Datacenter Monitoring (MN4DCM) from Fujitsu."
-_en_migration_past = "Participated in a project to migrate existing remote locations to a more streamlined solution."
 
 EN = Resume(
     lang="en-US",
@@ -160,7 +159,7 @@ EN = Resume(
             [f"- {_en_automaker}", f"- {_en_puppet}", f"- {_en_mn4dcm}", f"- {_en_migration}",
              "- Migrated servers from RHEL 7.9 to 8.10 and monitoring tools from MN4DCM to Icinga."], company="Bull")]),
         Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov, Romania",
-            ["- Eviden is an Atos business.", f"- {_en_automaker_past}", f"- {_en_puppet_past}", f"- {_en_mn4dcm_past}", f"- {_en_migration_past}"],
+            ["- Eviden is an Atos business.", "- Continued the same automotive HPC engagement: Puppet configuration management and patching of RHEL 7.9 servers, MN4DCM monitoring, and the remote-site migration project."],
             company="Eviden")]),
         Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov, Romania",
             [f"- {_en_automaker_past}",
@@ -251,7 +250,7 @@ RO = Resume(
             [f"- {_ro_automaker}", f"- {_ro_puppet}", f"- {_ro_mn4dcm}", f"- {_ro_migration}",
              "- Migrarea serverelor de la RHEL 7.9 la 8.10 și a instrumentelor de monitorizare de la MN4DCM la Icinga."], company="Bull")]),
         Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov, România",
-            ["- Eviden este o companie a grupului Atos.", f"- {_ro_automaker}", f"- {_ro_puppet}", f"- {_ro_mn4dcm}", f"- {_ro_migration}"],
+            ["- Eviden este o companie a grupului Atos.", "- Continuarea aceluiași angajament HPC auto: managementul configurației și patching cu Puppet pentru serverele RHEL 7.9, monitorizare MN4DCM și proiectul de migrare a locațiilor la distanță."],
             company="Eviden")]),
         Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov, România",
             [f"- {_ro_automaker}",
@@ -342,7 +341,7 @@ DE = Resume(
             [f"- {_de_automaker}", f"- {_de_puppet}", f"- {_de_mn4dcm}", f"- {_de_migration}",
              "- Migration der Server von RHEL 7.9 auf 8.10 sowie der Monitoring-Tools von MN4DCM auf Icinga."], company="Bull")]),
         Employer("Eviden", [Job("HPC Technical Engineer", (2023, 7), (2026, 1), "Brașov (Kronstadt), Rumänien",
-            ["- Eviden ist ein Unternehmen der Atos-Gruppe.", f"- {_de_automaker}", f"- {_de_puppet}", f"- {_de_mn4dcm}", f"- {_de_migration}"],
+            ["- Eviden ist ein Unternehmen der Atos-Gruppe.", "- Fortführung desselben Automotive-HPC-Einsatzes: Konfigurationsmanagement und Patching der RHEL-7.9-Server mit Puppet, MN4DCM-Monitoring und das Projekt zur Migration der Remote-Standorte."],
             company="Eviden")]),
         Employer("Atos IT Solutions and Services A/S", [Job("Technical Engineer - HPC Services", (2022, 2), (2023, 7), "Brașov (Kronstadt), Rumänien",
             [f"- {_de_automaker}",

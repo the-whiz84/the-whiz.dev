@@ -61,7 +61,7 @@ S = {
     "headline": style("headline", 12, 15.5),
     "location": style("location", 12, 15.5, MUTED),
     "h2": style("h2", 15.8, 20, spaceBefore=4, spaceAfter=8),
-    "summary": style("summary", 12, 18, spaceAfter=18),
+    "summary": style("summary", 12, 18, spaceAfter=12),
     "company": style("company", 12, 16),
     "role": style("role", 11.5, 14.5),
     "dates": style("dates", 10.5, 14.7),
@@ -125,7 +125,7 @@ def job_block(job: Job, r: Resume, with_company: bool) -> list[Flowable]:
     head.append(Spacer(0, 6))
     body = [Paragraph(esc(line), S["body"]) for line in job.lines]
     # Keep the heading with at least the first line of its description.
-    return [KeepTogether(head + body[:1]), *body[1:], Spacer(0, 20)]
+    return [KeepTogether(head + body[:1]), *body[1:], Spacer(0, 16)]
 
 
 def main_column(r: Resume) -> list[Flowable]:
