@@ -8,7 +8,17 @@ export default defineConfig({
   trailingSlash: 'never',
   output: 'static',
   adapter: vercel({ maxDuration: 10 }),
-  integrations: [sitemap()],
+  // Keep in sync with LOCALES in src/i18n/locales.ts.
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'ro', 'de'],
+    routing: { prefixDefaultLocale: false },
+  },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', ro: 'ro', de: 'de' } },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

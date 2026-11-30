@@ -9,6 +9,7 @@ The site uses an industrial spec-sheet layout built on **Astro 7**, **Tailwind C
 ## Features
 
 - Static-first pages (`/`, `/now`, `/books`, `/shdc`, `/colophon`, `/privacy`, `/404`) with native cross-document View Transitions.
+- English, Romanian, and German versions of every page (`/`, `/ro`, `/de`), with hreflang alternates and a localized sitemap. Copy lives in `src/data/site.ts` and `src/i18n/ui.ts`, with each string's translations side by side.
 - System-default Light and Dark theme (`prefers-color-scheme`) with zero first-paint flash and a `localStorage` toggle.
 - Edge-cached Astro Server Island (`server:defer`) showing live GitHub public repo count, latest updated code repository, and a 52-week contribution trace with interactive bar inspection and static fallback.
 - Interactive 5-layer infrastructure stack schematic and accessible `⌘K` (or `Ctrl+K`) quick-jump palette.

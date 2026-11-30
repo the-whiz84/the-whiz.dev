@@ -1,28 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { SpecEntry } from '../data/site';
+import { localizeHref, localizePath, type Locale, type RoutePath } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 
 interface Props {
   title: string;
   description: string;
-  canonicalPath: string;
+  canonicalPath: RoutePath;
+  locale: Locale;
   heading: string;
   subtitle: string;
   entries: SpecEntry[];
 }
 
-const { title, description, canonicalPath, heading, subtitle, entries } = Astro.props;
+const { title, description, canonicalPath, locale, heading, subtitle, entries } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} locale={locale}>
   <section class="w-full">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
       <div class="max-w-[860px]">
         <a
-          href="/"
+          href={localizePath(locale, '/')}
           class="mb-5 inline-block font-mono text-[13px] text-[var(--signal)] no-underline hover:underline"
         >
-          ← Back to overview
+          {ui.nav.back[locale]}
         </a>
 
         <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[44px]">
@@ -37,18 +40,18 @@ const { title, description, canonicalPath, heading, subtitle, entries } = Astro.
             entries.map((entry) => (
               <div class="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
                 <strong class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink)] sm:text-[13px]">
-                  {entry.label}
+                  {entry.label[locale]}
                 </strong>
                 <p class="m-0 text-[15.5px] leading-[1.65] text-[var(--ink-muted)] sm:text-[16px]">
-                  {entry.detail}{
+                  {entry.detail[locale]}{
                     entry.link && (
                       <><a
-                        href={entry.link.href}
+                        href={localizeHref(locale, entry.link.href)}
                         {...(/^https?:\/\//.test(entry.link.href)
                           ? { target: '_blank', rel: 'noopener noreferrer' }
                           : {})}
                         class="border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
-                      >{entry.link.text}</a>{entry.link.suffix ?? ''}</>
+                      >{entry.link.text[locale]}</a>{entry.link.suffix?.[locale] ?? ''}</>
                     )
                   }
                 </p>

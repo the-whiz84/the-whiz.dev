@@ -1,0 +1,29 @@
+---
+import SpecSheetPage from '../../components/SpecSheetPage.astro';
+import { nowMeta, profile } from '../../data/site';
+import { localeStaticPaths, type Locale } from '../../i18n/locales';
+import { fill, ui } from '../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const updatedAt = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : locale, {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(`${nowMeta.updatedAt}-01T00:00:00Z`));
+---
+
+<SpecSheetPage
+  title={`/now — ${profile.name} (${profile.handle})`}
+  description={ui.meta.nowDescription[locale]}
+  canonicalPath="/now"
+  locale={locale}
+  heading="/now"
+  subtitle={fill(ui.meta.nowSubtitle[locale], { date: updatedAt })}
+  entries={nowMeta.entries}
+/>

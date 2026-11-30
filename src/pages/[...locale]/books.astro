@@ -1,0 +1,24 @@
+---
+import SpecSheetPage from '../../components/SpecSheetPage.astro';
+import { booksEntries, profile } from '../../data/site';
+import { localeStaticPaths, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
+
+export const getStaticPaths = localeStaticPaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<SpecSheetPage
+  title={`/books — ${profile.name} (${profile.handle})`}
+  description={ui.meta.booksDescription[locale]}
+  canonicalPath="/books"
+  locale={locale}
+  heading="/books"
+  subtitle={ui.meta.booksSubtitle[locale]}
+  entries={booksEntries}
+/>

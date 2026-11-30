@@ -1,19 +1,29 @@
 ---
 import SectionHeader from './SectionHeader.astro';
-import type { GitHubSnapshot } from '../lib/github';
+import type { Locale } from '../i18n/locales';
+import { fill, ui } from '../i18n/ui';
+import {
+  computeDateRangeLabel,
+  computeMonthTicks,
+  formatPushedDate,
+  formatWeekRange,
+  type GitHubSnapshot,
+} from '../lib/github';
 
 interface Props {
   snapshot: GitHubSnapshot;
   isLoading?: boolean;
+  locale: Locale;
 }
 
-const { snapshot, isLoading = false } = Astro.props;
-const defaultReadout = 'Hover a week bar to inspect';
-const statusText = isLoading
-  ? `Syncing · github.com/${snapshot.username}`
-  : snapshot.isFallback
-    ? `Snapshot · github.com/${snapshot.username}`
-    : `Live · github.com/${snapshot.username}`;
+const { snapshot, isLoading = false, locale } = Astro.props;
+const t = ui.github;
+const defaultReadout = t.hover[locale];
+const status = isLoading ? t.syncing : snapshot.isFallback ? t.snapshot : t.live;
+const statusText = `${status[locale]} · github.com/${snapshot.username}`;
+const pushedLabel = (iso: string) => formatPushedDate(iso, locale) ?? t.recent[locale];
+const dateRangeLabel = computeDateRangeLabel(snapshot.weeks, locale) ?? t.last52[locale];
+const monthLabels = computeMonthTicks(snapshot.weeks, locale);
 
 const bars = snapshot.weeks.map((w) => {
   const maxScore = Math.max(1, w.maxScore);
@@ -21,7 +31,12 @@ const bars = snapshot.weeks.map((w) => {
     w.score === 0 ? 11 : Math.min(100, 22 + Math.round((w.score / maxScore) * 78));
   const opacity =
     w.score === 0 ? 1 : Number((0.45 + (w.score / maxScore) * 0.55).toFixed(2));
-  return { ...w, heightPct, opacity };
+  const range = formatWeekRange(w, locale);
+  const title =
+    w.score === 0
+      ? `${range} · ${t.quietWeek[locale]}`
+      : `${range} · ${t.activityIndex[locale]} ${w.score}/${w.maxScore}`;
+  return { ...w, heightPct, opacity, title };
 });
 ---
 
@@ -30,7 +45,7 @@ const bars = snapshot.weeks.map((w) => {
     <SectionHeader
       id="github-heading"
       number="01"
-      title={`GitHub Activity · @${snapshot.username}`}
+      title={`${ui.sections.github[locale]} · @${snapshot.username}`}
     >
       <a
         href={snapshot.profileUrl}
@@ -55,7 +70,7 @@ const bars = snapshot.weeks.map((w) => {
           class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Public Repos
+            {t.publicRepos[locale]}
           </span>
           <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
             {snapshot.publicReposCount}
@@ -74,7 +89,7 @@ const bars = snapshot.weeks.map((w) => {
           class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Latest Updated Repo
+            {t.latestRepo[locale]}
           </span>
           <a
             href={snapshot.latestRepo.url}
@@ -85,26 +100,26 @@ const bars = snapshot.weeks.map((w) => {
             {snapshot.latestRepo.name} ↗
           </a>
           <span class="text-[13px] text-[var(--ink-muted)]">
-            <span class="font-medium text-[var(--signal)]">{snapshot.latestRepo.language}</span> · pushed{' '}
-            {snapshot.latestRepo.pushedLabel}
+            <span class="font-medium text-[var(--signal)]">{snapshot.latestRepo.language}</span> · {t.pushed[locale]}{' '}
+            {pushedLabel(snapshot.latestRepo.pushedAt)}
           </span>
         </div>
 
         <div class="flex flex-col gap-1.5 px-5 py-4">
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            12-Month Activity
+            {t.yearly[locale]}
           </span>
           <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
             {snapshot.yearlyContributions}
           </span>
-          <span class="text-[13px] text-[var(--ink-muted)]">contributions · 52-week trace</span>
+          <span class="text-[13px] text-[var(--ink-muted)]">{t.contributions[locale]}</span>
         </div>
       </div>
 
       <div class="px-5 pb-3.5 pt-4">
         <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs sm:text-[13px]">
           <span class="uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-            52-Week Activity Trace ({snapshot.dateRangeLabel})
+            {t.traceTitle[locale]} ({dateRangeLabel})
           </span>
           <span
             data-pulse-readout
@@ -120,7 +135,7 @@ const bars = snapshot.weeks.map((w) => {
           data-pulse-bars
           class="grid h-14 grid-cols-[repeat(52,minmax(0,1fr))] items-end gap-1 border-b border-[var(--rule)] pb-0.5 sm:h-16"
           role="group"
-          aria-label={`52-week GitHub contribution trace totaling ${snapshot.yearlyContributions} contributions`}
+          aria-label={fill(t.traceLabel[locale], { n: snapshot.yearlyContributions })}
         >
           {
             bars.map((w) => (
@@ -141,7 +156,7 @@ const bars = snapshot.weeks.map((w) => {
         </div>
 
         <div class="mt-2 flex justify-between font-mono text-xs text-[var(--ink-muted)]">
-          {snapshot.monthLabels.map((m) => <span>{m}</span>)}
+          {monthLabels.map((m) => <span>{m}</span>)}
         </div>
       </div>
 
@@ -158,7 +173,7 @@ const bars = snapshot.weeks.map((w) => {
             >
               <strong class="truncate font-semibold text-[var(--ink)]">{repo.name}</strong>
               <span class="shrink-0 text-xs sm:text-[13px]">
-                {repo.shortLang} · {repo.pushedLabel}
+                {repo.shortLang} · {pushedLabel(repo.pushedAt)}
               </span>
             </a>
           ))

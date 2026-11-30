@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import GitHubActivity from '../components/GitHubActivity.astro';
-import GitHubActivityView from '../components/GitHubActivityView.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import StackSchematic from '../components/StackSchematic.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GitHubActivity from '../../components/GitHubActivity.astro';
+import GitHubActivityView from '../../components/GitHubActivityView.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import StackSchematic from '../../components/StackSchematic.astro';
 import {
   career,
   certifications,
@@ -11,17 +11,28 @@ import {
   profile,
   publicRepos,
   socials,
-} from '../data/site';
-import { formatBucharestClock } from '../lib/clock';
-import { FALLBACK_GITHUB_SNAPSHOT } from '../lib/github';
+} from '../../data/site';
+import { formatBucharestClock } from '../../lib/clock';
+import { FALLBACK_GITHUB_SNAPSHOT } from '../../lib/github';
+import { localeStaticPaths, type Locale } from '../../i18n/locales';
+import { ui } from '../../i18n/ui';
 
-const initialClock = formatBucharestClock();
+export const getStaticPaths = localeStaticPaths;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui.home;
+const initialClock = formatBucharestClock(new Date(), locale);
 ---
 
 <BaseLayout
   title={`${profile.name} (${profile.handle}) — ${profile.role}`}
-  description="HPC & Linux Infrastructure Engineer in Romania. Fifteen years across hardware diagnostics, Okta IAM, RHEL fleet automation, Puppet, and AWS architecture."
+  description={ui.meta.homeDescription[locale]}
   canonicalPath="/"
+  locale={locale}
 >
   <!-- Hero (full-bleed band, 2-column spec sheet split) -->
   <section class="w-full border-b border-[var(--rule)]">
@@ -42,19 +53,19 @@ const initialClock = formatBucharestClock();
           {profile.name}
         </h1>
         <p class="m-0 mt-3 font-mono text-base text-[var(--ink-muted)] sm:text-lg">
-          Online as <span class="font-semibold text-[var(--signal)]">{profile.handle}</span>
+          {t.onlineAs[locale]} <span class="font-semibold text-[var(--signal)]">{profile.handle}</span>
         </p>
         <p
           class="my-6 max-w-[56ch] text-[16px] leading-[1.6] text-[var(--ink-muted)] sm:text-[18px]"
         >
-          {profile.lead}
+          {profile.lead[locale]}
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${profile.email}`}
             class="rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-white"
           >
-            Email {profile.email}
+            {t.emailCta[locale]} {profile.email}
           </a>
           <a
             href={profile.resumeUrl}
@@ -62,27 +73,27 @@ const initialClock = formatBucharestClock();
             rel="noopener noreferrer"
             class="rounded-[3px] border border-[var(--rule)] bg-transparent px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
           >
-            Resume.pdf ↗
+            {t.resume[locale]} ↗
           </a>
         </div>
       </div>
 
-      <aside aria-label="Engineering summary" class="grid grid-rows-5 font-mono">
+      <aside aria-label={t.summaryLabel[locale]} class="grid grid-rows-5 font-mono">
         <div
           class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Current Role
+            {t.currentRole[locale]}
           </span>
           <span class="text-[14px] font-medium text-[var(--ink)] sm:text-[15px]">
-            {profile.currentRoleShort}
+            {profile.currentRoleShort[locale]}
           </span>
         </div>
         <div
           class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Location
+            {t.location[locale]}
           </span>
           <span class="text-[14px] font-medium text-[var(--ink)] sm:text-[15px]">
             <a
@@ -91,7 +102,7 @@ const initialClock = formatBucharestClock();
               rel="noopener noreferrer"
               class="text-[var(--ink)] no-underline hover:text-[var(--signal)]"
             >
-              {profile.location}
+              {profile.location[locale]}
             </a>
             <span class="text-[var(--ink-muted)]"> · </span>
             <span data-sibiu-clock>{initialClock}</span>
@@ -101,7 +112,7 @@ const initialClock = formatBucharestClock();
           class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Certifications
+            {t.certifications[locale]}
           </span>
           <span class="text-[14px] font-medium text-[var(--ink)] sm:text-[15px]">
             {profile.certificationsShort}
@@ -111,7 +122,7 @@ const initialClock = formatBucharestClock();
           class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
         >
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Core Stack
+            {t.coreStack[locale]}
           </span>
           <span class="text-[14px] font-medium text-[var(--ink)] sm:text-[15px]">
             {profile.coreStackShort}
@@ -119,7 +130,7 @@ const initialClock = formatBucharestClock();
         </div>
         <div class="flex flex-col justify-center gap-1.5 py-4 md:pl-8 lg:pl-10">
           <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
-            Profiles
+            {t.profiles[locale]}
           </span>
           <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] font-medium sm:text-[15px]">
             {
@@ -146,12 +157,17 @@ const initialClock = formatBucharestClock();
   </section>
 
   <!-- 01: Live GitHub Telemetry (Edge-cached Astro Server Island) -->
-  <GitHubActivity server:defer>
-    <GitHubActivityView slot="fallback" snapshot={FALLBACK_GITHUB_SNAPSHOT} isLoading={true} />
+  <GitHubActivity server:defer locale={locale}>
+    <GitHubActivityView
+      slot="fallback"
+      snapshot={FALLBACK_GITHUB_SNAPSHOT}
+      isLoading={true}
+      locale={locale}
+    />
   </GitHubActivity>
 
   <!-- 02: Infrastructure Stack Schematic -->
-  <StackSchematic />
+  <StackSchematic locale={locale} />
 
   <!-- 03 & 04: Career Lineage + Public Repos & Archive -->
   <section class="w-full border-b border-[var(--rule)]">
@@ -162,7 +178,7 @@ const initialClock = formatBucharestClock();
         class="border-b border-[var(--rule)] py-10 sm:py-12 md:border-b-0 md:border-r md:pr-10 lg:pr-12"
         aria-labelledby="career-heading"
       >
-        <SectionHeader id="career-heading" number="03" title="Career Lineage (15+ Yrs)" />
+        <SectionHeader id="career-heading" number="03" title={ui.sections.career[locale]} />
 
         <div>
           {
@@ -178,14 +194,14 @@ const initialClock = formatBucharestClock();
                     {item.role}
                   </h3>
                   <span class="shrink-0 font-mono text-xs uppercase text-[var(--ink-muted)] sm:text-[13px]">
-                    {item.period}
+                    {item.period[locale]}
                   </span>
                 </div>
                 <p class="my-1.5 font-mono text-xs text-[var(--signal)] sm:text-[13px]">
-                  {item.organization}
+                  {item.organization[locale]}
                 </p>
                 <p class="m-0 text-[14.5px] leading-[1.6] text-[var(--ink-muted)] sm:text-[15px]">
-                  {item.summary}
+                  {item.summary[locale]}
                 </p>
               </article>
             ))
@@ -194,7 +210,7 @@ const initialClock = formatBucharestClock();
       </div>
 
       <div class="py-10 sm:py-12 md:pl-10 lg:pl-12" aria-labelledby="repos-heading">
-        <SectionHeader id="repos-heading" number="04" title="Public Repos & Archive" />
+        <SectionHeader id="repos-heading" number="04" title={ui.sections.repos[locale]} />
 
         <div>
           {
@@ -215,7 +231,7 @@ const initialClock = formatBucharestClock();
                     {repo.name} ↗
                   </a>
                   <p class="m-0 mt-1 text-[14.5px] leading-[1.6] text-[var(--ink-muted)] sm:text-[15px]">
-                    {repo.description}
+                    {repo.description[locale]}
                   </p>
                 </div>
                 <span class="whitespace-nowrap font-mono text-xs text-[var(--ink-muted)] sm:text-[13px]">
@@ -229,7 +245,7 @@ const initialClock = formatBucharestClock();
         <div
           class="mt-4 border-t border-dashed border-[var(--rule)] pt-3.5 font-mono text-[13px] leading-[1.7] text-[var(--ink-muted)]"
         >
-          <strong class="font-semibold text-[var(--ink)]">PORTFOLIO ARCHIVE:</strong>
+          <strong class="font-semibold text-[var(--ink)]">{t.portfolioArchive[locale]}</strong>
           {
             portfolioArchive.map((item, idx) => (
               <>
@@ -254,7 +270,7 @@ const initialClock = formatBucharestClock();
   <!-- 05: Verified Certifications -->
   <section class="w-full" aria-labelledby="certs-heading">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
-      <SectionHeader id="certs-heading" number="05" title="Verified Certifications" />
+      <SectionHeader id="certs-heading" number="05" title={ui.sections.certs[locale]} />
 
       <div class="grid grid-cols-1 border border-[var(--rule)] sm:grid-cols-3">
         {
@@ -274,7 +290,7 @@ const initialClock = formatBucharestClock();
                 </div>
               </div>
               <span class="font-mono text-[13px] text-[var(--ink-muted)] group-hover:text-[var(--signal)]">
-                {cert.linkLabel} ↗
+                {cert.linkLabel[locale]} ↗
               </span>
             </a>
           ))
@@ -285,13 +301,17 @@ const initialClock = formatBucharestClock();
 </BaseLayout>
 
 <script>
-  import { formatBucharestClock } from '../lib/clock';
+  import { isLocale } from '../../i18n/locales';
+  import { formatBucharestClock } from '../../lib/clock';
+
+  const lang = document.documentElement.lang;
+  const locale = isLocale(lang) ? lang : 'en';
 
   const clockEls = document.querySelectorAll<HTMLElement>('[data-sibiu-clock]');
   if (clockEls.length > 0) {
     const updateClock = () => {
       try {
-        const formatted = formatBucharestClock();
+        const formatted = formatBucharestClock(new Date(), locale);
         if (formatted) {
           clockEls.forEach((el) => {
             el.textContent = formatted;

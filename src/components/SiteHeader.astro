@@ -1,12 +1,18 @@
 ---
 import Monogram from './Monogram.astro';
 import { navItems } from '../data/site';
+import { LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 
 interface Props {
-  currentPath: string;
+  /** Locale-neutral path of the current page, used for the active nav state. */
+  currentPath: RoutePath;
+  /** Locale-neutral path the language switcher links to. */
+  switcherPath: RoutePath;
+  locale: Locale;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, switcherPath, locale } = Astro.props;
 const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 const activePath = normalize(currentPath);
 
@@ -16,57 +22,115 @@ const navLinkClass = (isActive: boolean) => [
     ? 'border-[var(--signal)] font-semibold text-[var(--signal)]'
     : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]',
 ];
+
+const controlClass =
+  'cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]';
 ---
 
 <header class="w-full border-b border-[var(--rule)] bg-[var(--paper)] font-mono">
-  <div class="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+  <div class="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-5 py-4 sm:gap-4 sm:px-8 lg:px-12">
     <a
-      href="/"
-      class="inline-flex items-center gap-3 text-sm font-semibold tracking-[0.03em] text-[var(--ink)] no-underline transition-colors hover:text-[var(--signal)]"
+      href={localizePath(locale, '/')}
+      class="inline-flex min-w-0 items-center gap-3 text-sm font-semibold tracking-[0.03em] text-[var(--ink)] no-underline transition-colors hover:text-[var(--signal)]"
     >
       <Monogram size={22} />
-      <span>THE-WHIZ.DEV</span>
+      <span class="truncate">THE-WHIZ.DEV</span>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-7 text-[13px] sm:inline-flex">
+    <nav aria-label={ui.nav.primaryLabel[locale]} class="hidden items-center gap-7 text-[13px] sm:inline-flex">
       {
         navItems.map((item) => {
           const isActive = activePath === item.href;
           return (
             <a
-              href={item.href}
+              href={localizePath(locale, item.href)}
               aria-current={isActive ? 'page' : undefined}
               class:list={navLinkClass(isActive)}
             >
-              {item.label}
+              {item.label[locale]}
             </a>
           );
         })
       }
     </nav>
 
-    <div class="inline-flex items-center gap-2">
+    <div class="inline-flex shrink-0 items-stretch gap-2">
+      <nav
+        aria-label={ui.nav.language[locale]}
+        class="inline-flex overflow-hidden rounded-[3px] border border-[var(--rule)] text-[13px]"
+      >
+        {
+          LOCALES.map((l) => (
+            <a
+              href={localizePath(l, switcherPath)}
+              hreflang={l}
+              lang={l}
+              aria-label={LOCALE_META[l].name}
+              aria-current={l === locale ? 'true' : undefined}
+              class:list={[
+                'px-2 py-1.5 no-underline transition-colors',
+                l === locale
+                  ? 'bg-[var(--ink)] font-semibold text-[var(--paper)]'
+                  : 'text-[var(--ink-muted)] hover:bg-[var(--paper-alt)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {LOCALE_META[l].label}
+            </a>
+          ))
+        }
+      </nav>
       <button
         type="button"
         data-open-cmd
-        aria-label="Open quick jump palette"
-        class="cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent px-3 py-1.5 font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
+        aria-label={ui.palette.open[locale]}
+        class:list={[controlClass, 'hidden px-3 py-1.5 sm:inline-block']}
       >
         ⌘K
       </button>
       <button
         type="button"
         data-theme-toggle
-        aria-label="Toggle color theme"
-        class="cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent px-3 py-1.5 font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
+        aria-label={ui.theme.toggle[locale]}
+        data-label-to-light={ui.theme.toLight[locale]}
+        data-label-to-dark={ui.theme.toDark[locale]}
+        class:list={[controlClass, 'inline-flex items-center justify-center px-2.5']}
       >
-        Dark
+        <svg
+          data-theme-icon="moon"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+        </svg>
+        <svg
+          data-theme-icon="sun"
+          viewBox="0 0 24 24"
+          width="15"
+          height="15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+          ></path>
+        </svg>
       </button>
     </div>
   </div>
 
   <nav
-    aria-label="Mobile navigation"
+    aria-label={ui.nav.mobileLabel[locale]}
     class="border-t border-[var(--rule)] bg-[var(--paper-alt)] sm:hidden"
   >
     <div class="mx-auto flex w-full max-w-[1360px] items-center gap-6 px-5 py-2.5 text-[13px]">
@@ -75,11 +139,11 @@ const navLinkClass = (isActive: boolean) => [
           const isActive = activePath === item.href;
           return (
             <a
-              href={item.href}
+              href={localizePath(locale, item.href)}
               aria-current={isActive ? 'page' : undefined}
               class:list={navLinkClass(isActive)}
             >
-              {item.label}
+              {item.label[locale]}
             </a>
           );
         })
