@@ -1,5 +1,57 @@
 ---
-import { commandItems } from '../data/site';
+import { paletteRoutes, profile, socials } from '../data/site';
+import { LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
+import { fill, ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Locale-neutral path the language commands switch to. */
+  switcherPath: RoutePath;
+}
+
+type CommandItem =
+  | { label: string; hint: string; kind: 'route'; value: string }
+  | { label: string; hint: string; kind: 'mailto'; value: `mailto:${string}` }
+  | { label: string; hint: string; kind: 'external'; value: string }
+  | { label: string; hint: string; kind: 'theme' };
+
+const { locale, switcherPath } = Astro.props;
+const t = ui.palette;
+
+const commandItems: CommandItem[] = [
+  ...paletteRoutes.map(
+    (route): CommandItem => ({
+      label: fill(t.goTo[locale], { page: route.label[locale] }),
+      hint: localizePath(locale, route.href),
+      kind: 'route',
+      value: localizePath(locale, route.href),
+    }),
+  ),
+  {
+    label: fill(t.email[locale], { email: profile.email }),
+    hint: '✉',
+    kind: 'mailto',
+    value: `mailto:${profile.email}`,
+  },
+  { label: t.resume[locale], hint: '↗', kind: 'external', value: profile.resumeUrl[locale] },
+  { label: t.theme[locale], hint: 'T', kind: 'theme' },
+  ...LOCALES.filter((l) => l !== locale).map(
+    (l): CommandItem => ({
+      label: fill(t.language[locale], { language: LOCALE_META[l].name }),
+      hint: LOCALE_META[l].label,
+      kind: 'route',
+      value: localizePath(l, switcherPath),
+    }),
+  ),
+  ...socials.map(
+    (s): CommandItem => ({
+      label: fill(t.social[locale], { name: s.name }),
+      hint: '↗',
+      kind: 'external',
+      value: s.url,
+    }),
+  ),
+];
 ---
 
 <dialog
@@ -10,13 +62,13 @@ import { commandItems } from '../data/site';
   <div
     class="flex items-center justify-between border-b border-[var(--rule)] bg-[var(--paper-alt)] px-4 py-3 font-mono text-xs text-[var(--ink-muted)]"
   >
-    <span id="cmd-palette-title">Quick Jump (⌘K)</span>
+    <span id="cmd-palette-title">{t.title[locale]}</span>
     <button
       type="button"
       data-cmd-close
       class="cursor-pointer border-0 bg-transparent p-0 font-mono text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
     >
-      ESC to close
+      {t.close[locale]}
     </button>
   </div>
 
@@ -26,13 +78,13 @@ import { commandItems } from '../data/site';
       type="search"
       autocomplete="off"
       spellcheck="false"
-      placeholder="Filter routes or actions..."
-      aria-label="Filter commands"
+      placeholder={t.placeholder[locale]}
+      aria-label={t.filterLabel[locale]}
       class="w-full border-0 bg-transparent font-mono text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
     />
   </div>
 
-  <div id="cmd-list" role="listbox" aria-label="Commands" class="max-h-[360px] overflow-y-auto">
+  <div id="cmd-list" role="listbox" aria-label={t.listLabel[locale]} class="max-h-[360px] overflow-y-auto">
     {
       commandItems.map((cmd, idx) => (
         <button

@@ -5,29 +5,31 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import { profile } from '../data/site';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
 
 interface Props {
   title: string;
   description: string;
-  canonicalPath?: string;
+  /** Locale-neutral path of the page (`/books`, not `/de/buecher`). The 404 page has no translated twins. */
+  canonicalPath: RoutePath | '/404';
+  locale: Locale;
   noindex?: boolean;
 }
 
-const {
-  title,
-  description,
-  canonicalPath = Astro.url.pathname,
-  noindex = false,
-} = Astro.props;
+const { title, description, canonicalPath, locale, noindex = false } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${profile.domain}`;
-const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const route = canonicalPath === '/404' ? undefined : canonicalPath;
+const pageUrl = (l: Locale) => `${siteOrigin}${route ? localizePath(l, route) : canonicalPath}`;
+const canonicalUrl = pageUrl(locale);
+const alternates = LOCALES.map((l) => ({ hreflang: l, href: pageUrl(l) }));
+// The 404 page has no translated twin, so switch languages via the overview.
+const switcherPath: RoutePath = route ?? '/';
 const ogImageUrl = `${siteOrigin}/og-card.png`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,9 +54,24 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !noindex &&
+        alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
+    }
+    {
+      !noindex && (
+        <link rel="alternate" hreflang="x-default" href={pageUrl(DEFAULT_LOCALE)} />
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {
+      LOCALES.filter((l) => l !== locale).map((l) => (
+        <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+      ))
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
@@ -70,14 +87,14 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)]">
     <div class="flex min-h-dvh w-full flex-col bg-[var(--paper)] text-[var(--ink)]">
-      <SiteHeader currentPath={normalizedPath} />
+      <SiteHeader currentPath={route} switcherPath={switcherPath} locale={locale} />
       <main class="flex-1">
         <slot />
       </main>
-      <SiteFooter />
+      <SiteFooter locale={locale} />
     </div>
 
-    <CommandPalette />
+    <CommandPalette locale={locale} switcherPath={switcherPath} />
     <SpeedInsights />
 
     <script>
@@ -92,12 +109,9 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
       function syncThemeButtons() {
         const isDark = getCurrentTheme() === 'dark';
         document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
-          btn.textContent = isDark ? 'Light' : 'Dark';
           btn.setAttribute('aria-pressed', String(isDark));
-          btn.setAttribute(
-            'aria-label',
-            isDark ? 'Switch to light theme' : 'Switch to dark theme',
-          );
+          const label = isDark ? btn.dataset.labelToLight : btn.dataset.labelToDark;
+          if (label) btn.setAttribute('aria-label', label);
         });
       }
 

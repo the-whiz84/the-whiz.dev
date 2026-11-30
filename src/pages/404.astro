@@ -1,52 +1,77 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profile } from '../data/site';
+import { navItems, profile } from '../data/site';
+import { DEFAULT_LOCALE, LOCALES, localizePath } from '../i18n/locales';
+import { ui } from '../i18n/ui';
+
+const t = ui.notFound;
 ---
 
+<!--
+  Vercel serves this one 404.html for every unknown path, including /ro/* and /de/*,
+  so the page carries all three languages and the inline script below picks one
+  from the URL. Without JavaScript it stays in English.
+-->
 <BaseLayout
   title={`404 // Route Not Found — ${profile.domain}`}
-  description="The requested route does not exist on the-whiz.dev."
+  description={t.description.en}
   canonicalPath="/404"
+  locale="en"
   noindex={true}
 >
   <section class="w-full">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-      <div class="max-w-[720px]">
-        <p class="m-0 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--signal)] sm:text-[13px]">
-          ERR 404 // ROUTE NOT FOUND
-        </p>
-        <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[46px]">
-          Nothing mapped at this path.
-        </h1>
-        <p class="my-5 max-w-[54ch] text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
-          The document or endpoint you asked for has moved or never existed. Jump back to a known page or press{' '}
-          <kbd class="rounded-[2px] border border-[var(--rule)] bg-[var(--paper-alt)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
-            ⌘K
-          </kbd>{' '}
-          to search routes.
-        </p>
+      {
+        LOCALES.map((locale) => (
+          <div
+            class="max-w-[720px]"
+            data-not-found={locale}
+            lang={locale}
+            hidden={locale !== DEFAULT_LOCALE}
+          >
+            <p class="m-0 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--signal)] sm:text-[13px]">
+              {t.eyebrow[locale]}
+            </p>
+            <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[46px]">
+              {t.heading[locale]}
+            </h1>
+            <p class="my-5 max-w-[54ch] text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
+              {t.bodyBefore[locale]}<kbd class="rounded-[2px] border border-[var(--rule)] bg-[var(--paper-alt)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">⌘K</kbd>{t.bodyAfter[locale]}
+            </p>
 
-        <div class="mt-7 flex flex-wrap gap-2.5">
-          <a
-            href="/"
-            class="rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-white"
-          >
-            ← Overview
-          </a>
-          <a
-            href="/now"
-            class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
-          >
-            /now
-          </a>
-          <a
-            href="/colophon"
-            class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
-          >
-            /colophon
-          </a>
-        </div>
-      </div>
+            <div class="mt-7 flex flex-wrap gap-2.5">
+              <a
+                href={localizePath(locale, '/')}
+                class="rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-white"
+              >
+                {t.overview[locale]}
+              </a>
+              {
+                navItems
+                  .filter((item) => item.href !== '/')
+                  .map((item) => (
+                    <a
+                      href={localizePath(locale, item.href)}
+                      class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
+                    >
+                      {item.label[locale]}
+                    </a>
+                  ))
+              }
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
+
+  <script is:inline define:vars={{ prefixed: LOCALES.filter((l) => l !== DEFAULT_LOCALE) }}>
+    var locale = window.location.pathname.split('/')[1];
+    if (prefixed.indexOf(locale) !== -1) {
+      document.querySelectorAll('[data-not-found]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-not-found') !== locale;
+      });
+      document.documentElement.lang = locale;
+    }
+  </script>
 </BaseLayout>

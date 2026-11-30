@@ -1,6 +1,11 @@
 import { BUCHAREST_TIMEZONE } from '../lib/clock';
+import { same, type L10n, type RoutePath } from '../i18n/locales';
+import { ui } from '../i18n/ui';
 
 export { formatBucharestClock } from '../lib/clock';
+
+// Translations sit next to the English source so an edit to one shows the
+// others. Job titles, product names, and book titles stay in English.
 
 export interface SocialLink {
   name: string;
@@ -8,36 +13,30 @@ export interface SocialLink {
 }
 
 export interface NavItem {
-  label: string;
-  href: `/${string}`;
+  label: L10n;
+  href: RoutePath;
 }
-
-export type CommandItem =
-  | { id: string; label: string; hint: string; kind: 'route'; value: `/${string}` }
-  | { id: string; label: string; hint: string; kind: 'mailto'; value: `mailto:${string}` }
-  | { id: string; label: string; hint: string; kind: 'external'; value: string }
-  | { id: string; label: string; hint: string; kind: 'theme' };
 
 export interface StackLayer {
   id: string;
   code: string;
-  label: string;
-  title: string;
-  description: string;
+  label: L10n;
+  title: L10n;
+  description: L10n;
   tags: string[];
-  scope: string;
+  scope: L10n;
 }
 
 export interface CareerEntry {
   role: string;
-  period: string;
-  organization: string;
-  summary: string;
+  period: L10n;
+  organization: L10n;
+  summary: L10n;
 }
 
 export interface RepoHighlight {
   name: string;
-  description: string;
+  description: L10n;
   tag: string;
   url: string;
 }
@@ -50,19 +49,19 @@ export interface ArchiveEntry {
 export interface Certification {
   issuer: string;
   title: string;
-  linkLabel: string;
+  linkLabel: L10n;
   url: string;
 }
 
 export interface SpecEntryLink {
   href: string;
-  text: string;
-  suffix?: string;
+  text: L10n;
+  suffix?: L10n;
 }
 
 export interface SpecEntry {
-  label: string;
-  detail: string;
+  label: L10n;
+  detail: L10n;
   link?: SpecEntryLink;
 }
 
@@ -71,23 +70,31 @@ export const profile = {
   handle: 'The-Whiz',
   domain: 'the-whiz.dev',
   role: 'HPC & Linux Infrastructure Engineer',
-  lead: 'Keeping mission-critical automotive HPC infrastructure reliable from Romania. Fifteen years climbing from hardware diagnostics and Okta IAM to RHEL fleet automation, Puppet, MN4DCM monitoring, and AWS architecture.',
+  lead: {
+    en: 'Keeping mission-critical HPC infrastructure reliable for a major German automaker, from Romania. Fifteen years climbing from a Level 1 call center through hardware diagnostics and Okta IAM to RHEL fleet automation with Puppet, Icinga monitoring, and AWS architecture.',
+    ro: 'Asigur din România funcționarea fiabilă a infrastructurii HPC critice pentru un mare producător auto german. Cincisprezece ani de evoluție, de la un call center de nivel 1, prin diagnoză hardware și Okta IAM, la automatizarea flotelor RHEL cu Puppet, monitorizare Icinga și arhitectură AWS.',
+    de: 'Zuverlässiger Betrieb geschäftskritischer HPC-Infrastruktur für einen großen deutschen Automobilhersteller – von Rumänien aus. Fünfzehn Jahre Entwicklung vom First-Level-Callcenter über Hardware-Diagnose und Okta IAM bis hin zu RHEL-Flottenautomatisierung mit Puppet, Icinga-Monitoring und AWS-Architektur.',
+  },
   email: 'radu@the-whiz.dev',
-  resumeUrl: '/files/Resume.pdf',
-  location: 'Sibiu, Romania',
+  resumeUrl: { en: '/files/Resume.pdf', ro: '/files/CV.pdf', de: '/files/Lebenslauf.pdf' },
+  location: { en: 'Sibiu, Romania', ro: 'Sibiu, România', de: 'Sibiu (Hermannstadt), Rumänien' },
   locationUrl: 'https://maps.app.goo.gl/riqMDNYqAJRaxHdr9',
   timezone: BUCHAREST_TIMEZONE,
   githubUsername: 'the-whiz84',
-  currentRoleShort: 'Bull Romania · Automotive HPC',
+  currentRoleShort: {
+    en: 'Bull Romania · Automotive HPC',
+    ro: 'Bull Romania · HPC auto',
+    de: 'Bull Romania · Automotive-HPC',
+  },
   certificationsShort: 'AWS SAA · CompTIA Linux+',
   coreStackShort: 'RHEL · Puppet · Python · AWS',
-} as const;
+} as const satisfies Record<string, string | L10n>;
 
 export const navItems: NavItem[] = [
-  { label: 'Overview', href: '/' },
-  { label: '/now', href: '/now' },
-  { label: '/books', href: '/books' },
-  { label: '/colophon', href: '/colophon' },
+  { label: { en: 'Overview', ro: 'Prezentare', de: 'Übersicht' }, href: '/' },
+  { label: ui.pages.now, href: '/now' },
+  { label: ui.pages.books, href: '/books' },
+  { label: ui.pages.colophon, href: '/colophon' },
 ];
 
 export const socials: SocialLink[] = [
@@ -96,141 +103,192 @@ export const socials: SocialLink[] = [
   { name: 'X', url: 'https://x.com/the_whiz84' },
 ];
 
-export const commandItems: CommandItem[] = [
-  { id: 'home', label: 'Go to Overview', hint: '/', kind: 'route', value: '/' },
-  { id: 'now', label: 'Go to /now', hint: '/now', kind: 'route', value: '/now' },
-  { id: 'books', label: 'Go to /books', hint: '/books', kind: 'route', value: '/books' },
-  { id: 'colophon', label: 'Go to /colophon', hint: '/colophon', kind: 'route', value: '/colophon' },
-  { id: 'privacy', label: 'Go to /privacy', hint: '/privacy', kind: 'route', value: '/privacy' },
-  {
-    id: 'email',
-    label: `Email ${profile.email}`,
-    hint: '✉',
-    kind: 'mailto',
-    value: `mailto:${profile.email}`,
-  },
-  {
-    id: 'resume',
-    label: 'Open Resume.pdf',
-    hint: '↗',
-    kind: 'external',
-    value: profile.resumeUrl,
-  },
-  { id: 'theme', label: 'Toggle Light / Dark theme', hint: 'T', kind: 'theme' },
-  ...socials.map(
-    (s): CommandItem => ({
-      id: s.name.toLowerCase(),
-      label: `Open ${s.name}`,
-      hint: '↗',
-      kind: 'external',
-      value: s.url,
-    }),
-  ),
-];
+/** Routes listed in the ⌘K palette, in order. */
+export const paletteRoutes: NavItem[] = [...navItems, { label: ui.pages.privacy, href: '/privacy' }];
 
 export const stackLayers: StackLayer[] = [
   {
     id: 'rhel',
     code: 'L1',
-    label: 'RHEL & Linux',
-    title: 'Automotive HPC & RHEL Fleet Infrastructure',
-    description:
-      'Infrastructure operations for mission-critical Red Hat Enterprise Linux server fleets supporting a major German automaker—patching, incident triage, and reliability across continuous ATOS → Eviden → Bull tenure.',
+    label: same('RHEL & Linux'),
+    title: {
+      en: 'Automotive HPC & RHEL Fleet Infrastructure',
+      ro: 'Infrastructură HPC auto & flote RHEL',
+      de: 'Automotive-HPC- & RHEL-Flotteninfrastruktur',
+    },
+    description: {
+      en: 'Infrastructure operations for mission-critical Red Hat Enterprise Linux server fleets supporting a major German automaker—patching, incident triage, and reliability across continuous ATOS → Eviden → Bull tenure.',
+      ro: 'Operarea infrastructurii pentru flote critice de servere Red Hat Enterprise Linux care deservesc un mare producător auto german: patching, triajul incidentelor și fiabilitate, pe parcursul unui angajament continuu ATOS → Eviden → Bull.',
+      de: 'Infrastrukturbetrieb für geschäftskritische Red-Hat-Enterprise-Linux-Serverflotten eines großen deutschen Automobilherstellers – Patching, Incident-Triage und Zuverlässigkeit über eine durchgehende Tätigkeit bei ATOS → Eviden → Bull hinweg.',
+    },
     tags: ['RHEL', 'Bash', 'CompTIA Linux+'],
-    scope: '2022–Present · Continuous Engagement',
+    scope: {
+      en: '2022–Present · Continuous Engagement',
+      ro: '2022–prezent · Angajament continuu',
+      de: '2022–heute · Durchgehender Projekteinsatz',
+    },
   },
   {
     id: 'puppet',
     code: 'L2',
-    label: 'Puppet & Patching',
-    title: 'Declarative Patching & Configuration Management',
-    description:
-      'Automated RHEL server configuration and repeatable patch cycles with Puppet, replacing manual host drift with auditable, reproducible state.',
+    label: same('Puppet & Patching'),
+    title: {
+      en: 'Declarative Patching & Configuration Management',
+      ro: 'Patching declarativ & managementul configurației',
+      de: 'Deklaratives Patching & Konfigurationsmanagement',
+    },
+    description: {
+      en: 'Automated RHEL server configuration and repeatable patch cycles with Puppet, replacing manual host drift with auditable, reproducible state.',
+      ro: 'Configurare automată a serverelor RHEL și cicluri de patching repetabile cu Puppet, înlocuind deriva manuală a hosturilor cu o stare auditabilă și reproductibilă.',
+      de: 'Automatisierte RHEL-Serverkonfiguration und wiederholbare Patch-Zyklen mit Puppet – manueller Konfigurationsdrift wird durch einen auditierbaren, reproduzierbaren Zustand ersetzt.',
+    },
     tags: ['Puppet', 'Git', 'Shell Automation', 'RHEL'],
-    scope: 'Fleet-wide consistency & controlled rollouts',
+    scope: {
+      en: 'Fleet-wide consistency & controlled rollouts',
+      ro: 'Consistență la nivelul flotei & rollout-uri controlate',
+      de: 'Flottenweite Konsistenz & kontrollierte Rollouts',
+    },
   },
   {
     id: 'migrations',
     code: 'L3',
-    label: 'MN4DCM & Migrations',
-    title: 'Datacenter Monitoring & Platform Migrations',
-    description:
-      'Operated Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) and executed RHV-Manager to vSphere cluster migrations alongside remote-site infrastructure transitions.',
-    tags: ['Fujitsu MN4DCM', 'RHV → vSphere', 'Migrations'],
-    scope: 'High-availability infrastructure cutovers',
+    label: { en: 'MN4DCM & Migrations', ro: 'MN4DCM & migrări', de: 'MN4DCM & Migrationen' },
+    title: {
+      en: 'Datacenter Monitoring & Platform Migrations',
+      ro: 'Monitorizare datacenter & migrări de platformă',
+      de: 'Rechenzentrums-Monitoring & Plattformmigrationen',
+    },
+    description: {
+      en: 'Operated Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) and moved monitoring to Icinga; executed RHEL 7.9 → 8.10 server migrations and RHV-Manager to vSphere cluster migrations alongside remote-site infrastructure transitions.',
+      ro: 'Operarea Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) și trecerea monitorizării pe Icinga; migrarea serverelor de la RHEL 7.9 la 8.10 și a clusterelor din RHV-Manager în vSphere, alături de tranziții ale infrastructurii din locații la distanță.',
+      de: 'Betrieb von Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) und Umstellung des Monitorings auf Icinga; Migration der Server von RHEL 7.9 auf 8.10, Cluster-Migrationen von RHV-Manager zu vSphere und Infrastruktur-Transitionen an Remote-Standorten.',
+    },
+    tags: ['MN4DCM → Icinga', 'RHEL 7.9 → 8.10', 'RHV → vSphere'],
+    scope: {
+      en: 'High-availability infrastructure cutovers',
+      ro: 'Cutover-uri de infrastructură cu disponibilitate ridicată',
+      de: 'Hochverfügbare Infrastruktur-Umstellungen',
+    },
   },
   {
     id: 'iam',
     code: 'L4',
-    label: 'IAM & Federation',
-    title: 'Enterprise Identity & Access Federation',
-    description:
-      'Resolved high-complexity Okta federation tickets spanning on-prem Access Gateway, SAML 2.0 assertions, OIDC flows, MFA policies, and SCIM lifecycle provisioning.',
+    label: { en: 'IAM & Federation', ro: 'IAM & federare', de: 'IAM & Föderation' },
+    title: {
+      en: 'Enterprise Identity & Access Federation',
+      ro: 'Federarea identităților și a accesului enterprise',
+      de: 'Enterprise-Identitäts- & Zugriffsföderation',
+    },
+    description: {
+      en: 'Resolved high-complexity Okta federation tickets spanning on-prem Access Gateway, SAML 2.0 assertions, OIDC flows, MFA policies, and SCIM lifecycle provisioning.',
+      ro: 'Rezolvarea tichetelor Okta de federare de complexitate ridicată: Access Gateway on-prem, aserțiuni SAML 2.0, fluxuri OIDC, politici MFA și provisioning SCIM pe tot ciclul de viață.',
+      de: 'Lösung hochkomplexer Okta-Föderationstickets rund um On-Prem Access Gateway, SAML-2.0-Assertions, OIDC-Flows, MFA-Richtlinien und SCIM-Lifecycle-Provisioning.',
+    },
     tags: ['Okta', 'SAML 2.0', 'OIDC', 'SCIM / MFA'],
-    scope: '2020–2022 · Enterprise IAM Support',
+    scope: {
+      en: '2020–2022 · Enterprise IAM Support',
+      ro: '2020–2022 · Suport IAM enterprise',
+      de: '2020–2022 · Enterprise-IAM-Support',
+    },
   },
   {
     id: 'aws',
     code: 'L5',
-    label: 'AWS & Scripting',
-    title: 'Cloud Architecture & Automation Scripting',
-    description:
-      'AWS Solutions Architect – Associate certified; writes Python and Bash automation utilities alongside web tooling and continuous cloud study.',
+    label: same('AWS & Scripting'),
+    title: {
+      en: 'Cloud Architecture & Automation Scripting',
+      ro: 'Arhitectură cloud & scripturi de automatizare',
+      de: 'Cloud-Architektur & Automatisierungsskripte',
+    },
+    description: {
+      en: 'AWS Solutions Architect – Associate certified; writes Python and Bash automation utilities alongside web tooling and continuous cloud study.',
+      ro: 'Certificare AWS Solutions Architect – Associate; utilitare de automatizare în Python și Bash, unelte web și studiu continuu al cloud-ului.',
+      de: 'Zertifiziert als AWS Solutions Architect – Associate; entwickelt Automatisierungs-Tools in Python und Bash sowie Web-Tooling, mit kontinuierlicher Weiterbildung im Cloud-Bereich.',
+    },
     tags: ['AWS SAA', 'Python', 'Bash', 'GitHub'],
-    scope: 'Cloud architecture & personal builds',
+    scope: {
+      en: 'Cloud architecture & personal builds',
+      ro: 'Arhitectură cloud & proiecte personale',
+      de: 'Cloud-Architektur & eigene Projekte',
+    },
   },
 ];
 
 export const career: CareerEntry[] = [
   {
     role: 'HPC Technical Engineer',
-    period: '2022 – Present',
-    organization: 'Bull Romania ← Eviden ← ATOS (Continuous Track)',
-    summary:
-      'Continuous 4+ year automotive HPC infrastructure engagement across corporate spin-offs: RHEL fleet automation with Puppet, Fujitsu MN4DCM monitoring, RHV → vSphere cluster migrations, and remote-site transitions.',
+    period: { en: '2022 – Present', ro: '2022 – prezent', de: '2022 – heute' },
+    organization: {
+      en: 'Bull Romania ← Eviden ← ATOS (Continuous Track)',
+      ro: 'Bull Romania ← Eviden ← ATOS (parcurs continuu)',
+      de: 'Bull Romania ← Eviden ← ATOS (durchgehend)',
+    },
+    summary: {
+      en: 'Continuous 4+ year automotive HPC infrastructure engagement across corporate spin-offs: RHEL fleet automation with Puppet, Fujitsu MN4DCM monitoring and its move to Icinga, RHEL 7.9 → 8.10 and RHV → vSphere migrations, and remote-site transitions.',
+      ro: 'Peste 4 ani de activitate continuă pe infrastructura HPC auto, de-a lungul mai multor spin-off-uri corporative: automatizarea flotelor RHEL cu Puppet, monitorizare Fujitsu MN4DCM și trecerea la Icinga, migrări RHEL 7.9 → 8.10 și RHV → vSphere, precum și tranziții ale locațiilor la distanță.',
+      de: 'Über 4 Jahre durchgehender Einsatz in der Automotive-HPC-Infrastruktur über mehrere Unternehmensausgründungen hinweg: RHEL-Flottenautomatisierung mit Puppet, Fujitsu-MN4DCM-Monitoring und dessen Umstellung auf Icinga, Migrationen von RHEL 7.9 auf 8.10 und von RHV zu vSphere sowie Transitionen von Remote-Standorten.',
+    },
   },
   {
     role: 'Technical Support Engineer — Okta IAM',
-    period: '2020 – 2022',
-    organization: 'CGS Romania',
-    summary:
-      'Enterprise SSO, MFA, and lifecycle federation troubleshooting across SAML, OIDC, SCIM, and Okta Access Gateway.',
+    period: same('2020 – 2022'),
+    organization: same('CGS Romania'),
+    summary: {
+      en: 'Enterprise SSO, MFA, and lifecycle federation troubleshooting across SAML, OIDC, SCIM, and Okta Access Gateway.',
+      ro: 'Depanare enterprise pentru SSO, MFA și federarea ciclului de viață al identităților, pe SAML, OIDC, SCIM și Okta Access Gateway.',
+      de: 'Troubleshooting für Enterprise-SSO, MFA und Lifecycle-Föderation über SAML, OIDC, SCIM und Okta Access Gateway.',
+    },
   },
   {
     role: 'L2 Mentor (Dell) · Support (Lenovo / Sprint)',
-    period: '2012 – 2020',
-    organization: 'CGS Romania',
-    summary:
-      'Eight-year progression from back-office operations to L2 mentor: hardware and OS root-cause diagnostics, training material authoring, and L3 Jira escalation management.',
+    period: same('2012 – 2020'),
+    organization: same('CGS Romania'),
+    summary: {
+      en: 'Eight-year progression from back-office operations to L2 mentor: hardware and OS root-cause diagnostics, training material authoring, and L3 Jira escalation management.',
+      ro: 'Opt ani de evoluție, de la operațiuni back-office la mentor L2: diagnoza cauzelor de bază pentru hardware și sisteme de operare, redactarea materialelor de training și gestionarea escaladărilor L3 în Jira.',
+      de: 'Acht Jahre Entwicklung vom Back-Office zum L2-Mentor: Root-Cause-Diagnose für Hardware und Betriebssysteme, Erstellung von Schulungsunterlagen und Management von L3-Eskalationen in Jira.',
+    },
   },
 ];
 
 export const publicRepos: RepoHighlight[] = [
   {
     name: 'Python Projects (100 Days)',
-    description:
-      'Automation scripts, Pandas and Matplotlib data analysis, Selenium tooling, and Flask utilities built across 100 Days of Code.',
+    description: {
+      en: 'Automation scripts, Pandas and Matplotlib data analysis, Selenium tooling, and Flask utilities built across 100 Days of Code.',
+      ro: 'Scripturi de automatizare, analiză de date cu Pandas și Matplotlib, unelte Selenium și utilitare Flask, realizate pe parcursul 100 Days of Code.',
+      de: 'Automatisierungsskripte, Datenanalyse mit Pandas und Matplotlib, Selenium-Tooling und Flask-Utilities aus 100 Days of Code.',
+    },
     tag: 'PYTHON',
     url: 'https://github.com/the-whiz84/Python_Projects',
   },
   {
     name: 'Bash Scripting',
-    description:
-      'Linux shell scripting exercises and practical system administration utilities.',
+    description: {
+      en: 'Linux shell scripting exercises and practical system administration utilities.',
+      ro: 'Exerciții de scripting shell pe Linux și utilitare practice de administrare a sistemului.',
+      de: 'Übungen zum Linux-Shell-Scripting und praktische Tools für die Systemadministration.',
+    },
     tag: 'SHELL',
     url: 'https://github.com/the-whiz84/Bash_Scripting',
   },
   {
     name: 'OrganizeIt',
-    description:
-      'Multi-user Flask to-do application backed by PostgreSQL with due-date tracking and task lifecycle management.',
+    description: {
+      en: 'Multi-user Flask to-do application backed by PostgreSQL with due-date tracking and task lifecycle management.',
+      ro: 'Aplicație Flask de tip to-do, multi-utilizator, cu PostgreSQL, termene limită și gestionarea ciclului de viață al sarcinilor.',
+      de: 'Mehrbenutzer-To-do-App mit Flask und PostgreSQL, Fälligkeitsterminen und Aufgaben-Lifecycle-Management.',
+    },
     tag: 'FLASK · POSTGRES',
     url: 'https://github.com/the-whiz84/Flask-ToDo-App',
   },
   {
     name: 'Capstone Blog',
-    description:
-      'Multi-user Flask and SQLAlchemy blog with user registration, login flow, post publishing, and comments.',
+    description: {
+      en: 'Multi-user Flask and SQLAlchemy blog with user registration, login flow, post publishing, and comments.',
+      ro: 'Blog multi-utilizator în Flask și SQLAlchemy, cu înregistrare, autentificare, publicare de articole și comentarii.',
+      de: 'Mehrbenutzer-Blog mit Flask und SQLAlchemy: Registrierung, Login, Veröffentlichung von Beiträgen und Kommentare.',
+    },
     tag: 'FLASK · SQL',
     url: 'https://github.com/the-whiz84/Capstone_Blog_Project',
   },
@@ -255,171 +313,269 @@ export const portfolioArchive: ArchiveEntry[] = [
   },
 ];
 
+const verifyOnCredly: L10n = {
+  en: 'Verify on Credly',
+  ro: 'Verificare pe Credly',
+  de: 'Auf Credly verifizieren',
+};
+
 export const certifications: Certification[] = [
   {
     issuer: 'Amazon Web Services',
     title: 'AWS Certified Solutions Architect – Associate',
-    linkLabel: 'Verify on Credly',
+    linkLabel: verifyOnCredly,
     url: 'https://www.credly.com/badges/c70d8dc4-ebff-4573-b317-cb802b1fbf31/public_url',
   },
   {
     issuer: 'CompTIA',
     title: 'CompTIA Linux+',
-    linkLabel: 'Verify on Credly',
+    linkLabel: verifyOnCredly,
     url: 'https://www.credly.com/badges/ee106ea6-ba34-440b-9f29-3f2a59239e9d/public_url',
   },
   {
     issuer: 'Udemy',
     title: '100 Days of Code: Complete Python Bootcamp',
-    linkLabel: 'View Certificate',
+    linkLabel: { en: 'View Certificate', ro: 'Afișare certificat', de: 'Zertifikat ansehen' },
     url: 'https://www.udemy.com/certificate/UC-a0f21ccd-9840-4158-8bb3-b2d4f39dac93/',
   },
 ];
 
+const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
+
 export const nowMeta = {
-  updatedAt: 'November 2026',
+  /** Year and month (`YYYY-MM`) of the last /now update, formatted per locale. */
+  updatedAt: '2026-11',
   entries: [
     {
-      label: 'Work',
-      detail:
-        'Running automotive HPC infrastructure at Bull Romania—keeping RHEL fleets reliable with Puppet automation, datacenter monitoring, and clean platform migrations.',
+      label: { en: 'Work', ro: 'Profesional', de: 'Beruf' },
+      detail: {
+        en: 'Running automotive HPC infrastructure at Bull Romania—keeping RHEL fleets reliable with Puppet automation, moving servers from RHEL 7.9 to 8.10, and migrating monitoring from MN4DCM to Icinga.',
+        ro: 'Operez infrastructură HPC auto la Bull Romania: flote RHEL fiabile prin automatizare Puppet, migrarea serverelor de la RHEL 7.9 la 8.10 și a monitorizării de la MN4DCM la Icinga.',
+        de: 'Betrieb von Automotive-HPC-Infrastruktur bei Bull Romania – zuverlässige RHEL-Flotten durch Puppet-Automatisierung, Migration der Server von RHEL 7.9 auf 8.10 und des Monitorings von MN4DCM auf Icinga.',
+      },
     },
     {
-      label: 'Studying',
-      detail:
-        'Preparing for AWS Certified DevOps Engineer – Professional alongside practical infrastructure automation and disciplined AI-assisted engineering workflows.',
+      label: { en: 'Studying', ro: 'Studiu', de: 'Weiterbildung' },
+      detail: {
+        en: 'Preparing for AWS Certified DevOps Engineer – Professional alongside practical infrastructure automation and disciplined AI-assisted engineering workflows.',
+        ro: 'Mă pregătesc pentru AWS Certified DevOps Engineer – Professional, alături de automatizare practică a infrastructurii și fluxuri de lucru disciplinate, asistate de AI.',
+        de: 'Vorbereitung auf die Zertifizierung AWS Certified DevOps Engineer – Professional, begleitet von praktischer Infrastrukturautomatisierung und disziplinierten KI-gestützten Engineering-Workflows.',
+      },
     },
     {
-      label: 'Publishing',
-      detail:
-        'Taking Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, through final production for Kindle and paperback, and preparing its tested companion lab repository for public release. Readers can find the labs and errata at ',
-      link: { href: '/shdc', text: 'the-whiz.dev/shdc', suffix: '.' },
+      label: { en: 'Publishing', ro: 'Publicații', de: 'Publikationen' },
+      detail: {
+        en: 'Taking Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, through final production for Kindle and paperback, and preparing its tested companion lab repository for public release. Readers can find the labs and errata at ',
+        ro: 'Finalizez producția cărții Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, pentru Kindle și ediție tipărită, și pregătesc pentru publicare repository-ul de laboratoare testate care o însoțește. Cartea este în limba engleză. Laboratoarele și erata sunt disponibile la ',
+        de: 'Endproduktion von Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, für Kindle und Taschenbuch sowie Vorbereitung des getesteten Begleit-Repositorys mit Labs für die Veröffentlichung. Das Buch erscheint auf Englisch. Labs und Errata finden Sie unter ',
+      },
+      link: shdcLink,
     },
     {
-      label: 'Off-Hours',
-      detail:
-        'Linux tinkering, refining local editor and terminal tooling (Zed, Ghostty), and diving into deep videogames.',
+      label: { en: 'Off-Hours', ro: 'Timp liber', de: 'Freizeit' },
+      detail: {
+        en: 'Linux tinkering, refining local editor and terminal tooling (Zed, Ghostty), and diving into deep videogames.',
+        ro: 'Experimente cu Linux, rafinarea uneltelor locale de editor și terminal (Zed, Ghostty) și jocuri video cu profunzime.',
+        de: 'Linux-Basteleien, Feinschliff an lokalem Editor- und Terminal-Tooling (Zed, Ghostty) und tiefgründige Videospiele.',
+      },
     },
   ] satisfies SpecEntry[],
 };
 
 export const colophonEntries: SpecEntry[] = [
   {
-    label: 'Framework',
-    detail:
-      'Built with Astro 7 and Tailwind CSS v4. Every page pre-renders as static HTML by default, paired with one edge-cached Server Island for live GitHub activity.',
+    label: same('Framework'),
+    detail: {
+      en: 'Built with Astro 7 and Tailwind CSS v4. Every page pre-renders as static HTML by default, paired with one edge-cached Server Island for live GitHub activity.',
+      ro: 'Construit cu Astro 7 și Tailwind CSS v4. Fiecare pagină este pre-randată implicit ca HTML static, împreună cu un Server Island cache-uit la edge pentru activitatea GitHub live.',
+      de: 'Gebaut mit Astro 7 und Tailwind CSS v4. Jede Seite wird standardmäßig als statisches HTML vorgerendert, ergänzt um eine am Edge gecachte Server Island für die Live-GitHub-Aktivität.',
+    },
   },
   {
-    label: 'Typography',
-    detail:
-      'Self-hosted Space Grotesk Variable for display and body copy, paired with IBM Plex Mono for indices, dates, and technical readouts.',
+    label: { en: 'Typography', ro: 'Tipografie', de: 'Typografie' },
+    detail: {
+      en: 'Self-hosted Space Grotesk Variable for display and body copy, paired with IBM Plex Mono for indices, dates, and technical readouts.',
+      ro: 'Space Grotesk Variable găzduit local pentru titluri și text, alături de IBM Plex Mono pentru indici, date și afișaje tehnice.',
+      de: 'Selbst gehostete Space Grotesk Variable für Überschriften und Fließtext, kombiniert mit IBM Plex Mono für Indizes, Datumsangaben und technische Anzeigen.',
+    },
   },
   {
-    label: 'Theming',
-    detail:
-      'Follows your OS and browser prefers-color-scheme automatically with zero first-paint flash, plus an explicit Light/Dark toggle persisted in localStorage.',
+    label: { en: 'Theming', ro: 'Teme', de: 'Farbschema' },
+    detail: {
+      en: 'Follows your OS and browser prefers-color-scheme automatically with zero first-paint flash, plus an explicit Light/Dark toggle persisted in localStorage.',
+      ro: 'Urmează automat setarea prefers-color-scheme a sistemului și a browserului, fără flash la prima randare, plus un comutator explicit luminos/întunecat salvat în localStorage.',
+      de: 'Folgt automatisch der prefers-color-scheme-Einstellung von Betriebssystem und Browser, ohne Aufflackern beim ersten Rendern, plus ein expliziter Hell/Dunkel-Schalter, der in localStorage gespeichert wird.',
+    },
   },
   {
-    label: 'Hosting & Perf',
-    detail:
-      'Deployed on Vercel with Bun, zero heavy client UI runtime, native CSS View Transitions, and cookieless Core Web Vitals via Vercel Speed Insights.',
+    label: { en: 'Languages', ro: 'Limbi', de: 'Sprachen' },
+    detail: {
+      en: 'Available in English, Romanian, and German, with hreflang alternates for each page. Job titles, product names, and book titles stay in English.',
+      ro: 'Disponibil în engleză, română și germană, cu alternative hreflang pentru fiecare pagină. Titlurile de post, numele produselor și titlurile cărților rămân în engleză.',
+      de: 'Verfügbar auf Englisch, Rumänisch und Deutsch, mit hreflang-Alternativen für jede Seite. Berufsbezeichnungen, Produktnamen und Buchtitel bleiben auf Englisch.',
+    },
   },
   {
-    label: 'Navigation',
-    detail:
-      'Press ⌘K (or Ctrl+K) anywhere on the site for instant route jumping, theme switching, and direct email sending.',
+    label: { en: 'Hosting & Perf', ro: 'Hosting & performanță', de: 'Hosting & Performance' },
+    detail: {
+      en: 'Deployed on Vercel with Bun, zero heavy client UI runtime, native CSS View Transitions, and cookieless Core Web Vitals via Vercel Speed Insights.',
+      ro: 'Publicat pe Vercel cu Bun, fără runtime UI greu pe client, cu View Transitions CSS native și Core Web Vitals fără cookie-uri prin Vercel Speed Insights.',
+      de: 'Bereitgestellt auf Vercel mit Bun, ohne schwere Client-UI-Runtime, mit nativen CSS View Transitions und cookielosen Core Web Vitals über Vercel Speed Insights.',
+    },
+  },
+  {
+    label: { en: 'Navigation', ro: 'Navigare', de: 'Navigation' },
+    detail: {
+      en: 'Press ⌘K (or Ctrl+K) anywhere on the site for instant route jumping, theme and language switching, and direct email sending.',
+      ro: 'Tasta ⌘K (sau Ctrl+K), oriunde pe site, deschide saltul rapid între pagini, schimbarea temei și a limbii și trimiterea directă de e-mail.',
+      de: 'Drücken Sie ⌘K (oder Strg+K) an beliebiger Stelle für schnelle Seitenwechsel, Theme- und Sprachwechsel sowie direkten E-Mail-Versand.',
+    },
   },
 ];
 
 export const booksEntries: SpecEntry[] = [
   {
-    label: 'The Series',
-    detail:
-      'Practical Systems Field Guides: hands-on Linux operations books where every command runs on a live lab server before it goes into print, and every file ships in a public companion repository.',
+    label: { en: 'The Series', ro: 'Seria', de: 'Die Reihe' },
+    detail: {
+      en: 'Practical Systems Field Guides: hands-on Linux operations books where every command runs on a live lab server before it goes into print, and every file ships in a public companion repository.',
+      ro: 'Practical Systems Field Guides: cărți practice despre operarea sistemelor Linux, în care fiecare comandă rulează pe un server de laborator real înainte de tipar, iar fiecare fișier este publicat într-un repository public însoțitor. Cărțile sunt scrise în limba engleză.',
+      de: 'Practical Systems Field Guides: praxisnahe Bücher zum Linux-Betrieb, in denen jeder Befehl vor dem Druck auf einem echten Lab-Server läuft und jede Datei in einem öffentlichen Begleit-Repository bereitsteht. Die Bücher erscheinen auf Englisch.',
+    },
   },
   {
-    label: 'Book 1',
-    detail:
-      'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. In final production for Kindle and 6×9 paperback. Companion labs, source archive, and errata: ',
-    link: { href: '/shdc', text: 'the-whiz.dev/shdc', suffix: '.' },
+    label: { en: 'Book 1', ro: 'Volumul 1', de: 'Band 1' },
+    detail: {
+      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. In final production for Kindle and 6×9 paperback. Companion labs, source archive, and errata: ',
+      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. În producție finală pentru Kindle și ediție tipărită 6×9. Laboratoare, arhivă sursă și erată: ',
+      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. In der Endproduktion für Kindle und Taschenbuch (6×9 Zoll). Begleit-Labs, Quellarchiv und Errata: ',
+    },
+    link: shdcLink,
   },
   {
-    label: 'Book 2 · Planned',
-    detail:
-      'Hardening Linux Servers: A Field Guide. Host-level defense on Ubuntu LTS: SSH certificates, nftables policy, AppArmor, systemd sandboxing, sysctl tuning, auditd, and CIS-aligned audit scripts.',
+    label: { en: 'Book 2 · Planned', ro: 'Volumul 2 · Planificat', de: 'Band 2 · Geplant' },
+    detail: {
+      en: 'Hardening Linux Servers: A Field Guide. Host-level defense on Ubuntu LTS: SSH certificates, nftables policy, AppArmor, systemd sandboxing, sysctl tuning, auditd, and CIS-aligned audit scripts.',
+      ro: 'Hardening Linux Servers: A Field Guide. Apărare la nivel de host pe Ubuntu LTS: certificate SSH, politici nftables, AppArmor, sandboxing systemd, tuning sysctl, auditd și scripturi de audit aliniate CIS.',
+      de: 'Hardening Linux Servers: A Field Guide. Absicherung auf Host-Ebene unter Ubuntu LTS: SSH-Zertifikate, nftables-Richtlinien, AppArmor, systemd-Sandboxing, sysctl-Tuning, auditd und CIS-konforme Audit-Skripte.',
+    },
   },
   {
-    label: 'Book 3 · Planned',
-    detail:
-      'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrics and log pipelines, multi-node Proxmox homelab operations, automated disaster-recovery testing, and incident postmortems.',
+    label: { en: 'Book 3 · Planned', ro: 'Volumul 3 · Planificat', de: 'Band 3 · Geplant' },
+    detail: {
+      en: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrics and log pipelines, multi-node Proxmox homelab operations, automated disaster-recovery testing, and incident postmortems.',
+      ro: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Pipeline-uri de metrici și loguri, operarea unui homelab Proxmox cu mai multe noduri, testarea automată a recuperării în caz de dezastru și postmortem-uri pentru incidente.',
+      de: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrik- und Log-Pipelines, Betrieb eines Proxmox-Homelabs mit mehreren Knoten, automatisierte Disaster-Recovery-Tests und Incident-Postmortems.',
+    },
   },
 ];
 
 const shdcRepoUrl = 'https://github.com/the-whiz84/self-hosting-docker-compose-labs';
+const shdcCloneCommand = 'git clone https://github.com/the-whiz84/self-hosting-docker-compose-labs.git ~/shdc-labs';
+const shdcTestedOn =
+  'Ubuntu 26.04.1 LTS, Docker Engine 29.10.1, Docker Compose v5.8.0, Traefik v3.7.19, Tailscale v1.104.7, Restic v0.20.0, PostgreSQL 18.7';
 
 export const shdcEntries: SpecEntry[] = [
   {
-    label: 'The Book',
-    detail:
-      'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, in final production for Kindle and 6×9 paperback.',
+    label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
+    detail: {
+      en: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, in final production for Kindle and 6×9 paperback.',
+      ro: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, în producție finală pentru Kindle și ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, in der Endproduktion für Kindle und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+    },
   },
   {
-    label: 'Lab Repository',
-    detail:
-      'Every Docker Compose file, systemd unit, configuration file, and verification script from Chapters 1 through 11, tagged v1.0 to match the first edition: ',
-    link: { href: shdcRepoUrl, text: 'self-hosting-docker-compose-labs', suffix: '.' },
+    label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },
+    detail: {
+      en: 'Every Docker Compose file, systemd unit, configuration file, and verification script from Chapters 1 through 11, tagged v1.0 to match the first edition: ',
+      ro: 'Fiecare fișier Docker Compose, unitate systemd, fișier de configurare și script de verificare din capitolele 1–11, cu tag-ul v1.0, corespunzător primei ediții: ',
+      de: 'Alle Docker-Compose-Dateien, systemd-Units, Konfigurationsdateien und Prüfskripte aus den Kapiteln 1 bis 11, getaggt als v1.0 passend zur ersten Auflage: ',
+    },
+    link: { href: shdcRepoUrl, text: same('self-hosting-docker-compose-labs'), suffix: same('.') },
   },
   {
-    label: 'Source Archive',
-    detail: 'For servers without Git, download the v1.0 release as a single ',
-    link: { href: `${shdcRepoUrl}/archive/refs/tags/v1.0.zip`, text: 'ZIP archive', suffix: '.' },
+    label: { en: 'Source Archive', ro: 'Arhivă sursă', de: 'Quellarchiv' },
+    detail: {
+      en: 'For servers without Git, download the v1.0 release as a single ',
+      ro: 'Pentru servere fără Git, release-ul v1.0 este disponibil ca o singură ',
+      de: 'Für Server ohne Git steht das Release v1.0 als einzelnes ',
+    },
+    link: {
+      href: `${shdcRepoUrl}/archive/refs/tags/v1.0.zip`,
+      text: { en: 'ZIP archive', ro: 'arhivă ZIP', de: 'ZIP-Archiv' },
+      suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
+    },
   },
   {
-    label: 'Clone',
-    detail:
-      'Same command as Chapter 1: git clone https://github.com/the-whiz84/self-hosting-docker-compose-labs.git ~/shdc-labs',
+    label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
+    detail: {
+      en: `Same command as Chapter 1: ${shdcCloneCommand}`,
+      ro: `Aceeași comandă ca în capitolul 1: ${shdcCloneCommand}`,
+      de: `Derselbe Befehl wie in Kapitel 1: ${shdcCloneCommand}`,
+    },
   },
   {
-    label: 'Tested On',
-    detail:
-      'Ubuntu 26.04.1 LTS, Docker Engine 29.10.1, Docker Compose v5.8.0, Traefik v3.7.19, Tailscale v1.104.7, Restic v0.20.0, PostgreSQL 18.7, and Valkey 9.2.0.',
+    label: { en: 'Tested On', ro: 'Testat pe', de: 'Getestet mit' },
+    detail: {
+      en: `${shdcTestedOn}, and Valkey 9.2.0.`,
+      ro: `${shdcTestedOn} și Valkey 9.2.0.`,
+      de: `${shdcTestedOn} und Valkey 9.2.0.`,
+    },
   },
   {
-    label: 'Errata',
-    detail:
-      'No corrections published yet. Fixes land here and in the repository README. Found an error in the book or a lab? Email ',
-    link: { href: `mailto:${profile.email}`, text: profile.email, suffix: '.' },
+    label: { en: 'Errata', ro: 'Erată', de: 'Errata' },
+    detail: {
+      en: 'No corrections published yet. Fixes land here and in the repository README. Found an error in the book or a lab? Email ',
+      ro: 'Nicio corectură publicată încă. Corecturile apar aici și în README-ul repository-ului. Erorile din carte sau din laboratoare pot fi raportate la ',
+      de: 'Bisher keine Korrekturen veröffentlicht. Korrekturen erscheinen hier und in der README des Repositorys. Fehler im Buch oder in einem Lab? E-Mail an ',
+    },
+    link: { href: `mailto:${profile.email}`, text: same(profile.email), suffix: same('.') },
   },
   {
-    label: 'License',
-    detail:
-      'Lab scripts, configuration files, and templates are MIT licensed. The book text and diagrams remain under copyright.',
+    label: { en: 'License', ro: 'Licență', de: 'Lizenz' },
+    detail: {
+      en: 'Lab scripts, configuration files, and templates are MIT licensed. The book text and diagrams remain under copyright.',
+      ro: 'Scripturile de laborator, fișierele de configurare și șabloanele sunt sub licență MIT. Textul cărții și diagramele rămân protejate de drepturi de autor.',
+      de: 'Lab-Skripte, Konfigurationsdateien und Vorlagen stehen unter der MIT-Lizenz. Buchtext und Diagramme bleiben urheberrechtlich geschützt.',
+    },
   },
 ];
 
 export const privacyEntries: SpecEntry[] = [
   {
-    label: 'No Cookies / Ads',
-    detail:
-      'This website does not set advertising cookies, run third-party marketing trackers, or build personal visitor profiles.',
+    label: { en: 'No Cookies / Ads', ro: 'Fără cookie-uri / reclame', de: 'Keine Cookies / Werbung' },
+    detail: {
+      en: 'This website does not set advertising cookies, run third-party marketing trackers, or build personal visitor profiles.',
+      ro: 'Acest site nu setează cookie-uri publicitare, nu rulează trackere de marketing ale terților și nu creează profiluri personale ale vizitatorilor.',
+      de: 'Diese Website setzt keine Werbe-Cookies, nutzt keine Marketing-Tracker von Drittanbietern und erstellt keine persönlichen Besucherprofile.',
+    },
   },
   {
-    label: 'Performance',
-    detail:
-      'Uses Vercel Speed Insights to collect anonymous, cookieless Core Web Vitals (page load latency and responsiveness metrics) to monitor site reliability.',
+    label: { en: 'Performance', ro: 'Performanță', de: 'Performance' },
+    detail: {
+      en: 'Uses Vercel Speed Insights to collect anonymous, cookieless Core Web Vitals (page load latency and responsiveness metrics) to monitor site reliability.',
+      ro: 'Folosește Vercel Speed Insights pentru a colecta, anonim și fără cookie-uri, Core Web Vitals (metrici de latență la încărcarea paginii și de reactivitate), în scopul monitorizării fiabilității site-ului.',
+      de: 'Nutzt Vercel Speed Insights, um anonyme, cookielose Core Web Vitals (Metriken zu Ladezeit und Reaktionsfähigkeit) zur Überwachung der Zuverlässigkeit der Website zu erfassen.',
+    },
   },
   {
-    label: 'Local Storage',
-    detail:
-      'Only your optional Light/Dark theme override is stored locally in browser storage (tw-theme) so the site remembers your preference across visits.',
+    label: { en: 'Local Storage', ro: 'Stocare locală', de: 'Lokaler Speicher' },
+    detail: {
+      en: 'Only your optional Light/Dark theme override is stored locally in browser storage (tw-theme) so the site remembers your preference across visits.',
+      ro: 'Doar preferința opțională de temă luminoasă/întunecată este salvată local, în stocarea browserului (tw-theme), pentru ca site-ul să o rețină între vizite.',
+      de: 'Lediglich Ihre optionale Hell/Dunkel-Einstellung wird lokal im Browser-Speicher (tw-theme) abgelegt, damit die Website Ihre Präferenz bei späteren Besuchen beibehält.',
+    },
   },
   {
-    label: 'Contact',
-    detail: 'Questions about this policy can be sent to ',
+    label: { en: 'Contact', ro: 'Contact', de: 'Kontakt' },
+    detail: {
+      en: 'Questions about this policy can be sent to ',
+      ro: 'Întrebările despre această politică pot fi trimise la ',
+      de: 'Fragen zu dieser Datenschutzerklärung richten Sie bitte an ',
+    },
     link: {
       href: `mailto:${profile.email}`,
-      text: profile.email,
-      suffix: '.',
+      text: same(profile.email),
+      suffix: same('.'),
     },
   },
 ];

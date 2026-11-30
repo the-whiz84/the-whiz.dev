@@ -1,4 +1,5 @@
 import { profile } from '../data/site';
+import type { Locale } from '../i18n/locales';
 
 export interface RepoItem {
   name: string;
@@ -6,16 +7,13 @@ export interface RepoItem {
   language: string;
   shortLang: string;
   pushedAt: string;
-  pushedLabel: string;
 }
 
 export interface ActivityWeek {
   start: string;
   end: string;
-  rangeLabel: string;
   score: number;
   maxScore: number;
-  title: string;
 }
 
 export interface GitHubSnapshot {
@@ -26,8 +24,6 @@ export interface GitHubSnapshot {
   recentRepos: RepoItem[];
   yearlyContributions: number;
   weeks: ActivityWeek[];
-  dateRangeLabel: string;
-  monthLabels: string[];
   isFallback: boolean;
 }
 
@@ -45,22 +41,35 @@ const SHORT_LANG_MAP: Record<string, string> = {
   Astro: 'Astro',
 };
 
-const shortUtcDate = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
+// Snapshots hold raw dates; labels are formatted at render time so one
+// fetch can serve every locale.
+const DATE_INTL_LOCALE: Record<Locale, string> = { en: 'en-US', ro: 'ro-RO', de: 'de-DE' };
 
-const monthUpper = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  timeZone: 'UTC',
-});
+interface DateFormatters {
+  shortDate: Intl.DateTimeFormat;
+  month: Intl.DateTimeFormat;
+  monthYear: Intl.DateTimeFormat;
+}
 
-const monthYearUtc = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const dateFormatterCache = new Map<Locale, DateFormatters>();
+
+function dateFormatters(locale: Locale): DateFormatters {
+  let cached = dateFormatterCache.get(locale);
+  if (!cached) {
+    const intl = DATE_INTL_LOCALE[locale];
+    cached = {
+      shortDate: new Intl.DateTimeFormat(intl, { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      month: new Intl.DateTimeFormat(intl, { month: 'short', timeZone: 'UTC' }),
+      monthYear: new Intl.DateTimeFormat(intl, { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+    };
+    dateFormatterCache.set(locale, cached);
+  }
+  return cached;
+}
+
+function utcDay(isoDate: string): Date {
+  return new Date(`${isoDate}T00:00:00Z`);
+}
 
 function sanitizeGitHubUsername(username: string): string {
   return GITHUB_USERNAME_RE.test(username) ? username : profile.githubUsername;
@@ -84,10 +93,16 @@ function formatShortLang(language: string | null | undefined): string {
   return SHORT_LANG_MAP[language] ?? language.slice(0, 6);
 }
 
-function formatPushedDate(iso: string): string {
+/** Short push date (`Nov 23`, `23. Nov.`), or null for an unparseable timestamp. */
+export function formatPushedDate(iso: string, locale: Locale): string | null {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'Recent';
-  return shortUtcDate.format(d);
+  if (Number.isNaN(d.getTime())) return null;
+  return dateFormatters(locale).shortDate.format(d);
+}
+
+export function formatWeekRange(week: ActivityWeek, locale: Locale): string {
+  const { shortDate } = dateFormatters(locale);
+  return `${shortDate.format(utcDay(week.start))} – ${shortDate.format(utcDay(week.end))}`;
 }
 
 function buildWeeksFromScores(
@@ -95,48 +110,35 @@ function buildWeeksFromScores(
 ): ActivityWeek[] {
   const maxScore = Math.max(1, ...scores.map((w) => w.score));
 
-  return scores.map((w) => {
-    const startFmt = shortUtcDate.format(new Date(`${w.start}T00:00:00Z`));
-    const endFmt = shortUtcDate.format(new Date(`${w.end}T00:00:00Z`));
-    const rangeLabel = `${startFmt} – ${endFmt}`;
-    const title =
-      w.score === 0
-        ? `${rangeLabel} · quiet week`
-        : `${rangeLabel} · activity index ${w.score}/${maxScore}`;
-
-    return {
-      start: w.start,
-      end: w.end,
-      rangeLabel,
-      score: w.score,
-      maxScore,
-      title,
-    };
-  });
+  return scores.map((w) => ({
+    start: w.start,
+    end: w.end,
+    score: w.score,
+    maxScore,
+  }));
 }
 
-function computeMonthTicks(weeks: ActivityWeek[]): string[] {
-  if (weeks.length === 0) {
-    return ['DEC', 'FEB', 'APR', 'JUN', 'AUG', 'OCT', 'NOV'];
-  }
+export function computeMonthTicks(weeks: ActivityWeek[], locale: Locale): string[] {
+  const { month } = dateFormatters(locale);
   const indices = [1, 9, 17, 26, 35, 43, weeks.length - 1];
   const labels: string[] = [];
   for (const idx of indices) {
     const w = weeks[Math.min(idx, weeks.length - 1)];
     if (w) {
-      labels.push(monthUpper.format(new Date(`${w.end}T00:00:00Z`)).toUpperCase());
+      // Romanian abbreviations end in a period ("nov."); ticks read cleaner without it.
+      labels.push(month.format(utcDay(w.end)).replace(/\.$/, '').toUpperCase());
     }
   }
   return labels;
 }
 
-function computeDateRangeLabel(weeks: ActivityWeek[]): string {
+/** `Nov 2025 – Nov 2026`, or null when there are no weeks. */
+export function computeDateRangeLabel(weeks: ActivityWeek[], locale: Locale): string | null {
   const firstWeek = weeks[0];
   const lastWeek = weeks[weeks.length - 1];
-  if (!firstWeek || !lastWeek) return 'Last 52 Weeks';
-  const first = monthYearUtc.format(new Date(`${firstWeek.start}T00:00:00Z`));
-  const last = monthYearUtc.format(new Date(`${lastWeek.end}T00:00:00Z`));
-  return `${first} – ${last}`;
+  if (!firstWeek || !lastWeek) return null;
+  const { monthYear } = dateFormatters(locale);
+  return `${monthYear.format(utcDay(firstWeek.start))} – ${monthYear.format(utcDay(lastWeek.end))}`;
 }
 
 const FALLBACK_SCORES = [
@@ -168,7 +170,6 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
     language: 'TypeScript',
     shortLang: 'TS',
     pushedAt: '2026-11-23T15:00:16Z',
-    pushedLabel: 'Nov 23',
   },
   recentRepos: [
     {
@@ -177,7 +178,6 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
       language: 'TypeScript',
       shortLang: 'TS',
       pushedAt: '2026-11-23T15:00:16Z',
-      pushedLabel: 'Nov 23',
     },
     {
       name: 'zero-dawn-v3',
@@ -185,7 +185,6 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
       language: 'TypeScript',
       shortLang: 'TS',
       pushedAt: '2026-11-21T16:23:05Z',
-      pushedLabel: 'Nov 21',
     },
     {
       name: 'Python_Projects',
@@ -193,13 +192,10 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
       language: 'Python',
       shortLang: 'Py',
       pushedAt: '2026-11-03T16:38:16Z',
-      pushedLabel: 'Nov 3',
     },
   ],
   yearlyContributions: 345,
   weeks: FALLBACK_WEEKS,
-  dateRangeLabel: computeDateRangeLabel(FALLBACK_WEEKS),
-  monthLabels: computeMonthTicks(FALLBACK_WEEKS),
   isFallback: true,
 };
 
@@ -386,7 +382,6 @@ export async function fetchGitHubSnapshot(
               language: lang,
               shortLang: formatShortLang(lang),
               pushedAt: r.pushedAt,
-              pushedLabel: formatPushedDate(r.pushedAt),
             };
           });
 
@@ -429,8 +424,6 @@ export async function fetchGitHubSnapshot(
     recentRepos,
     yearlyContributions,
     weeks,
-    dateRangeLabel: computeDateRangeLabel(weeks),
-    monthLabels: computeMonthTicks(weeks),
     isFallback: !(userOk && reposOk && contribOk),
   };
 }

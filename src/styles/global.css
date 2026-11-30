@@ -119,3 +119,23 @@ dialog.cmd-dialog::backdrop {
     margin-top: 8vh;
   }
 }
+
+/* The theme toggle shows the icon of the theme it switches to. */
+[data-theme-icon='sun'],
+html[data-theme='dark'] [data-theme-icon='moon'] {
+  display: none;
+}
+
+html[data-theme='dark'] [data-theme-icon='sun'] {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) [data-theme-icon='sun'] {
+    display: block;
+  }
+
+  html:not([data-theme]) [data-theme-icon='moon'] {
+    display: none;
+  }
+}
