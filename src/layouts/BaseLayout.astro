@@ -20,7 +20,8 @@ const { title, description, canonicalPath, locale, noindex = false } = Astro.pro
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${profile.domain}`;
 const route = canonicalPath === '/404' ? undefined : canonicalPath;
-const pageUrl = (l: Locale) => `${siteOrigin}${route ? localizePath(l, route) : canonicalPath}`;
+const notFoundPath = (l: Locale) => (l === DEFAULT_LOCALE ? '/404' : `/${l}/404`);
+const pageUrl = (l: Locale) => `${siteOrigin}${route ? localizePath(l, route) : notFoundPath(l)}`;
 const canonicalUrl = pageUrl(locale);
 const alternates = LOCALES.map((l) => ({ hreflang: l, href: pageUrl(l) }));
 // The 404 page has no translated twin, so switch languages via the overview.
