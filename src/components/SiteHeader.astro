@@ -34,7 +34,8 @@ const controlClass =
       class="inline-flex min-w-0 items-center gap-3 text-sm font-semibold tracking-[0.03em] text-[var(--ink)] no-underline transition-colors hover:text-[var(--signal)]"
     >
       <Monogram size={22} />
-      <span class="truncate">THE-WHIZ.DEV</span>
+      {/* sr-only, not hidden: the monogram is aria-hidden, so this text is the link's name. */}
+      <span class="truncate max-[360px]:sr-only">THE-WHIZ.DEV</span>
     </a>
 
     <nav aria-label={ui.nav.primaryLabel[locale]} class="hidden items-center gap-7 text-[13px] sm:inline-flex">
