@@ -9,3 +9,8 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    ignore:
+      # astro check does not support TypeScript 7.0; re-enable once Astro
+      # supports stable TypeScript 7.1+ via @astrojs/ts-content-mapper.
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0"]
