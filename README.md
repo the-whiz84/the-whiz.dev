@@ -1,6 +1,10 @@
 # the-whiz.dev
 
-![the-whiz.dev Preview](public/og-card.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/preview-light.png" />
+  <img alt="the-whiz.dev preview" src="docs/preview-dark.png" />
+</picture>
 
 Source for [the-whiz.dev](https://the-whiz.dev), the personal website of **Radu Chiriac** (`The-Whiz`), HPC & Linux Infrastructure Engineer.
 
