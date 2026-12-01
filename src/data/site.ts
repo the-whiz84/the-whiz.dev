@@ -340,11 +340,13 @@ export const certifications: Certification[] = [
   },
 ];
 
+const shdcKindleUrl = 'https://www.amazon.com/dp/B0GYVDX8NT';
+const shdcPaperbackUrl = 'https://www.amazon.com/dp/B0HTD5288Z';
 const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
 
 export const nowMeta = {
   /** Year and month (`YYYY-MM`) of the last /now update, formatted per locale. */
-  updatedAt: '2026-11',
+  updatedAt: '2026-12',
   entries: [
     {
       label: { en: 'Work', ro: 'Profesional', de: 'Beruf' },
@@ -365,9 +367,9 @@ export const nowMeta = {
     {
       label: { en: 'Publishing', ro: 'Publicații', de: 'Publikationen' },
       detail: {
-        en: 'Taking Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, through final production for Kindle and paperback, and preparing its tested companion lab repository for public release. Readers can find the labs and errata at ',
-        ro: 'Finalizez producția cărții Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, pentru Kindle și ediție tipărită, și pregătesc pentru publicare repository-ul de laboratoare testate care o însoțește. Cartea este în limba engleză. Laboratoarele și erata sunt disponibile la ',
-        de: 'Endproduktion von Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, für Kindle und Taschenbuch sowie Vorbereitung des getesteten Begleit-Repositorys mit Labs für die Veröffentlichung. Das Buch erscheint auf Englisch. Labs und Errata finden Sie unter ',
+        en: 'Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, is out on Kindle and in paperback. Now writing Book 2, Hardening Linux Servers: A Field Guide. Book 1 labs and errata live at ',
+        ro: 'Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, este disponibilă pe Kindle și în ediție tipărită. Acum lucrez la volumul 2, Hardening Linux Servers: A Field Guide. Cărțile sunt în limba engleză. Laboratoarele și erata pentru volumul 1 sunt disponibile la ',
+        de: 'Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, ist als Kindle-E-Book und Taschenbuch erschienen. Jetzt in Arbeit: Band 2, Hardening Linux Servers: A Field Guide. Die Bücher erscheinen auf Englisch. Labs und Errata zu Band 1 finden Sie unter ',
       },
       link: shdcLink,
     },
@@ -443,16 +445,34 @@ export const booksEntries: SpecEntry[] = [
     },
   },
   {
-    label: { en: 'Book 1', ro: 'Volumul 1', de: 'Band 1' },
+    label: { en: 'Book 1 · Available', ro: 'Volumul 1 · Disponibil', de: 'Band 1 · Erhältlich' },
     detail: {
-      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. In final production for Kindle and 6×9 paperback. Companion labs, source archive, and errata: ',
-      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. În producție finală pentru Kindle și ediție tipărită 6×9. Laboratoare, arhivă sursă și erată: ',
-      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. In der Endproduktion für Kindle und Taschenbuch (6×9 Zoll). Begleit-Labs, Quellarchiv und Errata: ',
+      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback. Companion labs, source archive, and errata: ',
+      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9. Laboratoare, arhivă sursă și erată: ',
+      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. Erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Begleit-Labs, Quellarchiv und Errata: ',
     },
     link: shdcLink,
   },
   {
-    label: { en: 'Book 2 · Planned', ro: 'Volumul 2 · Planificat', de: 'Band 2 · Geplant' },
+    label: { en: 'Book 1 · Kindle', ro: 'Volumul 1 · Kindle', de: 'Band 1 · Kindle' },
+    detail: {
+      en: 'Kindle eBook, included in Kindle Unlimited: ',
+      ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
+      de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
+    },
+    link: { href: shdcKindleUrl, text: same('amazon.com/dp/B0GYVDX8NT'), suffix: same('.') },
+  },
+  {
+    label: { en: 'Book 1 · Paperback', ro: 'Volumul 1 · Tipărit', de: 'Band 1 · Taschenbuch' },
+    detail: {
+      en: '6×9 paperback, 251 pages: ',
+      ro: 'Ediție tipărită 6×9, 251 de pagini: ',
+      de: 'Taschenbuch (6×9 Zoll), 251 Seiten: ',
+    },
+    link: { href: shdcPaperbackUrl, text: same('amazon.com/dp/B0HTD5288Z'), suffix: same('.') },
+  },
+  {
+    label: { en: 'Book 2 · In Progress', ro: 'Volumul 2 · În lucru', de: 'Band 2 · In Arbeit' },
     detail: {
       en: 'Hardening Linux Servers: A Field Guide. Host-level defense on Ubuntu LTS: SSH certificates, nftables policy, AppArmor, systemd sandboxing, sysctl tuning, auditd, and CIS-aligned audit scripts.',
       ro: 'Hardening Linux Servers: A Field Guide. Apărare la nivel de host pe Ubuntu LTS: certificate SSH, politici nftables, AppArmor, sandboxing systemd, tuning sysctl, auditd și scripturi de audit aliniate CIS.',
@@ -478,9 +498,9 @@ export const shdcEntries: SpecEntry[] = [
   {
     label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
     detail: {
-      en: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, in final production for Kindle and 6×9 paperback.',
-      ro: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, în producție finală pentru Kindle și ediție tipărită 6×9. Cartea este în limba engleză.',
-      de: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, in der Endproduktion für Kindle und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+      en: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, available on Kindle and in 6×9 paperback.',
+      ro: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, disponibil pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
     },
   },
   {
