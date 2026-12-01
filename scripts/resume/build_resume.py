@@ -111,6 +111,8 @@ def sidebar(r: Resume) -> list[Flowable]:
     out += [Paragraph(f"{esc(lang)} {muted(f'({level})', side_muted)}", S["side"]) for lang, level in r.languages]
     out.append(Paragraph(esc(r.labels.certifications), S["side_h"]))
     out += [Paragraph(esc(c), S["side_cert"]) for c in r.certifications]
+    out.append(Paragraph(esc(r.labels.publications), S["side_h"]))
+    out += [Paragraph(esc(p), S["side_cert"]) for p in r.publications]
     return out
 
 

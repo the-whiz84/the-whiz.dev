@@ -34,6 +34,7 @@ class Labels:
     skills: str
     languages: str
     certifications: str
+    publications: str
     summary: str
     experience: str
     education: str
@@ -61,6 +62,7 @@ class Resume:
     skills: list[str]
     languages: list[tuple[str, str]]
     certifications: list[str]
+    publications: list[str]
     summary: list[str]
     # Extra About paragraphs used on LinkedIn only; the PDF has a skills sidebar already.
     linkedin_extra: list[str]
@@ -103,6 +105,8 @@ COMMON = dict(
         "Decoding DevOps – From Basics to Advanced Projects with AI",
         "100 Days of Code: The Complete Python Pro Bootcamp",
     ],
+    # Book titles stay in English in every locale; the books are published in English.
+    publications=["Self-Hosting with Docker Compose (2026)"],
 )
 
 # ---------------------------------------------------------------- English
@@ -126,6 +130,7 @@ EN = Resume(
         skills="Top Skills",
         languages="Languages",
         certifications="Certifications",
+        publications="Publications",
         summary="Summary",
         experience="Experience",
         education="Education",
@@ -216,6 +221,7 @@ RO = Resume(
         skills="Competențe principale",
         languages="Limbi",
         certifications="Certificări",
+        publications="Publicații",
         summary="Rezumat",
         experience="Experiență profesională",
         education="Educație",
@@ -307,6 +313,7 @@ DE = Resume(
         skills="Kernkompetenzen",
         languages="Sprachen",
         certifications="Zertifizierungen",
+        publications="Publikationen",
         summary="Profil",
         experience="Berufserfahrung",
         education="Ausbildung",
