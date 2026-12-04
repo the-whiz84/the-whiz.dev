@@ -54,7 +54,8 @@ export interface Certification {
 }
 
 export interface SpecEntryLink {
-  href: string;
+  /** One URL, or one per locale (e.g. Amazon storefronts). */
+  href: string | L10n;
   text: L10n;
   suffix?: L10n;
 }
@@ -340,8 +341,19 @@ export const certifications: Certification[] = [
   },
 ];
 
-const shdcKindleUrl = 'https://www.amazon.com/dp/B0GYVDX8NT';
-const shdcPaperbackUrl = 'https://www.amazon.com/dp/B0HTD5288Z';
+// RO and DE readers buy from amazon.de: there is no amazon.ro storefront.
+const shdcKindleAsin = 'B0GYVDX8NT';
+const shdcPaperbackAsin = 'B0HTD5288Z';
+const amazonHref = (asin: string): L10n => ({
+  en: `https://www.amazon.com/dp/${asin}`,
+  ro: `https://www.amazon.de/dp/${asin}`,
+  de: `https://www.amazon.de/dp/${asin}`,
+});
+const amazonText = (asin: string): L10n => ({
+  en: `amazon.com/dp/${asin}`,
+  ro: `amazon.de/dp/${asin}`,
+  de: `amazon.de/dp/${asin}`,
+});
 const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
 
 export const nowMeta = {
@@ -367,9 +379,9 @@ export const nowMeta = {
     {
       label: { en: 'Publishing', ro: 'Publicații', de: 'Publikationen' },
       detail: {
-        en: 'Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, is out on Kindle and in paperback. Now writing Book 2, Hardening Linux Servers: A Field Guide. Book 1 labs and errata live at ',
-        ro: 'Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, este disponibilă pe Kindle și în ediție tipărită. Acum lucrez la volumul 2, Hardening Linux Servers: A Field Guide. Cărțile sunt în limba engleză. Laboratoarele și erata pentru volumul 1 sunt disponibile la ',
-        de: 'Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, ist als Kindle-E-Book und Taschenbuch erschienen. Jetzt in Arbeit: Band 2, Hardening Linux Servers: A Field Guide. Die Bücher erscheinen auf Englisch. Labs und Errata zu Band 1 finden Sie unter ',
+        en: 'Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, is out on Kindle and in paperback. Book 2, Hardening Linux Servers, is nearly finished and due in January 2027. Now working on Book 3, on Kubernetes for self-hosters, planned for Q2 2027. Book 1 labs and errata live at ',
+        ro: 'Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, este disponibilă pe Kindle și în ediție tipărită. Volumul 2, Hardening Linux Servers, este aproape gata și apare în ianuarie 2027. Acum lucrez la volumul 3, despre Kubernetes pentru self-hosting, planificat pentru trimestrul 2 din 2027. Cărțile sunt în limba engleză. Laboratoarele și erata pentru volumul 1 sunt disponibile la ',
+        de: 'Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, ist als Kindle-E-Book und Taschenbuch erschienen. Band 2, Hardening Linux Servers, ist fast fertig und erscheint im Januar 2027. Jetzt in Arbeit: Band 3 über Kubernetes für Self-Hosting, geplant für das zweite Quartal 2027. Die Bücher erscheinen auf Englisch. Labs und Errata zu Band 1 finden Sie unter ',
       },
       link: shdcLink,
     },
@@ -460,7 +472,7 @@ export const booksEntries: SpecEntry[] = [
       ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
       de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
     },
-    link: { href: shdcKindleUrl, text: same('amazon.com/dp/B0GYVDX8NT'), suffix: same('.') },
+    link: { href: amazonHref(shdcKindleAsin), text: amazonText(shdcKindleAsin), suffix: same('.') },
   },
   {
     label: { en: 'Book 1 · Paperback', ro: 'Volumul 1 · Tipărit', de: 'Band 1 · Taschenbuch' },
@@ -469,22 +481,22 @@ export const booksEntries: SpecEntry[] = [
       ro: 'Ediție tipărită 6×9, 251 de pagini: ',
       de: 'Taschenbuch (6×9 Zoll), 251 Seiten: ',
     },
-    link: { href: shdcPaperbackUrl, text: same('amazon.com/dp/B0HTD5288Z'), suffix: same('.') },
+    link: { href: amazonHref(shdcPaperbackAsin), text: amazonText(shdcPaperbackAsin), suffix: same('.') },
   },
   {
-    label: { en: 'Book 2 · In Progress', ro: 'Volumul 2 · În lucru', de: 'Band 2 · In Arbeit' },
+    label: { en: 'Book 2 · January 2027', ro: 'Volumul 2 · Ianuarie 2027', de: 'Band 2 · Januar 2027' },
     detail: {
-      en: 'Hardening Linux Servers: A Field Guide. Host-level defense on Ubuntu LTS: SSH certificates, nftables policy, AppArmor, systemd sandboxing, sysctl tuning, auditd, and CIS-aligned audit scripts.',
-      ro: 'Hardening Linux Servers: A Field Guide. Apărare la nivel de host pe Ubuntu LTS: certificate SSH, politici nftables, AppArmor, sandboxing systemd, tuning sysctl, auditd și scripturi de audit aliniate CIS.',
-      de: 'Hardening Linux Servers: A Field Guide. Absicherung auf Host-Ebene unter Ubuntu LTS: SSH-Zertifikate, nftables-Richtlinien, AppArmor, systemd-Sandboxing, sysctl-Tuning, auditd und CIS-konforme Audit-Skripte.',
+      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
+      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
+      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patchen nach dem CISA-Katalog Known Exploited Vulnerabilities, SSH-Zertifikate, Host-Firewalls, Isolierung mit SELinux und AppArmor, systemd-Sandboxing, Kernel-Härtung per sysctl, auditd und AIDE sowie CIS-Compliance-Scans.',
     },
   },
   {
-    label: { en: 'Book 3 · Planned', ro: 'Volumul 3 · Planificat', de: 'Band 3 · Geplant' },
+    label: { en: 'Book 3 · Q2 2027', ro: 'Volumul 3 · T2 2027', de: 'Band 3 · Q2 2027' },
     detail: {
-      en: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrics and log pipelines, multi-node Proxmox homelab operations, automated disaster-recovery testing, and incident postmortems.',
-      ro: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Pipeline-uri de metrici și loguri, operarea unui homelab Proxmox cu mai multe noduri, testarea automată a recuperării în caz de dezastru și postmortem-uri pentru incidente.',
-      de: 'Observability, Backups, and Incident Response for Self-Hosted Stacks. Metrik- und Log-Pipelines, Betrieb eines Proxmox-Homelabs mit mehreren Knoten, automatisierte Disaster-Recovery-Tests und Incident-Postmortems.',
+      en: 'Kubernetes for Self-Hosters (working title). Moves the Book 1 Compose stack onto a three-node k3s cluster you own, on any hypervisor or VPS: persistent storage, secrets, and stateful databases first, then metrics and log pipelines, cluster backups with tested restore drills, and incident response.',
+      ro: 'Kubernetes for Self-Hosters (titlu provizoriu). Mută stack-ul Compose din volumul 1 pe un cluster k3s cu trei noduri, pe orice hypervisor sau VPS: mai întâi stocare persistentă, secrete și baze de date cu stare, apoi pipeline-uri de metrici și loguri, backup-uri de cluster cu teste de restaurare și răspuns la incidente.',
+      de: 'Kubernetes for Self-Hosters (Arbeitstitel). Überführt den Compose-Stack aus Band 1 auf einen eigenen k3s-Cluster mit drei Knoten, auf beliebigem Hypervisor oder VPS: zuerst persistenter Speicher, Secrets und zustandsbehaftete Datenbanken, dann Metrik- und Log-Pipelines, Cluster-Backups mit getesteten Wiederherstellungsübungen und Incident Response.',
     },
   },
 ];

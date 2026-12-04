@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import type { SpecEntry } from '../data/site';
+import type { SpecEntryLink, SpecEntry } from '../data/site';
 import { localizeHref, localizePath, type Locale, type RoutePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
@@ -15,6 +15,8 @@ interface Props {
 }
 
 const { title, description, canonicalPath, locale, heading, subtitle, entries } = Astro.props;
+const linkHref = (link: SpecEntryLink) =>
+  localizeHref(locale, typeof link.href === 'string' ? link.href : link.href[locale]);
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath} locale={locale}>
@@ -46,8 +48,8 @@ const { title, description, canonicalPath, locale, heading, subtitle, entries } 
                   {entry.detail[locale]}{
                     entry.link && (
                       <><a
-                        href={localizeHref(locale, entry.link.href)}
-                        {...(/^https?:\/\//.test(entry.link.href)
+                        href={linkHref(entry.link)}
+                        {...(/^https?:\/\//.test(linkHref(entry.link))
                           ? { target: '_blank', rel: 'noopener noreferrer' }
                           : {})}
                         class="border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
