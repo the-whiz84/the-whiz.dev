@@ -22,14 +22,14 @@ const t = ui.notFound;
   <section class="w-full">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div class="max-w-[720px]">
-        <p class="m-0 mb-3 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--signal)] sm:text-[13px]">
+        <p class="m-0 mb-3 font-mono text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
           {t.eyebrow[locale]}
         </p>
         <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[46px]">
           {t.heading[locale]}
         </h1>
         <p class="my-5 max-w-[54ch] text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
-          {t.bodyBefore[locale]}<kbd class="rounded-[2px] border border-[var(--rule)] bg-[var(--paper-alt)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">⌘K</kbd>{t.bodyAfter[locale]}
+          {t.body[locale]}
         </p>
 
         <div class="mt-7 flex flex-wrap gap-2.5">
@@ -45,7 +45,7 @@ const t = ui.notFound;
               .map((item) => (
                 <a
                   href={localizePath(locale, item.href)}
-                  class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]"
+                  class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
                 >
                   {item.label[locale]}
                 </a>

@@ -5,7 +5,6 @@ export interface RepoItem {
   name: string;
   url: string;
   language: string;
-  shortLang: string;
   pushedAt: string;
 }
 
@@ -28,18 +27,6 @@ export interface GitHubSnapshot {
 }
 
 const GITHUB_USERNAME_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
-
-const SHORT_LANG_MAP: Record<string, string> = {
-  TypeScript: 'TS',
-  JavaScript: 'JS',
-  Python: 'Py',
-  'Jupyter Notebook': 'Py',
-  Shell: 'Sh',
-  HTML: 'HTML',
-  CSS: 'CSS',
-  SCSS: 'SCSS',
-  Astro: 'Astro',
-};
 
 // Snapshots hold raw dates; labels are formatted at render time so one
 // fetch can serve every locale.
@@ -86,11 +73,6 @@ function parseSafeGitHubUrl(rawUrl: unknown, fallbackUrl: string): string {
     // Fall back to constructed GitHub URL
   }
   return fallbackUrl;
-}
-
-function formatShortLang(language: string | null | undefined): string {
-  if (!language) return 'Code';
-  return SHORT_LANG_MAP[language] ?? language.slice(0, 6);
 }
 
 /** Short push date (`Nov 23`, `23. Nov.`), or null for an unparseable timestamp. */
@@ -168,7 +150,6 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
     name: 'the-whiz.dev',
     url: `${DEFAULT_PROFILE_URL}/the-whiz.dev`,
     language: 'TypeScript',
-    shortLang: 'TS',
     pushedAt: '2026-11-23T15:00:16Z',
   },
   recentRepos: [
@@ -176,21 +157,18 @@ export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
       name: 'the-whiz.dev',
       url: `${DEFAULT_PROFILE_URL}/the-whiz.dev`,
       language: 'TypeScript',
-      shortLang: 'TS',
       pushedAt: '2026-11-23T15:00:16Z',
     },
     {
       name: 'zero-dawn-v3',
       url: `${DEFAULT_PROFILE_URL}/zero-dawn-v3`,
       language: 'TypeScript',
-      shortLang: 'TS',
       pushedAt: '2026-11-21T16:23:05Z',
     },
     {
       name: 'Python_Projects',
       url: `${DEFAULT_PROFILE_URL}/Python_Projects`,
       language: 'Python',
-      shortLang: 'Py',
       pushedAt: '2026-11-03T16:38:16Z',
     },
   ],
@@ -380,7 +358,6 @@ export async function fetchGitHubSnapshot(
               name: r.name,
               url: parseSafeGitHubUrl(r.htmlUrl, fallbackRepoUrl),
               language: lang,
-              shortLang: formatShortLang(lang),
               pushedAt: r.pushedAt,
             };
           });

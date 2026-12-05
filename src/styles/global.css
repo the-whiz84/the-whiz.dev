@@ -18,6 +18,7 @@ html[data-theme='light'] {
   --rule: #d3cec2;
   --rule-strong: #141413;
   --signal: #d94e1f;
+  --signal-ink: #be441b;
   --signal-soft: rgba(217, 78, 31, 0.11);
   --bar-idle: #d6d1c5;
   --badge-bg: #e7e3d9;
@@ -31,6 +32,7 @@ html[data-theme='dark'] {
   --rule: #2a2d33;
   --rule-strong: #eceae3;
   --signal: #f06434;
+  --signal-ink: #f06434;
   --signal-soft: rgba(240, 100, 52, 0.15);
   --bar-idle: #2a2e35;
   --badge-bg: #1e2126;
@@ -45,6 +47,7 @@ html[data-theme='dark'] {
     --rule: #2a2d33;
     --rule-strong: #eceae3;
     --signal: #f06434;
+    --signal-ink: #f06434;
     --signal-soft: rgba(240, 100, 52, 0.15);
     --bar-idle: #2a2e35;
     --badge-bg: #1e2126;
@@ -94,30 +97,27 @@ body {
   outline-offset: 2px;
 }
 
-[data-stack-tab]:focus-visible,
 [data-pulse-bar]:focus-visible {
   outline-offset: -2px;
 }
 
-dialog.cmd-dialog {
-  margin: 12vh auto auto;
-  padding: 0;
-  width: min(540px, calc(100vw - 2rem));
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  background-color: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+html {
+  scrollbar-color: var(--signal) var(--paper);
 }
 
-dialog.cmd-dialog::backdrop {
-  background-color: rgba(20, 20, 19, 0.52);
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
 }
 
-@media (max-width: 640px) {
-  dialog.cmd-dialog {
-    margin-top: 8vh;
-  }
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--signal);
+  border: 3px solid var(--paper);
+  border-radius: 6px;
 }
 
 /* The theme toggle shows the icon of the theme it switches to. */

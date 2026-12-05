@@ -17,16 +17,6 @@ export interface NavItem {
   href: RoutePath;
 }
 
-export interface StackLayer {
-  id: string;
-  code: string;
-  label: L10n;
-  title: L10n;
-  description: L10n;
-  tags: string[];
-  scope: L10n;
-}
-
 export interface CareerEntry {
   role: string;
   period: L10n;
@@ -37,7 +27,6 @@ export interface CareerEntry {
 export interface RepoHighlight {
   name: string;
   description: L10n;
-  tag: string;
   url: string;
 }
 
@@ -70,6 +59,8 @@ export interface SpecEntry {
   link?: SpecEntryLink;
   /** Multiple inline links rendered in order after `detail`, in the same paragraph. */
   links?: SpecEntryLink[];
+  /** Text rendered after the links; `\n` starts a new line. */
+  after?: L10n;
 }
 
 export const profile = {
@@ -78,9 +69,9 @@ export const profile = {
   domain: 'the-whiz.dev',
   role: 'HPC & Linux Infrastructure Engineer',
   lead: {
-    en: 'Keeping mission-critical HPC infrastructure reliable for a major German automaker, from Romania. Fifteen years climbing from a Level 1 call center through hardware diagnostics and Okta IAM to RHEL fleet automation with Puppet, Icinga monitoring, and AWS architecture.',
-    ro: 'Asigur din România funcționarea fiabilă a infrastructurii HPC critice pentru un mare producător auto german. Cincisprezece ani de evoluție, de la un call center de nivel 1, prin diagnoză hardware și Okta IAM, la automatizarea flotelor RHEL cu Puppet, monitorizare Icinga și arhitectură AWS.',
-    de: 'Zuverlässiger Betrieb geschäftskritischer HPC-Infrastruktur für einen großen deutschen Automobilhersteller – von Rumänien aus. Fünfzehn Jahre Entwicklung vom First-Level-Callcenter über Hardware-Diagnose und Okta IAM bis hin zu RHEL-Flottenautomatisierung mit Puppet, Icinga-Monitoring und AWS-Architektur.',
+    en: 'I keep the Red Hat Linux servers behind a German carmaker\'s HPC clusters patched, monitored, and running. I started fifteen years ago on a Level 1 support line, then moved through hardware diagnostics and Okta identity support to RHEL automation with Puppet and Icinga. I also write tested, command-level field guides on Linux operations.',
+    ro: 'Mă ocup de serverele Red Hat Linux din spatele clusterelor HPC ale unui producător auto german: actualizări, monitorizare și funcționare continuă. Am început acum cincisprezece ani într-un call center de nivel 1, apoi am trecut prin diagnoză hardware și suport Okta pentru identități, până la automatizare RHEL cu Puppet și Icinga. Scriu și ghiduri practice despre operarea sistemelor Linux, cu fiecare comandă testată.',
+    de: 'Ich halte die Red-Hat-Linux-Server hinter den HPC-Clustern eines deutschen Automobilherstellers gepatcht, überwacht und am Laufen. Angefangen habe ich vor fünfzehn Jahren im First-Level-Support, danach kamen Hardware-Diagnose und Okta-Identitätssupport, heute RHEL-Automatisierung mit Puppet und Icinga. Außerdem schreibe ich praxisnahe Field Guides zum Linux-Betrieb, in denen jeder Befehl getestet ist.',
   },
   email: 'radu@the-whiz.dev',
   resumeUrl: { en: '/files/Resume.pdf', ro: '/files/CV.pdf', de: '/files/Lebenslauf.pdf' },
@@ -88,13 +79,16 @@ export const profile = {
   locationUrl: 'https://maps.app.goo.gl/riqMDNYqAJRaxHdr9',
   timezone: BUCHAREST_TIMEZONE,
   githubUsername: 'the-whiz84',
-  currentRoleShort: {
-    en: 'Bull Romania · Automotive HPC',
-    ro: 'Bull Romania · HPC auto',
-    de: 'Bull Romania · Automotive-HPC',
+  currently: {
+    en: 'Automotive HPC at Bull Romania',
+    ro: 'HPC auto la Bull Romania',
+    de: 'Automotive-HPC bei Bull Romania',
   },
-  certificationsShort: 'AWS SAA · CompTIA Linux+',
-  coreStackShort: 'RHEL · Puppet · Python · AWS',
+  worksWith: {
+    en: 'RHEL, Puppet, Python, and AWS',
+    ro: 'RHEL, Puppet, Python și AWS',
+    de: 'RHEL, Puppet, Python und AWS',
+  },
 } as const satisfies Record<string, string | L10n>;
 
 export const navItems: NavItem[] = [
@@ -108,117 +102,6 @@ export const socials: SocialLink[] = [
   { name: 'GitHub', url: 'https://github.com/the-whiz84' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/radu-chiriac/' },
   { name: 'X', url: 'https://x.com/the_whiz84' },
-];
-
-/** Routes listed in the ⌘K palette, in order. */
-export const paletteRoutes: NavItem[] = [...navItems, { label: ui.pages.privacy, href: '/privacy' }];
-
-export const stackLayers: StackLayer[] = [
-  {
-    id: 'rhel',
-    code: 'L1',
-    label: same('RHEL & Linux'),
-    title: {
-      en: 'Automotive HPC & RHEL Fleet Infrastructure',
-      ro: 'Infrastructură HPC auto & flote RHEL',
-      de: 'Automotive-HPC- & RHEL-Flotteninfrastruktur',
-    },
-    description: {
-      en: 'Infrastructure operations for mission-critical Red Hat Enterprise Linux server fleets supporting a major German automaker—patching, incident triage, and reliability across continuous ATOS → Eviden → Bull tenure.',
-      ro: 'Operarea infrastructurii pentru flote critice de servere Red Hat Enterprise Linux care deservesc un mare producător auto german: patching, triajul incidentelor și fiabilitate, pe parcursul unui angajament continuu ATOS → Eviden → Bull.',
-      de: 'Infrastrukturbetrieb für geschäftskritische Red-Hat-Enterprise-Linux-Serverflotten eines großen deutschen Automobilherstellers – Patching, Incident-Triage und Zuverlässigkeit über eine durchgehende Tätigkeit bei ATOS → Eviden → Bull hinweg.',
-    },
-    tags: ['RHEL', 'Bash', 'CompTIA Linux+'],
-    scope: {
-      en: '2022–Present · Continuous Engagement',
-      ro: '2022–prezent · Angajament continuu',
-      de: '2022–heute · Durchgehender Projekteinsatz',
-    },
-  },
-  {
-    id: 'puppet',
-    code: 'L2',
-    label: same('Puppet & Patching'),
-    title: {
-      en: 'Declarative Patching & Configuration Management',
-      ro: 'Patching declarativ & managementul configurației',
-      de: 'Deklaratives Patching & Konfigurationsmanagement',
-    },
-    description: {
-      en: 'Automated RHEL server configuration and repeatable patch cycles with Puppet, replacing manual host drift with auditable, reproducible state.',
-      ro: 'Configurare automată a serverelor RHEL și cicluri de patching repetabile cu Puppet, înlocuind deriva manuală a hosturilor cu o stare auditabilă și reproductibilă.',
-      de: 'Automatisierte RHEL-Serverkonfiguration und wiederholbare Patch-Zyklen mit Puppet – manueller Konfigurationsdrift wird durch einen auditierbaren, reproduzierbaren Zustand ersetzt.',
-    },
-    tags: ['Puppet', 'Git', 'Shell Automation', 'RHEL'],
-    scope: {
-      en: 'Fleet-wide consistency & controlled rollouts',
-      ro: 'Consistență la nivelul flotei & rollout-uri controlate',
-      de: 'Flottenweite Konsistenz & kontrollierte Rollouts',
-    },
-  },
-  {
-    id: 'migrations',
-    code: 'L3',
-    label: { en: 'MN4DCM & Migrations', ro: 'MN4DCM & migrări', de: 'MN4DCM & Migrationen' },
-    title: {
-      en: 'Datacenter Monitoring & Platform Migrations',
-      ro: 'Monitorizare datacenter & migrări de platformă',
-      de: 'Rechenzentrums-Monitoring & Plattformmigrationen',
-    },
-    description: {
-      en: 'Operated Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) and moved monitoring to Icinga; executed RHEL 7.9 → 8.10 server migrations and RHV-Manager to vSphere cluster migrations alongside remote-site infrastructure transitions.',
-      ro: 'Operarea Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) și trecerea monitorizării pe Icinga; migrarea serverelor de la RHEL 7.9 la 8.10 și a clusterelor din RHV-Manager în vSphere, alături de tranziții ale infrastructurii din locații la distanță.',
-      de: 'Betrieb von Fujitsu ManageNow for Datacenter Monitoring (MN4DCM) und Umstellung des Monitorings auf Icinga; Migration der Server von RHEL 7.9 auf 8.10, Cluster-Migrationen von RHV-Manager zu vSphere und Infrastruktur-Transitionen an Remote-Standorten.',
-    },
-    tags: ['MN4DCM → Icinga', 'RHEL 7.9 → 8.10', 'RHV → vSphere'],
-    scope: {
-      en: 'High-availability infrastructure cutovers',
-      ro: 'Cutover-uri de infrastructură cu disponibilitate ridicată',
-      de: 'Hochverfügbare Infrastruktur-Umstellungen',
-    },
-  },
-  {
-    id: 'iam',
-    code: 'L4',
-    label: { en: 'IAM & Federation', ro: 'IAM & federare', de: 'IAM & Föderation' },
-    title: {
-      en: 'Enterprise Identity & Access Federation',
-      ro: 'Federarea identităților și a accesului enterprise',
-      de: 'Enterprise-Identitäts- & Zugriffsföderation',
-    },
-    description: {
-      en: 'Resolved high-complexity Okta federation tickets spanning on-prem Access Gateway, SAML 2.0 assertions, OIDC flows, MFA policies, and SCIM lifecycle provisioning.',
-      ro: 'Rezolvarea tichetelor Okta de federare de complexitate ridicată: Access Gateway on-prem, aserțiuni SAML 2.0, fluxuri OIDC, politici MFA și provisioning SCIM pe tot ciclul de viață.',
-      de: 'Lösung hochkomplexer Okta-Föderationstickets rund um On-Prem Access Gateway, SAML-2.0-Assertions, OIDC-Flows, MFA-Richtlinien und SCIM-Lifecycle-Provisioning.',
-    },
-    tags: ['Okta', 'SAML 2.0', 'OIDC', 'SCIM / MFA'],
-    scope: {
-      en: '2020–2022 · Enterprise IAM Support',
-      ro: '2020–2022 · Suport IAM enterprise',
-      de: '2020–2022 · Enterprise-IAM-Support',
-    },
-  },
-  {
-    id: 'aws',
-    code: 'L5',
-    label: same('AWS & Scripting'),
-    title: {
-      en: 'Cloud Architecture & Automation Scripting',
-      ro: 'Arhitectură cloud & scripturi de automatizare',
-      de: 'Cloud-Architektur & Automatisierungsskripte',
-    },
-    description: {
-      en: 'AWS Solutions Architect – Associate certified; writes Python and Bash automation utilities alongside web tooling and continuous cloud study.',
-      ro: 'Certificare AWS Solutions Architect – Associate; utilitare de automatizare în Python și Bash, unelte web și studiu continuu al cloud-ului.',
-      de: 'Zertifiziert als AWS Solutions Architect – Associate; entwickelt Automatisierungs-Tools in Python und Bash sowie Web-Tooling, mit kontinuierlicher Weiterbildung im Cloud-Bereich.',
-    },
-    tags: ['AWS SAA', 'Python', 'Bash', 'GitHub'],
-    scope: {
-      en: 'Cloud architecture & personal builds',
-      ro: 'Arhitectură cloud & proiecte personale',
-      de: 'Cloud-Architektur & eigene Projekte',
-    },
-  },
 ];
 
 export const career: CareerEntry[] = [
@@ -266,7 +149,6 @@ export const publicRepos: RepoHighlight[] = [
       ro: 'Scripturi de automatizare, analiză de date cu Pandas și Matplotlib, unelte Selenium și utilitare Flask, realizate pe parcursul 100 Days of Code.',
       de: 'Automatisierungsskripte, Datenanalyse mit Pandas und Matplotlib, Selenium-Tooling und Flask-Utilities aus 100 Days of Code.',
     },
-    tag: 'PYTHON',
     url: 'https://github.com/the-whiz84/Python_Projects',
   },
   {
@@ -276,7 +158,6 @@ export const publicRepos: RepoHighlight[] = [
       ro: 'Exerciții de scripting shell pe Linux și utilitare practice de administrare a sistemului.',
       de: 'Übungen zum Linux-Shell-Scripting und praktische Tools für die Systemadministration.',
     },
-    tag: 'SHELL',
     url: 'https://github.com/the-whiz84/Bash_Scripting',
   },
   {
@@ -286,7 +167,6 @@ export const publicRepos: RepoHighlight[] = [
       ro: 'Aplicație Flask de tip to-do, multi-utilizator, cu PostgreSQL, termene limită și gestionarea ciclului de viață al sarcinilor.',
       de: 'Mehrbenutzer-To-do-App mit Flask und PostgreSQL, Fälligkeitsterminen und Aufgaben-Lifecycle-Management.',
     },
-    tag: 'FLASK · POSTGRES',
     url: 'https://github.com/the-whiz84/Flask-ToDo-App',
   },
   {
@@ -296,7 +176,6 @@ export const publicRepos: RepoHighlight[] = [
       ro: 'Blog multi-utilizator în Flask și SQLAlchemy, cu înregistrare, autentificare, publicare de articole și comentarii.',
       de: 'Mehrbenutzer-Blog mit Flask und SQLAlchemy: Registrierung, Login, Veröffentlichung von Beiträgen und Kommentare.',
     },
-    tag: 'FLASK · SQL',
     url: 'https://github.com/the-whiz84/Capstone_Blog_Project',
   },
 ];
@@ -385,11 +264,17 @@ export const nowMeta = {
     {
       label: { en: 'Publishing', ro: 'Publicații', de: 'Publikationen' },
       detail: {
-        en: 'Self-Hosting with Docker Compose, Book 1 of the Practical Systems Field Guides, is out on Kindle and in paperback. Book 2, Hardening Linux Servers, is nearly finished and due in January 2027. Now working on Book 3, on Kubernetes for self-hosters, planned for Q2 2027. Book 1 labs and errata live at ',
-        ro: 'Self-Hosting with Docker Compose, volumul 1 din seria Practical Systems Field Guides, este disponibilă pe Kindle și în ediție tipărită. Volumul 2, Hardening Linux Servers, este aproape gata și apare în ianuarie 2027. Acum lucrez la volumul 3, despre Kubernetes pentru self-hosting, planificat pentru trimestrul 2 din 2027. Cărțile sunt în limba engleză. Laboratoarele și erata pentru volumul 1 sunt disponibile la ',
-        de: 'Self-Hosting with Docker Compose, Band 1 der Reihe Practical Systems Field Guides, ist als Kindle-E-Book und Taschenbuch erschienen. Band 2, Hardening Linux Servers, ist fast fertig und erscheint im Januar 2027. Jetzt in Arbeit: Band 3 über Kubernetes für Self-Hosting, geplant für das zweite Quartal 2027. Die Bücher erscheinen auf Englisch. Labs und Errata zu Band 1 finden Sie unter ',
+        // One book per line, each with its companion link once it has one.
+        en: 'Book 1, Self-Hosting with Docker Compose, is out on Kindle and in paperback. Labs and errata: ',
+        ro: 'Volumul 1, Self-Hosting with Docker Compose, este disponibil pe Kindle și în ediție tipărită. Laboratoare și erată: ',
+        de: 'Band 1, Self-Hosting with Docker Compose, ist als Kindle-E-Book und Taschenbuch erschienen. Labs und Errata: ',
       },
       link: shdcLink,
+      after: {
+        en: '\nBook 2, Hardening Linux Servers, is nearly finished and due in January 2027.\nBook 3, on Kubernetes for self-hosters, is in progress and planned for Q2 2027.',
+        ro: '\nVolumul 2, Hardening Linux Servers, este aproape gata și apare în ianuarie 2027.\nVolumul 3, despre Kubernetes pentru self-hosting, este în lucru, planificat pentru trimestrul 2 din 2027.\nCărțile sunt în limba engleză.',
+        de: '\nBand 2, Hardening Linux Servers, ist fast fertig und erscheint im Januar 2027.\nBand 3 über Kubernetes für Self-Hosting ist in Arbeit und für das zweite Quartal 2027 geplant.\nDie Bücher erscheinen auf Englisch.',
+      },
     },
     {
       label: { en: 'Off-Hours', ro: 'Timp liber', de: 'Freizeit' },
@@ -436,19 +321,11 @@ export const colophonEntries: SpecEntry[] = [
     },
   },
   {
-    label: { en: 'Hosting & Perf', ro: 'Hosting & performanță', de: 'Hosting & Performance' },
+    label: { en: 'Hosting & Performance', ro: 'Hosting & performanță', de: 'Hosting & Performance' },
     detail: {
       en: 'Deployed on Vercel with Bun, zero heavy client UI runtime, native CSS View Transitions, and cookieless Core Web Vitals via Vercel Speed Insights.',
       ro: 'Publicat pe Vercel cu Bun, fără runtime UI greu pe client, cu View Transitions CSS native și Core Web Vitals fără cookie-uri prin Vercel Speed Insights.',
       de: 'Bereitgestellt auf Vercel mit Bun, ohne schwere Client-UI-Runtime, mit nativen CSS View Transitions und cookielosen Core Web Vitals über Vercel Speed Insights.',
-    },
-  },
-  {
-    label: { en: 'Navigation', ro: 'Navigare', de: 'Navigation' },
-    detail: {
-      en: 'Press ⌘K (or Ctrl+K) anywhere on the site for instant route jumping, theme and language switching, and direct email sending.',
-      ro: 'Tasta ⌘K (sau Ctrl+K), oriunde pe site, deschide saltul rapid între pagini, schimbarea temei și a limbii și trimiterea directă de e-mail.',
-      de: 'Drücken Sie ⌘K (oder Strg+K) an beliebiger Stelle für schnelle Seitenwechsel, Theme- und Sprachwechsel sowie direkten E-Mail-Versand.',
     },
   },
 ];
@@ -463,7 +340,7 @@ export const booksEntries: SpecEntry[] = [
     },
   },
   {
-    label: { en: 'Book 1 · Available', ro: 'Volumul 1 · Disponibil', de: 'Band 1 · Erhältlich' },
+    label: { en: 'Book 1, out now', ro: 'Volumul 1, disponibil', de: 'Band 1, erschienen' },
     detail: {
       en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback.',
       ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9.',
@@ -503,7 +380,7 @@ export const booksEntries: SpecEntry[] = [
     ],
   },
   {
-    label: { en: 'Book 2 · Jan 2027', ro: 'Volumul 2 · Ian 2027', de: 'Band 2 · Januar 2027' },
+    label: { en: 'Book 2, January 2027', ro: 'Volumul 2, ian. 2027', de: 'Band 2, Januar 2027' },
     detail: {
       en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
       ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
@@ -511,7 +388,7 @@ export const booksEntries: SpecEntry[] = [
     },
   },
   {
-    label: { en: 'Book 3 · Q2 2027', ro: 'Volumul 3 · T2 2027', de: 'Band 3 · Q2 2027' },
+    label: { en: 'Book 3, Q2 2027', ro: 'Volumul 3, T2 2027', de: 'Band 3, Q2 2027' },
     detail: {
       en: 'Kubernetes for Self-Hosters (working title). Moves the Book 1 Compose stack onto a three-node k3s cluster you own, on any hypervisor or VPS: persistent storage, secrets, and stateful databases first, then metrics and log pipelines, cluster backups with tested restore drills, and incident response.',
       ro: 'Kubernetes for Self-Hosters (titlu provizoriu). Mută stack-ul Compose din volumul 1 pe un cluster k3s cu trei noduri, pe orice hypervisor sau VPS: mai întâi stocare persistentă, secrete și baze de date cu stare, apoi pipeline-uri de metrici și loguri, backup-uri de cluster cu teste de restaurare și răspuns la incidente.',

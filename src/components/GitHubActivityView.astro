@@ -12,17 +12,15 @@ import {
 
 interface Props {
   snapshot: GitHubSnapshot;
-  isLoading?: boolean;
   locale: Locale;
 }
 
-const { snapshot, isLoading = false, locale } = Astro.props;
+const { snapshot, locale } = Astro.props;
 const t = ui.github;
-const defaultReadout = t.hover[locale];
-const status = isLoading ? t.syncing : snapshot.isFallback ? t.snapshot : t.live;
-const statusText = `${status[locale]} · github.com/${snapshot.username}`;
 const pushedLabel = (iso: string) => formatPushedDate(iso, locale) ?? t.recent[locale];
 const dateRangeLabel = computeDateRangeLabel(snapshot.weeks, locale) ?? t.last52[locale];
+// The readout shows the date range until a week bar is hovered or focused.
+const defaultReadout = dateRangeLabel;
 const monthLabels = computeMonthTicks(snapshot.weeks, locale);
 
 const bars = snapshot.weeks.map((w) => {
@@ -34,33 +32,22 @@ const bars = snapshot.weeks.map((w) => {
   const range = formatWeekRange(w, locale);
   const title =
     w.score === 0
-      ? `${range} · ${t.quietWeek[locale]}`
-      : `${range} · ${t.activityIndex[locale]} ${w.score}/${w.maxScore}`;
+      ? `${range}: ${t.quietWeek[locale]}`
+      : `${range}: ${t.activityIndex[locale]} ${w.score}/${w.maxScore}`;
   return { ...w, heightPct, opacity, title };
 });
 ---
 
 <section class="w-full border-b border-[var(--rule)]" aria-labelledby="github-heading">
   <div class="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
-    <SectionHeader
-      id="github-heading"
-      number="01"
-      title={`${ui.sections.github[locale]} · @${snapshot.username}`}
-    >
+    <SectionHeader id="github-heading" title={ui.sections.github[locale]}>
       <a
         href={snapshot.profileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 font-mono text-[13px] text-[var(--ink-muted)] no-underline hover:text-[var(--signal)]"
+        class="border-b border-[var(--rule)] font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
       >
-        <span
-          class:list={[
-            'inline-block h-2 w-2 rounded-full bg-[var(--signal)]',
-            isLoading ? 'animate-pulse' : '',
-          ]}
-          aria-hidden="true"
-        ></span>
-        <span>{statusText}</span>
+        github.com/{snapshot.username}
       </a>
     </SectionHeader>
 
@@ -69,26 +56,18 @@ const bars = snapshot.weeks.map((w) => {
         <div
           class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
         >
-          <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
             {t.publicRepos[locale]}
           </span>
           <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
             {snapshot.publicReposCount}
           </span>
-          <a
-            href={`${snapshot.profileUrl}?tab=repositories`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-[13px] text-[var(--ink-muted)] no-underline hover:text-[var(--signal)]"
-          >
-            @{snapshot.username} ↗
-          </a>
         </div>
 
         <div
           class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
         >
-          <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
             {t.latestRepo[locale]}
           </span>
           <a
@@ -97,30 +76,27 @@ const bars = snapshot.weeks.map((w) => {
             rel="noopener noreferrer"
             class="truncate font-sans text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--ink)] no-underline hover:text-[var(--signal)] sm:text-[24px]"
           >
-            {snapshot.latestRepo.name} ↗
+            {snapshot.latestRepo.name}
           </a>
           <span class="text-[13px] text-[var(--ink-muted)]">
-            <span class="font-medium text-[var(--signal)]">{snapshot.latestRepo.language}</span> · {t.pushed[locale]}{' '}
+            <span class="font-medium text-[var(--signal)]">{snapshot.latestRepo.language}</span>, {t.pushed[locale]}{' '}
             {pushedLabel(snapshot.latestRepo.pushedAt)}
           </span>
         </div>
 
         <div class="flex flex-col gap-1.5 px-5 py-4">
-          <span class="text-xs uppercase tracking-[0.08em] text-[var(--ink-muted)]">
+          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
             {t.yearly[locale]}
           </span>
           <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
             {snapshot.yearlyContributions}
           </span>
-          <span class="text-[13px] text-[var(--ink-muted)]">{t.contributions[locale]}</span>
         </div>
       </div>
 
       <div class="px-5 pb-3.5 pt-4">
-        <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs sm:text-[13px]">
-          <span class="uppercase tracking-[0.06em] text-[var(--ink-muted)]">
-            {t.traceTitle[locale]} ({dateRangeLabel})
-          </span>
+        <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[13px]">
+          <span class="font-semibold text-[var(--signal)]">{t.traceTitle[locale]}</span>
           <span
             data-pulse-readout
             data-default-readout={defaultReadout}
@@ -155,7 +131,7 @@ const bars = snapshot.weeks.map((w) => {
           }
         </div>
 
-        <div class="mt-2 flex justify-between font-mono text-xs text-[var(--ink-muted)]">
+        <div class="mt-2 flex justify-between font-mono text-[13px] text-[var(--ink-muted)]">
           {monthLabels.map((m) => <span>{m}</span>)}
         </div>
       </div>
@@ -169,11 +145,11 @@ const bars = snapshot.weeks.map((w) => {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-baseline justify-between gap-3 border-b border-[var(--rule)] px-5 py-3 text-[var(--ink-muted)] no-underline transition-colors last:border-b-0 hover:bg-[var(--paper-alt)] sm:border-b-0 sm:border-r sm:last:border-r-0"
+              class="group flex items-baseline justify-between gap-3 border-b border-[var(--rule)] px-5 py-3 text-[var(--ink-muted)] no-underline transition-colors last:border-b-0 hover:bg-[var(--paper-alt)] sm:border-b-0 sm:border-r sm:last:border-r-0"
             >
-              <strong class="truncate font-semibold text-[var(--ink)]">{repo.name}</strong>
-              <span class="shrink-0 text-xs sm:text-[13px]">
-                {repo.shortLang} · {pushedLabel(repo.pushedAt)}
+              <strong class="truncate font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--signal)]">{repo.name}</strong>
+              <span class="shrink-0 text-[13px]">
+                {repo.language}, {pushedLabel(repo.pushedAt)}
               </span>
             </a>
           ))
