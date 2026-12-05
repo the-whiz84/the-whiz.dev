@@ -65,7 +65,7 @@ const linkHref = (link: SpecEntryLink) =>
                       {...(/^https?:\/\//.test(linkHref(link))
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}
-                      class="whitespace-nowrap border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                      class="whitespace-nowrap border-b border-[var(--signal-soft)] font-medium text-[var(--signal-ink)] no-underline hover:border-[var(--signal-ink)]"
                     >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
                   ))}
                   {entry.after && lines(entry.after[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}

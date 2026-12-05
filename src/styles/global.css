@@ -18,6 +18,7 @@ html[data-theme='light'] {
   --rule: #d3cec2;
   --rule-strong: #141413;
   --signal: #d94e1f;
+  --signal-ink: #be441b;
   --signal-soft: rgba(217, 78, 31, 0.11);
   --bar-idle: #d6d1c5;
   --badge-bg: #e7e3d9;
@@ -31,6 +32,7 @@ html[data-theme='dark'] {
   --rule: #2a2d33;
   --rule-strong: #eceae3;
   --signal: #f06434;
+  --signal-ink: #f06434;
   --signal-soft: rgba(240, 100, 52, 0.15);
   --bar-idle: #2a2e35;
   --badge-bg: #1e2126;
@@ -45,6 +47,7 @@ html[data-theme='dark'] {
     --rule: #2a2d33;
     --rule-strong: #eceae3;
     --signal: #f06434;
+    --signal-ink: #f06434;
     --signal-soft: rgba(240, 100, 52, 0.15);
     --bar-idle: #2a2e35;
     --badge-bg: #1e2126;
