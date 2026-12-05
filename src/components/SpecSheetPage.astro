@@ -40,22 +40,21 @@ const linkHref = (link: SpecEntryLink) =>
         <div class="border-t border-[var(--rule-strong)]">
           {
             entries.map((entry) => (
-              <div class="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[180px_1fr] sm:gap-6">
+              <div class="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[210px_1fr] sm:gap-6">
                 <strong class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink)] sm:text-[13px]">
                   {entry.label[locale]}
                 </strong>
                 <p class="m-0 text-[15.5px] leading-[1.65] text-[var(--ink-muted)] sm:text-[16px]">
-                  {entry.detail[locale]}{
-                    entry.link && (
-                      <><a
-                        href={linkHref(entry.link)}
-                        {...(/^https?:\/\//.test(linkHref(entry.link))
-                          ? { target: '_blank', rel: 'noopener noreferrer' }
-                          : {})}
-                        class="border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
-                      >{entry.link.text[locale]}</a>{entry.link.suffix?.[locale] ?? ''}</>
-                    )
-                  }
+                  {entry.detail[locale]}
+                  {[...(entry.link ? [entry.link] : []), ...(entry.links ?? [])].map((link) => (
+                    <>{link.newLine && <br />}{link.before?.[locale] ?? ''}<a
+                      href={linkHref(link)}
+                      {...(/^https?:\/\//.test(linkHref(link))
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      class="whitespace-nowrap border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                    >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
+                  ))}
                 </p>
               </div>
             ))

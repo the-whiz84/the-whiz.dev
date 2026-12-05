@@ -58,12 +58,18 @@ export interface SpecEntryLink {
   href: string | L10n;
   text: L10n;
   suffix?: L10n;
+  /** Text rendered before the link, used when an entry carries several links. */
+  before?: L10n;
+  /** Start this link's text on a new line within the paragraph. */
+  newLine?: boolean;
 }
 
 export interface SpecEntry {
   label: L10n;
   detail: L10n;
   link?: SpecEntryLink;
+  /** Multiple inline links rendered in order after `detail`, in the same paragraph. */
+  links?: SpecEntryLink[];
 }
 
 export const profile = {
@@ -459,32 +465,45 @@ export const booksEntries: SpecEntry[] = [
   {
     label: { en: 'Book 1 · Available', ro: 'Volumul 1 · Disponibil', de: 'Band 1 · Erhältlich' },
     detail: {
-      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback. Companion labs, source archive, and errata: ',
-      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9. Laboratoare, arhivă sursă și erată: ',
-      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. Erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Begleit-Labs, Quellarchiv und Errata: ',
+      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback.',
+      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9.',
+      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. Erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll).',
     },
-    link: shdcLink,
+    links: [
+      {
+        ...shdcLink,
+        before: {
+          en: ' Companion labs, source archive, and errata: ',
+          ro: ' Laboratoare, arhivă sursă și erată: ',
+          de: ' Begleit-Labs, Quellarchiv und Errata: ',
+        },
+      },
+      {
+        href: amazonHref(shdcKindleAsin),
+        text: amazonText(shdcKindleAsin),
+        suffix: same('.'),
+        newLine: true,
+        before: {
+          en: 'Kindle eBook, included in Kindle Unlimited: ',
+          ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
+          de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
+        },
+      },
+      {
+        href: amazonHref(shdcPaperbackAsin),
+        text: amazonText(shdcPaperbackAsin),
+        suffix: same('.'),
+        newLine: true,
+        before: {
+          en: '6×9 paperback, 251 pages: ',
+          ro: 'Ediție tipărită 6×9, 251 de pagini: ',
+          de: 'Taschenbuch (6×9 Zoll), 251 Seiten: ',
+        },
+      },
+    ],
   },
   {
-    label: { en: 'Book 1 · Kindle', ro: 'Volumul 1 · Kindle', de: 'Band 1 · Kindle' },
-    detail: {
-      en: 'Kindle eBook, included in Kindle Unlimited: ',
-      ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
-      de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
-    },
-    link: { href: amazonHref(shdcKindleAsin), text: amazonText(shdcKindleAsin), suffix: same('.') },
-  },
-  {
-    label: { en: 'Book 1 · Paperback', ro: 'Volumul 1 · Tipărit', de: 'Band 1 · Taschenbuch' },
-    detail: {
-      en: '6×9 paperback, 251 pages: ',
-      ro: 'Ediție tipărită 6×9, 251 de pagini: ',
-      de: 'Taschenbuch (6×9 Zoll), 251 Seiten: ',
-    },
-    link: { href: amazonHref(shdcPaperbackAsin), text: amazonText(shdcPaperbackAsin), suffix: same('.') },
-  },
-  {
-    label: { en: 'Book 2 · January 2027', ro: 'Volumul 2 · Ianuarie 2027', de: 'Band 2 · Januar 2027' },
+    label: { en: 'Book 2 · Jan 2027', ro: 'Volumul 2 · Ian 2027', de: 'Band 2 · Januar 2027' },
     detail: {
       en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
       ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
@@ -574,7 +593,7 @@ export const shdcEntries: SpecEntry[] = [
 
 export const privacyEntries: SpecEntry[] = [
   {
-    label: { en: 'No Cookies / Ads', ro: 'Fără cookie-uri / reclame', de: 'Keine Cookies / Werbung' },
+    label: { en: 'No Cookies / Ads', ro: 'Fără cookie-uri/reclame', de: 'Keine Cookies / Werbung' },
     detail: {
       en: 'This website does not set advertising cookies, run third-party marketing trackers, or build personal visitor profiles.',
       ro: 'Acest site nu setează cookie-uri publicitare, nu rulează trackere de marketing ale terților și nu creează profiluri personale ale vizitatorilor.',
