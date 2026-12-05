@@ -22,7 +22,7 @@ const navLinkClass = (isActive: boolean) => [
 ];
 
 const controlClass =
-  'cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-alt)]';
+  'cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]';
 ---
 
 <header class="w-full border-b border-[var(--rule)] bg-[var(--paper)] font-mono">
@@ -70,7 +70,7 @@ const controlClass =
                 'px-2 py-1.5 no-underline transition-colors',
                 l === locale
                   ? 'bg-[var(--ink)] font-semibold text-[var(--paper)]'
-                  : 'text-[var(--ink-muted)] hover:bg-[var(--paper-alt)] hover:text-[var(--ink)]',
+                  : 'text-[var(--ink-muted)] hover:text-[var(--signal)]',
               ]}
             >
               {LOCALE_META[l].label}
