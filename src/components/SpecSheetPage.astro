@@ -52,7 +52,7 @@ const linkHref = (link: SpecEntryLink) =>
                       {...(/^https?:\/\//.test(linkHref(link))
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}
-                      class="border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                      class="whitespace-nowrap border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
                     >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
                   ))}
                 </p>

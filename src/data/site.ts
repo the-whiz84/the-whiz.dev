@@ -593,7 +593,7 @@ export const shdcEntries: SpecEntry[] = [
 
 export const privacyEntries: SpecEntry[] = [
   {
-    label: { en: 'No Cookies / Ads', ro: 'Fără cookie-uri / reclame', de: 'Keine Cookies / Werbung' },
+    label: { en: 'No Cookies / Ads', ro: 'Fără cookie-uri/reclame', de: 'Keine Cookies / Werbung' },
     detail: {
       en: 'This website does not set advertising cookies, run third-party marketing trackers, or build personal visitor profiles.',
       ro: 'Acest site nu setează cookie-uri publicitare, nu rulează trackere de marketing ale terților și nu creează profiluri personale ale vizitatorilor.',
