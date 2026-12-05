@@ -3,7 +3,6 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import CommandPalette from '../components/CommandPalette.astro';
 import { profile } from '../data/site';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, localizePath, type Locale, type RoutePath } from '../i18n/locales';
 
@@ -95,7 +94,6 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
       <SiteFooter locale={locale} />
     </div>
 
-    <CommandPalette locale={locale} switcherPath={switcherPath} />
     <SpeedInsights />
 
     <script>
@@ -137,8 +135,6 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.addEventListener('click', toggleTheme);
       });
-
-      document.addEventListener('tw:toggle-theme', toggleTheme);
 
       mq.addEventListener('change', (e) => {
         try {

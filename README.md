@@ -16,7 +16,6 @@ The site uses an industrial spec-sheet layout built on **Astro 7**, **Tailwind C
 - English, Romanian, and German versions of every page (`/`, `/ro`, `/de`) with translated URL slugs (`/de/buecher`, `/ro/carti`), hreflang alternates, and a localized sitemap. The slug table is `SLUGS` in `src/i18n/locales.ts`; the old English-slug URLs under `/ro` and `/de` redirect to it. Copy lives in `src/data/site.ts` and `src/i18n/ui.ts`, with each string's translations side by side.
 - System-default Light and Dark theme (`prefers-color-scheme`) with zero first-paint flash and a `localStorage` toggle.
 - Edge-cached Astro Server Island (`server:defer`) showing live GitHub public repo count, latest updated code repository, and a 52-week contribution trace with interactive bar inspection and static fallback.
-- Interactive 5-layer infrastructure stack schematic and accessible `⌘K` (or `Ctrl+K`) quick-jump palette.
 - Self-hosted typography (`Space Grotesk Variable` and `IBM Plex Mono`).
 - Cookieless performance telemetry via `@vercel/speed-insights/astro`.
 

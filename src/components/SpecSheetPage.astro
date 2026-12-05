@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { SpecEntryLink, SpecEntry } from '../data/site';
-import { localizeHref, localizePath, type Locale, type RoutePath } from '../i18n/locales';
+import { localizeHref, localizePath, type L10n, type Locale, type RoutePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -12,9 +12,22 @@ interface Props {
   heading: string;
   subtitle: string;
   entries: SpecEntry[];
+  /** Link above the heading. Defaults to the overview; /shdc points readers to /books instead. */
+  back?: { path: RoutePath; label: L10n };
 }
 
-const { title, description, canonicalPath, locale, heading, subtitle, entries } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath,
+  locale,
+  heading,
+  subtitle,
+  entries,
+  back = { path: '/', label: ui.nav.back },
+} = Astro.props;
+// Copy may hold `\n` line breaks (one book per line on /now).
+const lines = (text: string) => text.split('\n');
 const linkHref = (link: SpecEntryLink) =>
   localizeHref(locale, typeof link.href === 'string' ? link.href : link.href[locale]);
 ---
@@ -24,10 +37,10 @@ const linkHref = (link: SpecEntryLink) =>
     <div class="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
       <div class="max-w-[860px]">
         <a
-          href={localizePath(locale, '/')}
+          href={localizePath(locale, back.path)}
           class="mb-5 inline-block font-mono text-[13px] text-[var(--signal)] no-underline hover:underline"
         >
-          {ui.nav.back[locale]}
+          {back.label[locale]}
         </a>
 
         <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] hyphens-auto break-words sm:text-[44px]">
@@ -41,11 +54,11 @@ const linkHref = (link: SpecEntryLink) =>
           {
             entries.map((entry) => (
               <div class="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[210px_1fr] sm:gap-6">
-                <strong class="font-mono text-xs uppercase tracking-[0.06em] text-[var(--ink)] sm:text-[13px]">
+                <strong class="font-mono text-[14px] font-semibold text-[var(--signal)] sm:text-[15px]">
                   {entry.label[locale]}
                 </strong>
-                <p class="m-0 text-[15.5px] leading-[1.65] text-[var(--ink-muted)] sm:text-[16px]">
-                  {entry.detail[locale]}
+                <p class="m-0 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
+                  {lines(entry.detail[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
                   {[...(entry.link ? [entry.link] : []), ...(entry.links ?? [])].map((link) => (
                     <>{link.newLine && <br />}{link.before?.[locale] ?? ''}<a
                       href={linkHref(link)}
@@ -55,6 +68,7 @@ const linkHref = (link: SpecEntryLink) =>
                       class="whitespace-nowrap border-b border-[var(--rule)] text-[var(--ink)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal)]"
                     >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
                   ))}
+                  {entry.after && lines(entry.after[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
                 </p>
               </div>
             ))
