@@ -234,7 +234,7 @@ export const newsletter = {
 } as const;
 
 // RO and DE readers buy from amazon.de: there is no amazon.ro storefront.
-// US Amazon Kindle links carry the Amazon Attribution tag (SHDC - the-whiz-dev).
+// US Amazon Kindle links carry Amazon Attribution tags (SHDC / HLS - the-whiz-dev).
 const shdcKindleAsin = 'B0GYVDX8NT';
 const shdcPaperbackAsin = 'B0HTD5288Z';
 const shdcKindleAttributionUrl =
@@ -280,9 +280,16 @@ const shdcAmazonLinks: SpecEntryLink[] = [
 ];
 const hlsKindleAsin = 'B0HV2D5F4Y';
 const hlsPaperbackAsin = 'B0HV2MZWJ2';
+const hlsKindleAttributionUrl =
+  'https://www.amazon.com/dp/B0HV2D5F4Y?maas=maas_adg_602CFA37F2C45CB0BB40ED01A244889F_afap_abs&ref_=aa_maas&tag=maas';
+const hlsKindleHref: L10n = {
+  en: hlsKindleAttributionUrl,
+  ro: `https://www.amazon.de/dp/${hlsKindleAsin}`,
+  de: `https://www.amazon.de/dp/${hlsKindleAsin}`,
+};
 const hlsAmazonLinks: SpecEntryLink[] = [
   {
-    href: amazonHref(hlsKindleAsin),
+    href: hlsKindleHref,
     text: amazonText(hlsKindleAsin),
     suffix: same('.'),
     newLine: true,
