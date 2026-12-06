@@ -1,4 +1,5 @@
 ---
+import NewsletterRow from '../components/NewsletterRow.astro';
 import SpecSheetPage from '../components/SpecSheetPage.astro';
 import { booksEntries, profile } from '../data/site';
 import type { Locale } from '../i18n/locales';
@@ -19,4 +20,6 @@ const { locale } = Astro.props;
   heading={ui.pages.books[locale]}
   subtitle={ui.meta.booksSubtitle[locale]}
   entries={booksEntries}
-/>
+>
+  <NewsletterRow locale={locale} tag="books" />
+</SpecSheetPage>

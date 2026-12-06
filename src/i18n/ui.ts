@@ -21,7 +21,11 @@ export const ui = {
     language: { en: 'Language', ro: 'Limbă', de: 'Sprache' },
     back: { en: '← Back to overview', ro: '← Înapoi la prezentare', de: '← Zurück zur Übersicht' },
     backToBooks: { en: '← Back to books', ro: '← Înapoi la cărți', de: '← Zurück zu den Büchern' },
-    privacy: { en: 'Privacy', ro: 'Confidențialitate', de: 'Datenschutz' },
+    privacy: {
+      en: 'Privacy Policy',
+      ro: 'Politica de confidențialitate',
+      de: 'Datenschutzerklärung',
+    },
   },
   /**
    * Page names, styled as paths. German capitalizes them as titles. The URL
@@ -152,6 +156,22 @@ export const ui = {
       en: 'Short, accurate disclosure',
       ro: 'Pe scurt și exact',
       de: 'Kurz und präzise',
+    },
+  },
+  newsletter: {
+    label: { en: 'Book Updates', ro: 'Actualizări cărți', de: 'Buch-Updates' },
+    description: {
+      en: 'Lab errata and new book releases in the series—a few emails a year, no spam. Unsubscribe in one click.',
+      ro: 'Erate ale laboratoarelor și lansări noi din serie — câteva e-mailuri pe an, fără spam. Dezabonare printr-un singur clic.',
+      de: 'Lab-Errata und neue Buchveröffentlichungen der Reihe – wenige E-Mails pro Jahr, kein Spam. Abmeldung mit einem Klick.',
+    },
+    emailLabel: { en: 'Email address', ro: 'Adresă de e-mail', de: 'E-Mail-Adresse' },
+    placeholder: { en: 'you@example.com', ro: 'nume@exemplu.ro', de: 'name@beispiel.de' },
+    submit: { en: 'Subscribe', ro: 'Abonare', de: 'Abonnieren' },
+    footnote: {
+      en: 'Delivered via Buttondown (double opt-in). Email used only for book updates.',
+      ro: 'Livrat prin Buttondown (confirmare dublă). Adresa este folosită exclusiv pentru actualizări despre cărți.',
+      de: 'Versand über Buttondown (Double-Opt-in). Ihre E-Mail wird nur für Buch-Updates genutzt.',
     },
   },
   notFound: {
