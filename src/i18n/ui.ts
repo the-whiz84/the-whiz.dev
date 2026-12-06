@@ -123,6 +123,16 @@ export const ui = {
       ro: 'Resurse însoțitoare · Self-Hosting with Docker Compose',
       de: 'Begleitseite · Self-Hosting with Docker Compose',
     },
+    hlsDescription: {
+      en: 'Companion labs, source archive, references, and errata for Hardening Linux Servers by Radu Chiriac.',
+      ro: 'Laboratoare, arhivă sursă, referințe și erată pentru Hardening Linux Servers de Radu Chiriac.',
+      de: 'Begleit-Labs, Quellarchiv, Quellenverzeichnis und Errata zu Hardening Linux Servers von Radu Chiriac.',
+    },
+    hlsSubtitle: {
+      en: 'Companion hub · Hardening Linux Servers',
+      ro: 'Resurse însoțitoare · Hardening Linux Servers',
+      de: 'Begleitseite · Hardening Linux Servers',
+    },
     colophonDescription: {
       en: 'How the-whiz.dev is designed, built, typeset, and hosted.',
       ro: 'Cum este proiectat, construit, tipografiat și găzduit the-whiz.dev.',

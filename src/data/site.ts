@@ -240,6 +240,7 @@ const amazonText = (asin: string): L10n => ({
   de: `amazon.de/dp/${asin}`,
 });
 const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
+const hlsLink: SpecEntryLink = { href: '/hls', text: same('the-whiz.dev/hls'), suffix: same('.') };
 
 export const nowMeta = {
   /** Year and month (`YYYY-MM`) of the last /now update, formatted per locale. */
@@ -386,6 +387,16 @@ export const booksEntries: SpecEntry[] = [
       ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
       de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patchen nach dem CISA-Katalog Known Exploited Vulnerabilities, SSH-Zertifikate, Host-Firewalls, Isolierung mit SELinux und AppArmor, systemd-Sandboxing, Kernel-Härtung per sysctl, auditd und AIDE sowie CIS-Compliance-Scans.',
     },
+    links: [
+      {
+        ...hlsLink,
+        before: {
+          en: ' Companion labs, source archive, and errata: ',
+          ro: ' Laboratoare, arhivă sursă și erată: ',
+          de: ' Begleit-Labs, Quellarchiv und Errata: ',
+        },
+      },
+    ],
   },
   {
     label: { en: 'Book 3, Q2 2027', ro: 'Volumul 3, T2 2027', de: 'Band 3, Q2 2027' },
@@ -447,6 +458,86 @@ export const shdcEntries: SpecEntry[] = [
       en: `${shdcTestedOn}, and Valkey 9.2.0.`,
       ro: `${shdcTestedOn} și Valkey 9.2.0.`,
       de: `${shdcTestedOn} und Valkey 9.2.0.`,
+    },
+  },
+  {
+    label: { en: 'Errata', ro: 'Erată', de: 'Errata' },
+    detail: {
+      en: 'No corrections published yet. Fixes land here and in the repository README. Found an error in the book or a lab? Email ',
+      ro: 'Nicio corectură publicată încă. Corecturile apar aici și în README-ul repository-ului. Erorile din carte sau din laboratoare pot fi raportate la ',
+      de: 'Bisher keine Korrekturen veröffentlicht. Korrekturen erscheinen hier und in der README des Repositorys. Fehler im Buch oder in einem Lab? E-Mail an ',
+    },
+    link: { href: `mailto:${profile.email}`, text: same(profile.email), suffix: same('.') },
+  },
+  {
+    label: { en: 'License', ro: 'Licență', de: 'Lizenz' },
+    detail: {
+      en: 'Lab scripts, configuration files, and templates are MIT licensed. The book text and diagrams remain under copyright.',
+      ro: 'Scripturile de laborator, fișierele de configurare și șabloanele sunt sub licență MIT. Textul cărții și diagramele rămân protejate de drepturi de autor.',
+      de: 'Lab-Skripte, Konfigurationsdateien und Vorlagen stehen unter der MIT-Lizenz. Buchtext und Diagramme bleiben urheberrechtlich geschützt.',
+    },
+  },
+];
+
+const hlsRepoUrl = 'https://github.com/the-whiz84/hardening-linux-servers-labs';
+const hlsCloneCommand = 'git clone https://github.com/the-whiz84/hardening-linux-servers-labs.git ~/hls-labs';
+const hlsTestedOn =
+  'RHEL 10.3 (kernel 6.12.0-264.24.1.el10_3) and Ubuntu 26.04.1 LTS (kernel 7.0.0-44), with OpenSSH 9.9p1 and 10.2p1, firewalld 2.4.3, nftables 1.1.5 and 1.1.6, SELinux policy 42.1.27, AppArmor 5.0.2, systemd 257 and 259, audit 4.2.1 and 4.1.2, AIDE 0.19.2, and OpenSCAP 1.4.6 and 1.4.3';
+
+export const hlsEntries: SpecEntry[] = [
+  {
+    label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
+    detail: {
+      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Book 2 of the Practical Systems Field Guides, coming in January 2027 on Kindle and in 6×9 paperback.',
+      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Volumul 2 din seria Practical Systems Field Guides, apare în ianuarie 2027 pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Band 2 der Reihe Practical Systems Field Guides, erscheint im Januar 2027 als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+    },
+  },
+  {
+    label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },
+    detail: {
+      en: 'Every verification script, hardening drop-in, systemd unit, and configuration template from Chapters 1 through 14, for RHEL 10 and Ubuntu 26.04 LTS, tagged v1.0 to match the first edition: ',
+      ro: 'Fiecare script de verificare, drop-in de hardening, unitate systemd și șablon de configurare din capitolele 1–14, pentru RHEL 10 și Ubuntu 26.04 LTS, cu tag-ul v1.0, corespunzător primei ediții: ',
+      de: 'Alle Prüfskripte, Härtungs-Drop-ins, systemd-Units und Konfigurationsvorlagen aus den Kapiteln 1 bis 14, für RHEL 10 und Ubuntu 26.04 LTS, getaggt als v1.0 passend zur ersten Auflage: ',
+    },
+    link: { href: hlsRepoUrl, text: same('hardening-linux-servers-labs'), suffix: same('.') },
+  },
+  {
+    label: { en: 'Source Archive', ro: 'Arhivă sursă', de: 'Quellarchiv' },
+    detail: {
+      en: 'For isolated servers without Git, download the v1.0 release as a single ',
+      ro: 'Pentru servere izolate, fără Git, release-ul v1.0 este disponibil ca o singură ',
+      de: 'Für isolierte Server ohne Git steht das Release v1.0 als einzelnes ',
+    },
+    link: {
+      href: `${hlsRepoUrl}/archive/refs/tags/v1.0.zip`,
+      text: { en: 'ZIP archive', ro: 'arhivă ZIP', de: 'ZIP-Archiv' },
+      suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
+    },
+  },
+  {
+    label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
+    detail: {
+      en: `Same command as Chapter 1: ${hlsCloneCommand}`,
+      ro: `Aceeași comandă ca în capitolul 1: ${hlsCloneCommand}`,
+      de: `Derselbe Befehl wie in Kapitel 1: ${hlsCloneCommand}`,
+    },
+  },
+  {
+    label: { en: 'References', ro: 'Referințe', de: 'Quellen' },
+    detail: {
+      en: 'Every CVE advisory, directive, and report cited in the book, as clickable links for paperback readers: ',
+      ro: 'Fiecare aviz CVE, directivă și raport citat în carte, ca linkuri pentru cititorii ediției tipărite: ',
+      de: 'Alle im Buch zitierten CVE-Hinweise, Richtlinien und Berichte als anklickbare Links für Leser der Taschenbuchausgabe: ',
+    },
+    link: { href: `${hlsRepoUrl}/blob/v1.0/REFERENCES.md`, text: same('REFERENCES.md'), suffix: same('.') },
+  },
+  {
+    label: { en: 'Tested On', ro: 'Testat pe', de: 'Getestet mit' },
+    detail: {
+      en: `${hlsTestedOn}.`,
+      ro: `${hlsTestedOn.replace(/, and /g, ' și ').replace(/ and /g, ' și ').replace(/, with /, ', cu ')}.`,
+      de: `${hlsTestedOn.replace(/, and /g, ' und ').replace(/ and /g, ' und ').replace(/, with /, ', mit ')}.`,
     },
   },
   {

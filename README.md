@@ -12,7 +12,7 @@ The site uses an industrial spec-sheet layout built on **Astro 7**, **Tailwind C
 
 ## Features
 
-- Static-first pages (`/`, `/now`, `/books`, `/shdc`, `/colophon`, `/privacy`, `/404`) with native cross-document View Transitions.
+- Static-first pages (`/`, `/now`, `/books`, `/shdc`, `/hls`, `/colophon`, `/privacy`, `/404`) with native cross-document View Transitions.
 - English, Romanian, and German versions of every page (`/`, `/ro`, `/de`) with translated URL slugs (`/de/buecher`, `/ro/carti`), hreflang alternates, and a localized sitemap. The slug table is `SLUGS` in `src/i18n/locales.ts`; the old English-slug URLs under `/ro` and `/de` redirect to it. Copy lives in `src/data/site.ts` and `src/i18n/ui.ts`, with each string's translations side by side.
 - Plain spec-sheet design: sentence-case headings, one orange accent (`--signal`) for subheading labels, links on hover, the footer, and the scrollbar, and no uppercase eyebrows or `·`-separated keyword strings.
 - System-default Light and Dark theme (`prefers-color-scheme`) with zero first-paint flash and a `localStorage` toggle.

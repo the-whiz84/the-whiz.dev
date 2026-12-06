@@ -11,7 +11,7 @@ export function same(value: string): L10n {
 }
 
 /** Every page, by its English path. Code refers to pages by these keys. */
-export const ROUTES = ['/', '/now', '/books', '/colophon', '/privacy', '/shdc'] as const;
+export const ROUTES = ['/', '/now', '/books', '/colophon', '/privacy', '/shdc', '/hls'] as const;
 export type RoutePath = (typeof ROUTES)[number];
 
 /**
@@ -25,6 +25,7 @@ const SLUGS: Record<Exclude<RoutePath, '/'>, L10n> = {
   '/colophon': { en: 'colophon', ro: 'colofon', de: 'kolophon' },
   '/privacy': { en: 'privacy', ro: 'confidentialitate', de: 'datenschutz' },
   '/shdc': same('shdc'),
+  '/hls': same('hls'),
 };
 
 export function isRoutePath(value: string): value is RoutePath {
