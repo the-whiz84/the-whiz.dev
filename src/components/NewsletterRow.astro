@@ -1,6 +1,6 @@
 ---
 import { newsletter } from '../data/site';
-import { localizePath, type Locale } from '../i18n/locales';
+import type { Locale } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -46,10 +46,7 @@ const inputId = `bd-email-${tag}`;
       </button>
     </form>
     <p class="m-0 mt-2.5 font-mono text-[12px] leading-[1.55] text-[var(--ink-muted)]">
-      {t.footnote[locale]} · <a
-        href={localizePath(locale, '/privacy')}
-        class="whitespace-nowrap border-b border-[var(--signal-soft)] font-medium text-[var(--signal-ink)] no-underline hover:border-[var(--signal-ink)]"
-      >{ui.nav.privacy[locale]}</a>
+      {t.footnote[locale]}
     </p>
   </div>
 </div>
