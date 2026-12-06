@@ -480,12 +480,12 @@ export const shdcEntries: SpecEntry[] = [
   {
     label: { en: 'Source Archive', ro: 'Arhivă sursă', de: 'Quellarchiv' },
     detail: {
-      en: 'For servers without Git, download the v1.0 release as a single ',
-      ro: 'Pentru servere fără Git, release-ul v1.0 este disponibil ca o singură ',
-      de: 'Für Server ohne Git steht das Release v1.0 als einzelnes ',
+      en: 'For servers without Git, download the latest companion files as a single ',
+      ro: 'Pentru servere fără Git, cele mai recente fișiere ale laboratoarelor sunt disponibile ca o singură ',
+      de: 'Für Server ohne Git stehen die aktuellsten Begleitdateien als einzelnes ',
     },
     link: {
-      href: `${shdcRepoUrl}/archive/refs/tags/v1.0.zip`,
+      href: `${shdcRepoUrl}/archive/refs/heads/main.zip`,
       text: { en: 'ZIP archive', ro: 'arhivă ZIP', de: 'ZIP-Archiv' },
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
@@ -552,12 +552,12 @@ export const hlsEntries: SpecEntry[] = [
   {
     label: { en: 'Source Archive', ro: 'Arhivă sursă', de: 'Quellarchiv' },
     detail: {
-      en: 'For isolated servers without Git, download the v1.0 release as a single ',
-      ro: 'Pentru servere izolate, fără Git, release-ul v1.0 este disponibil ca o singură ',
-      de: 'Für isolierte Server ohne Git steht das Release v1.0 als einzelnes ',
+      en: 'For isolated servers without Git, download the latest companion files as a single ',
+      ro: 'Pentru servere izolate, fără Git, cele mai recente fișiere ale laboratoarelor sunt disponibile ca o singură ',
+      de: 'Für isolierte Server ohne Git stehen die aktuellsten Begleitdateien als einzelnes ',
     },
     link: {
-      href: `${hlsRepoUrl}/archive/refs/tags/v1.0.zip`,
+      href: `${hlsRepoUrl}/archive/refs/heads/main.zip`,
       text: { en: 'ZIP archive', ro: 'arhivă ZIP', de: 'ZIP-Archiv' },
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
@@ -577,7 +577,7 @@ export const hlsEntries: SpecEntry[] = [
       ro: 'Fiecare aviz CVE, directivă și raport citat în carte, ca linkuri pentru cititorii ediției tipărite: ',
       de: 'Alle im Buch zitierten CVE-Hinweise, Richtlinien und Berichte als anklickbare Links für Leser der Taschenbuchausgabe: ',
     },
-    link: { href: `${hlsRepoUrl}/blob/v1.0/REFERENCES.md`, text: same('REFERENCES.md'), suffix: same('.') },
+    link: { href: `${hlsRepoUrl}/blob/main/REFERENCES.md`, text: same('REFERENCES.md'), suffix: same('.') },
   },
   {
     label: { en: 'Tested On', ro: 'Testat pe', de: 'Getestet mit' },
