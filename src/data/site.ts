@@ -278,6 +278,32 @@ const shdcAmazonLinks: SpecEntryLink[] = [
     },
   },
 ];
+const hlsKindleAsin = 'B0HV2D5F4Y';
+const hlsPaperbackAsin = 'B0HV2MZWJ2';
+const hlsAmazonLinks: SpecEntryLink[] = [
+  {
+    href: amazonHref(hlsKindleAsin),
+    text: amazonText(hlsKindleAsin),
+    suffix: same('.'),
+    newLine: true,
+    before: {
+      en: 'Kindle eBook pre-order (releases Jan 4, 2027; included in Kindle Unlimited): ',
+      ro: 'Precomandă ediția Kindle (apare pe 4 ian. 2027; inclusă în Kindle Unlimited): ',
+      de: 'Kindle-E-Book vorbestellen (erscheint am 4. Jan. 2027; in Kindle Unlimited): ',
+    },
+  },
+  {
+    href: amazonHref(hlsPaperbackAsin),
+    text: amazonText(hlsPaperbackAsin),
+    suffix: same('.'),
+    newLine: true,
+    before: {
+      en: '6×9 paperback, 328 pages (releases Jan 4, 2027): ',
+      ro: 'Ediție tipărită 6×9, 328 de pagini (apare pe 4 ian. 2027): ',
+      de: 'Taschenbuch (6×9 Zoll), 328 Seiten (erscheint am 4. Jan. 2027): ',
+    },
+  },
+];
 const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
 const hlsLink: SpecEntryLink = { href: '/hls', text: same('the-whiz.dev/hls'), suffix: same('.') };
 
@@ -311,9 +337,9 @@ export const nowMeta = {
       },
       link: shdcLink,
       after: {
-        en: '\nBook 2, Hardening Linux Servers, is nearly finished and due in January 2027.\nBook 3, on Kubernetes for self-hosters, is in progress and planned for Q2 2027.',
-        ro: '\nVolumul 2, Hardening Linux Servers, este aproape gata și apare în ianuarie 2027.\nVolumul 3, despre Kubernetes pentru self-hosting, este în lucru, planificat pentru trimestrul 2 din 2027.\nCărțile sunt în limba engleză.',
-        de: '\nBand 2, Hardening Linux Servers, ist fast fertig und erscheint im Januar 2027.\nBand 3 über Kubernetes für Self-Hosting ist in Arbeit und für das zweite Quartal 2027 geplant.\nDie Bücher erscheinen auf Englisch.',
+        en: '\nBook 2, Hardening Linux Servers, is available for pre-order ahead of its January 4, 2027 release.\nBook 3, on Kubernetes for self-hosters, is in progress and planned for Q2 2027.',
+        ro: '\nVolumul 2, Hardening Linux Servers, este disponibil la precomandă înainte de lansarea din 4 ianuarie 2027.\nVolumul 3, despre Kubernetes pentru self-hosting, este în lucru, planificat pentru trimestrul 2 din 2027.\nCărțile sunt în limba engleză.',
+        de: '\nBand 2, Hardening Linux Servers, kann vor dem Erscheinungstermin am 4. Januar 2027 vorbestellt werden.\nBand 3 über Kubernetes für Self-Hosting ist in Arbeit und für das zweite Quartal 2027 geplant.\nDie Bücher erscheinen auf Englisch.',
       },
     },
     {
@@ -399,7 +425,7 @@ export const booksEntries: SpecEntry[] = [
     ],
   },
   {
-    label: { en: 'Book 2, January 2027', ro: 'Volumul 2, ian. 2027', de: 'Band 2, Januar 2027' },
+    label: { en: 'Book 2, pre-order', ro: 'Volumul 2, precomandă', de: 'Band 2, Vorbestellung' },
     detail: {
       en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
       ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
@@ -414,6 +440,7 @@ export const booksEntries: SpecEntry[] = [
           de: ' Begleit-Labs, Quellarchiv und Errata: ',
         },
       },
+      ...hlsAmazonLinks,
     ],
   },
   {
@@ -507,10 +534,11 @@ export const hlsEntries: SpecEntry[] = [
   {
     label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
     detail: {
-      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Book 2 of the Practical Systems Field Guides, coming in January 2027 on Kindle and in 6×9 paperback.',
-      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Volumul 2 din seria Practical Systems Field Guides, apare în ianuarie 2027 pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
-      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Band 2 der Reihe Practical Systems Field Guides, erscheint im Januar 2027 als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Book 2 of the Practical Systems Field Guides, releasing January 4, 2027 on Kindle (pre-order live) and in 6×9 paperback.',
+      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Volumul 2 din seria Practical Systems Field Guides, cu lansare pe 4 ianuarie 2027 pe Kindle (precomandă disponibilă) și în ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Band 2 der Reihe Practical Systems Field Guides, erscheint am 4. Januar 2027 als Kindle-E-Book (Vorbestellung aktiv) und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
     },
+    links: hlsAmazonLinks,
   },
   {
     label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },
