@@ -1,4 +1,5 @@
 ---
+import NewsletterRow from '../components/NewsletterRow.astro';
 import SpecSheetPage from '../components/SpecSheetPage.astro';
 import { shdcEntries, profile } from '../data/site';
 import type { Locale } from '../i18n/locales';
@@ -20,4 +21,6 @@ const { locale } = Astro.props;
   subtitle={ui.meta.shdcSubtitle[locale]}
   entries={shdcEntries}
   back={{ path: '/books', label: ui.nav.backToBooks }}
-/>
+>
+  <NewsletterRow locale={locale} tag="shdc" />
+</SpecSheetPage>

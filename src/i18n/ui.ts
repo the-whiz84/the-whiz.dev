@@ -154,6 +154,22 @@ export const ui = {
       de: 'Kurz und präzise',
     },
   },
+  newsletter: {
+    label: { en: 'Book Updates', ro: 'Actualizări cărți', de: 'Buch-Updates' },
+    description: {
+      en: 'Lab errata and new book releases in the series—a few emails a year, no spam. Unsubscribe in one click.',
+      ro: 'Erate ale laboratoarelor și lansări noi din serie — câteva e-mailuri pe an, fără spam. Dezabonare printr-un singur clic.',
+      de: 'Lab-Errata und neue Buchveröffentlichungen der Reihe – wenige E-Mails pro Jahr, kein Spam. Abmeldung mit einem Klick.',
+    },
+    emailLabel: { en: 'Email address', ro: 'Adresă de e-mail', de: 'E-Mail-Adresse' },
+    placeholder: { en: 'you@example.com', ro: 'nume@exemplu.ro', de: 'name@beispiel.de' },
+    submit: { en: 'Subscribe', ro: 'Abonare', de: 'Abonnieren' },
+    footnote: {
+      en: 'Delivered via Buttondown (double opt-in). Email used only for book updates',
+      ro: 'Livrat prin Buttondown (confirmare dublă). Adresa este folosită exclusiv pentru actualizări despre cărți',
+      de: 'Versand über Buttondown (Double-Opt-in). Ihre E-Mail wird nur für Buch-Updates genutzt',
+    },
+  },
   notFound: {
     title: { en: 'Route Not Found', ro: 'Rută inexistentă', de: 'Route nicht gefunden' },
     description: {

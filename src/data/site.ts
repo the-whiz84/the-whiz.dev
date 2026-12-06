@@ -226,19 +226,58 @@ export const certifications: Certification[] = [
   },
 ];
 
+export const newsletter = {
+  provider: 'Buttondown',
+  username: 'the-whiz',
+  url: 'https://buttondown.com/the-whiz',
+  actionUrl: 'https://buttondown.com/api/emails/embed-subscribe/the-whiz',
+} as const;
+
 // RO and DE readers buy from amazon.de: there is no amazon.ro storefront.
+// US Amazon Kindle links carry the Amazon Attribution tag (SHDC - the-whiz-dev).
 const shdcKindleAsin = 'B0GYVDX8NT';
 const shdcPaperbackAsin = 'B0HTD5288Z';
+const shdcKindleAttributionUrl =
+  'https://www.amazon.com/dp/B0GYVDX8NT?maas=maas_adg_54BCE5244B5305474DA5B0C0EC585EDA_afap_abs&ref_=aa_maas&tag=maas';
 const amazonHref = (asin: string): L10n => ({
   en: `https://www.amazon.com/dp/${asin}`,
   ro: `https://www.amazon.de/dp/${asin}`,
   de: `https://www.amazon.de/dp/${asin}`,
 });
+const shdcKindleHref: L10n = {
+  en: shdcKindleAttributionUrl,
+  ro: `https://www.amazon.de/dp/${shdcKindleAsin}`,
+  de: `https://www.amazon.de/dp/${shdcKindleAsin}`,
+};
 const amazonText = (asin: string): L10n => ({
   en: `amazon.com/dp/${asin}`,
   ro: `amazon.de/dp/${asin}`,
   de: `amazon.de/dp/${asin}`,
 });
+const shdcAmazonLinks: SpecEntryLink[] = [
+  {
+    href: shdcKindleHref,
+    text: amazonText(shdcKindleAsin),
+    suffix: same('.'),
+    newLine: true,
+    before: {
+      en: 'Kindle eBook, included in Kindle Unlimited: ',
+      ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
+      de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
+    },
+  },
+  {
+    href: amazonHref(shdcPaperbackAsin),
+    text: amazonText(shdcPaperbackAsin),
+    suffix: same('.'),
+    newLine: true,
+    before: {
+      en: '6×9 paperback, 249 pages: ',
+      ro: 'Ediție tipărită 6×9, 249 de pagini: ',
+      de: 'Taschenbuch (6×9 Zoll), 249 Seiten: ',
+    },
+  },
+];
 const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
 const hlsLink: SpecEntryLink = { href: '/hls', text: same('the-whiz.dev/hls'), suffix: same('.') };
 
@@ -356,28 +395,7 @@ export const booksEntries: SpecEntry[] = [
           de: ' Begleit-Labs, Quellarchiv und Errata: ',
         },
       },
-      {
-        href: amazonHref(shdcKindleAsin),
-        text: amazonText(shdcKindleAsin),
-        suffix: same('.'),
-        newLine: true,
-        before: {
-          en: 'Kindle eBook, included in Kindle Unlimited: ',
-          ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
-          de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
-        },
-      },
-      {
-        href: amazonHref(shdcPaperbackAsin),
-        text: amazonText(shdcPaperbackAsin),
-        suffix: same('.'),
-        newLine: true,
-        before: {
-          en: '6×9 paperback, 251 pages: ',
-          ro: 'Ediție tipărită 6×9, 251 de pagini: ',
-          de: 'Taschenbuch (6×9 Zoll), 251 Seiten: ',
-        },
-      },
+      ...shdcAmazonLinks,
     ],
   },
   {
@@ -421,6 +439,7 @@ export const shdcEntries: SpecEntry[] = [
       ro: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, disponibil pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
       de: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
     },
+    links: shdcAmazonLinks,
   },
   {
     label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },
@@ -582,6 +601,27 @@ export const privacyEntries: SpecEntry[] = [
       en: 'Only your optional Light/Dark theme override is stored locally in browser storage (tw-theme) so the site remembers your preference across visits.',
       ro: 'Doar preferința opțională de temă luminoasă/întunecată este salvată local, în stocarea browserului (tw-theme), pentru ca site-ul să o rețină între vizite.',
       de: 'Lediglich Ihre optionale Hell/Dunkel-Einstellung wird lokal im Browser-Speicher (tw-theme) abgelegt, damit die Website Ihre Präferenz bei späteren Besuchen beibehält.',
+    },
+  },
+  {
+    label: { en: 'Outbound Links', ro: 'Linkuri externe', de: 'Externe Links' },
+    detail: {
+      en: 'Some links to Amazon include Amazon Attribution query parameters to measure book clicks and sales in aggregate. These are plain outbound URLs that set no cookies and run no scripts on this site; once followed, Amazon\'s own privacy notice applies.',
+      ro: 'Unele linkuri către Amazon conțin parametri Amazon Attribution pentru a măsura agregat clicurile și vânzările de cărți. Aceștia sunt simpli parametri URL externi care nu setează cookie-uri și nu rulează scripturi pe acest site; după accesare se aplică politica de confidențialitate Amazon.',
+      de: 'Einige Links zu Amazon enthalten Amazon-Attribution-Parameter, um Klicks und Buchverkäufe aggregiert zu messen. Es handelt sich um reine ausgehende URLs, die auf dieser Website keine Cookies setzen und keine Skripte ausführen; nach dem Wechsel gilt die Datenschutzerklärung von Amazon.',
+    },
+  },
+  {
+    label: same('Newsletter'),
+    detail: {
+      en: 'Subscribing to book updates and lab errata submits your email address directly to Buttondown (double opt-in). Your address is used solely for occasional book releases and corrections and is never sold or shared. You can unsubscribe via the link in any email or request deletion at ',
+      ro: 'Abonarea la actualizări despre cărți și erate trimite adresa de e-mail direct către Buttondown (cu confirmare dublă). Adresa este folosită exclusiv pentru anunțuri despre cărți și corecturi și nu este vândută sau distribuită. Dezabonarea se face din linkul inclus în fiecare e-mail, iar ștergerea datelor poate fi solicitată la ',
+      de: 'Bei der Anmeldung für Buch-Updates und Errata wird Ihre E-Mail-Adresse direkt an Buttondown übermittelt (Double-Opt-in). Ihre Adresse wird ausschließlich für gelegentliche Buchveröffentlichungen und Korrekturen verwendet und weder verkauft noch weitergegeben. Sie können sich über den Link in jeder E-Mail abmelden oder die Löschung per E-Mail an ',
+    },
+    link: {
+      href: `mailto:${profile.email}`,
+      text: same(profile.email),
+      suffix: { en: '.', ro: '.', de: ' anfordern.' },
     },
   },
   {
