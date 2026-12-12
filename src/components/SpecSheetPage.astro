@@ -80,20 +80,21 @@ const lines = (text: string) => text.split('\n');
                         {rowTitle}
                       </h2>
                     )}
-                    {command ? (
-                      <CommandBlock caption={detail[locale]} command={command} locale={locale} />
-                    ) : (
-                      <p class="col-span-full m-0 wrap-anywhere text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
-                        {lines(detail[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
-                        {link && href && (
-                          <><a
-                            href={href}
-                            {...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                            class="border-b border-[var(--signal-soft)] font-medium text-[var(--signal-ink)] no-underline hover:border-[var(--signal-ink)]"
-                          >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
-                        )}
-                        {after && lines(after[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
-                      </p>
+                    <p class="col-span-full m-0 wrap-anywhere text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
+                      {lines(detail[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
+                      {link && href && (
+                        <><a
+                          href={href}
+                          {...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          class="border-b border-[var(--signal-soft)] font-medium text-[var(--signal-ink)] no-underline hover:border-[var(--signal-ink)]"
+                        >{link.text[locale]}</a>{link.suffix?.[locale] ?? ''}</>
+                      )}
+                      {after && lines(after[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
+                    </p>
+                    {command && (
+                      <div class="mt-3">
+                        <CommandBlock caption={command.caption[locale]} command={command.text} locale={locale} />
+                      </div>
                     )}
                     {book && (
                       <div class="col-span-full">

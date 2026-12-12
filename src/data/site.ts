@@ -59,7 +59,7 @@ interface Book {
 export interface SpecEntry {
   label: L10n;
   detail: L10n;
-  command?: string;
+  command?: { caption: L10n; text: string };
   link?: SpecEntryLink;
   book?: Book;
   heading?: string;
@@ -413,10 +413,13 @@ export const booksEntries: SpecEntry[] = [
   },
 ];
 
-const cloneEntry = (repoUrl: string, directory: string): SpecEntry => ({
+const cloneEntry = (repoUrl: string, directory: string, detail: L10n): SpecEntry => ({
   label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
-  detail: { en: 'Chapter 1', ro: 'Capitolul 1', de: 'Kapitel 1' },
-  command: `git clone ${repoUrl}.git ${directory}`,
+  detail,
+  command: {
+    caption: { en: 'Chapter 1', ro: 'Capitolul 1', de: 'Kapitel 1' },
+    text: `git clone ${repoUrl}.git ${directory}`,
+  },
 });
 
 const shdcRepoUrl = 'https://github.com/the-whiz84/self-hosting-docker-compose-labs';
@@ -455,7 +458,11 @@ export const shdcEntries: SpecEntry[] = [
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
   },
-  cloneEntry(shdcRepoUrl, '~/shdc-labs'),
+  cloneEntry(shdcRepoUrl, '~/shdc-labs', {
+    en: 'Follow Chapter 1 to connect to your Ubuntu server and install Git. Copy the command below and paste it into the same terminal window. Press Enter to download the lab files into a folder called shdc-labs in your home directory on the server.',
+    ro: 'Capitolul 1 explică pașii pentru conectarea la serverul Ubuntu și instalarea Git. Comanda de mai jos se copiază și se lipește în aceeași fereastră de terminal. La apăsarea tastei Enter, Git descarcă fișierele de laborator în dosarul shdc-labs din directorul personal de pe server.',
+    de: 'Verbinden Sie sich wie in Kapitel 1 beschrieben mit Ihrem Ubuntu-Server und installieren Sie Git. Kopieren Sie den folgenden Befehl und fügen Sie ihn in dasselbe Terminalfenster ein. Drücken Sie die Eingabetaste. Git lädt die Labordateien in den Ordner shdc-labs in Ihrem Home-Verzeichnis auf dem Server herunter.',
+  }),
   {
     label: { en: 'Tested On', ro: 'Testat pe', de: 'Getestet mit' },
     detail: {
@@ -519,7 +526,11 @@ export const hlsEntries: SpecEntry[] = [
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
   },
-  cloneEntry(hlsRepoUrl, '~/hls-labs'),
+  cloneEntry(hlsRepoUrl, '~/hls-labs', {
+    en: 'Copy the command below and paste it into the terminal on each lab server. Press Enter to download the scripts into the hls-labs folder in your home directory. Then follow the steps in Chapter 1 to run the preflight checks.',
+    ro: 'Comanda de mai jos se copiază și se lipește în terminalul fiecărui server de laborator. La apăsarea tastei Enter, Git descarcă scripturile în dosarul hls-labs din directorul personal. Capitolul 1 explică apoi cum se fac verificările inițiale.',
+    de: 'Kopieren Sie den folgenden Befehl und fügen Sie ihn auf jedem Laborserver ins Terminal ein. Drücken Sie die Eingabetaste. Git lädt die Skripte in den Ordner hls-labs in Ihrem Home-Verzeichnis herunter. Führen Sie anschließend die Vorabprüfungen aus Kapitel 1 durch.',
+  }),
   {
     label: { en: 'References', ro: 'Referințe', de: 'Quellen' },
     detail: {
