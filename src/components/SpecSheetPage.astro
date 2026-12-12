@@ -29,6 +29,7 @@ const {
 } = Astro.props;
 // Copy may hold `\n` line breaks (one book per line on /now).
 const lines = (text: string) => text.split('\n');
+const proseType = 'font-sans text-[16px] leading-[1.65] sm:text-[17px]';
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath} locale={locale}>
@@ -80,7 +81,7 @@ const lines = (text: string) => text.split('\n');
                         {rowTitle}
                       </h2>
                     )}
-                    <p class="col-span-full m-0 wrap-anywhere text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
+                    <p class:list={[proseType, 'col-span-full m-0 wrap-anywhere text-[var(--ink-muted)]']}>
                       {lines(detail[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
                       {link && href && (
                         <><a
@@ -112,7 +113,7 @@ const lines = (text: string) => text.split('\n');
                           {canonicalPath === '/books' && (
                             <a
                               href={localizePath(locale, book.companion)}
-                              class="inline-flex min-h-11 items-center text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current"
+                              class:list={[proseType, 'inline-flex min-h-11 items-center font-medium text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current']}
                             >
                               {ui.books.companion[locale]}
                               <span class="sr-only"> — {book.title}</span>
