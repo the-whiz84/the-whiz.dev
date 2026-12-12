@@ -14,7 +14,7 @@ const inputId = `bd-email-${tag}`;
 ---
 
 <div class="grid grid-cols-1 gap-2 border-b border-[var(--rule)] py-5 sm:grid-cols-[210px_1fr] sm:gap-6">
-  <strong class="font-mono text-[14px] font-semibold text-[var(--signal)] sm:text-[15px]">
+  <strong class="font-mono text-[14px] font-semibold text-[var(--signal-ink)] sm:text-[15px]">
     {t.label[locale]}
   </strong>
   <div>
@@ -34,18 +34,18 @@ const inputId = `bd-email-${tag}`;
         required
         autocomplete="email"
         placeholder={t.placeholder[locale]}
-        class="min-w-0 flex-1 rounded-[3px] border border-[var(--rule)] bg-[var(--paper-alt)] px-3.5 py-2.5 font-mono text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--signal)] focus:outline-none"
+        class="min-w-0 flex-1 rounded-[3px] border border-[var(--rule)] bg-[var(--paper-alt)] px-3.5 py-2.5 font-mono text-base sm:text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:border-[var(--signal)] focus:outline-none"
       />
       <input type="hidden" name="embed" value="1" />
       <input type="hidden" name="tag" value={tag} />
       <button
         type="submit"
-        class="cursor-pointer rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-white"
+        class="cursor-pointer inline-flex min-h-11 items-center justify-center rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] transition-colors hover:border-[var(--signal-ink)] hover:bg-[var(--signal-ink)] hover:text-[var(--paper)]"
       >
         {t.submit[locale]}
       </button>
     </form>
-    <p class="m-0 mt-2.5 font-mono text-[12px] leading-[1.55] text-[var(--ink-muted)]">
+    <p class="m-0 mt-2.5 font-mono text-[13px] leading-[1.55] text-[var(--ink-muted)]">
       {t.footnote[locale]}
     </p>
   </div>

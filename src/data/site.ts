@@ -43,22 +43,25 @@ export interface Certification {
 }
 
 export interface SpecEntryLink {
-  /** One URL, or one per locale (e.g. Amazon storefronts). */
-  href: string | L10n;
+  href: string;
   text: L10n;
   suffix?: L10n;
-  /** Text rendered before the link, used when an entry carries several links. */
-  before?: L10n;
-  /** Start this link's text on a new line within the paragraph. */
-  newLine?: boolean;
+}
+
+interface Book {
+  title: string;
+  companion: '/shdc' | '/hls';
+  action: L10n;
+  amazon: L10n;
+  formats: L10n;
 }
 
 export interface SpecEntry {
   label: L10n;
   detail: L10n;
   link?: SpecEntryLink;
-  /** Multiple inline links rendered in order after `detail`, in the same paragraph. */
-  links?: SpecEntryLink[];
+  book?: Book;
+  heading?: string;
   /** Text rendered after the links; `\n` starts a new line. */
   after?: L10n;
 }
@@ -69,9 +72,19 @@ export const profile = {
   domain: 'the-whiz.dev',
   role: 'HPC & Linux Infrastructure Engineer',
   lead: {
-    en: 'I keep the Red Hat Linux servers behind a German carmaker\'s HPC clusters patched, monitored, and running. I started fifteen years ago on a Level 1 support line, then moved through hardware diagnostics and Okta identity support to RHEL automation with Puppet and Icinga. I also write tested, command-level field guides on Linux operations.',
-    ro: 'Mă ocup de serverele Red Hat Linux din spatele clusterelor HPC ale unui producător auto german: actualizări, monitorizare și funcționare continuă. Am început acum cincisprezece ani într-un call center de nivel 1, apoi am trecut prin diagnoză hardware și suport Okta pentru identități, până la automatizare RHEL cu Puppet și Icinga. Scriu și ghiduri practice despre operarea sistemelor Linux, cu fiecare comandă testată.',
-    de: 'Ich halte die Red-Hat-Linux-Server hinter den HPC-Clustern eines deutschen Automobilherstellers gepatcht, überwacht und am Laufen. Angefangen habe ich vor fünfzehn Jahren im First-Level-Support, danach kamen Hardware-Diagnose und Okta-Identitätssupport, heute RHEL-Automatisierung mit Puppet und Icinga. Außerdem schreibe ich praxisnahe Field Guides zum Linux-Betrieb, in denen jeder Befehl getestet ist.',
+    en: 'I keep the Red Hat Linux servers behind a German carmaker\'s HPC clusters patched, monitored, and running. I started fifteen years ago on a Level 1 support line, then moved through hardware diagnostics and Okta identity support to RHEL automation with Puppet and Icinga. I also write tested, command-level',
+    ro: 'Mă ocup de serverele Red Hat Linux din spatele clusterelor HPC ale unui producător auto german: actualizări, monitorizare și funcționare continuă. Am început acum cincisprezece ani într-un call center de nivel 1, apoi am trecut prin diagnoză hardware și suport Okta pentru identități, până la automatizare RHEL cu Puppet și Icinga. Scriu și',
+    de: 'Ich halte die Red-Hat-Linux-Server hinter den HPC-Clustern eines deutschen Automobilherstellers gepatcht, überwacht und am Laufen. Angefangen habe ich vor fünfzehn Jahren im First-Level-Support, danach kamen Hardware-Diagnose und Okta-Identitätssupport, heute RHEL-Automatisierung mit Puppet und Icinga. Außerdem schreibe ich praxisnahe',
+  },
+  guides: {
+    en: 'field guides on Linux operations',
+    ro: 'ghiduri practice despre operarea sistemelor Linux',
+    de: 'Field Guides zum Linux-Betrieb',
+  },
+  leadEnd: {
+    en: '.',
+    ro: ', cu fiecare comandă testată.',
+    de: ', in denen jeder Befehl getestet ist.',
   },
   email: 'radu@the-whiz.dev',
   resumeUrl: { en: '/files/Resume.pdf', ro: '/files/CV.pdf', de: '/files/Lebenslauf.pdf' },
@@ -233,86 +246,44 @@ export const newsletter = {
   actionUrl: 'https://buttondown.com/api/emails/embed-subscribe/the-whiz',
 } as const;
 
-// RO and DE readers buy from amazon.de: there is no amazon.ro storefront.
-// US Amazon Kindle links carry Amazon Attribution tags (SHDC / HLS - the-whiz-dev).
-const shdcKindleAsin = 'B0GYVDX8NT';
-const shdcPaperbackAsin = 'B0HTD5288Z';
-const shdcKindleAttributionUrl =
-  'https://www.amazon.com/dp/B0GYVDX8NT?maas=maas_adg_54BCE5244B5305474DA5B0C0EC585EDA_afap_abs&ref_=aa_maas&tag=maas';
-const amazonHref = (asin: string): L10n => ({
-  en: `https://www.amazon.com/dp/${asin}`,
+// Both formats share one listing. Keep the US attribution URL intact.
+const listing = (us: string, asin: string): L10n => ({
+  en: us,
   ro: `https://www.amazon.de/dp/${asin}`,
   de: `https://www.amazon.de/dp/${asin}`,
 });
-const shdcKindleHref: L10n = {
-  en: shdcKindleAttributionUrl,
-  ro: `https://www.amazon.de/dp/${shdcKindleAsin}`,
-  de: `https://www.amazon.de/dp/${shdcKindleAsin}`,
+
+const shdc: Book = {
+  title: 'Self-Hosting with Docker Compose',
+  companion: '/shdc',
+  action: ui.books.amazon,
+  amazon: listing(
+    'https://www.amazon.com/dp/B0GYVDX8NT?maas=maas_adg_54BCE5244B5305474DA5B0C0EC585EDA_afap_abs&ref_=aa_maas&tag=maas',
+    'B0GYVDX8NT',
+  ),
+  formats: {
+    en: 'Kindle Unlimited and 6×9 paperback (249 pages)',
+    ro: 'Kindle Unlimited și ediție tipărită 6×9 (249 de pagini)',
+    de: 'Kindle Unlimited und Taschenbuch (6×9 Zoll, 249 Seiten)',
+  },
 };
-const amazonText = (asin: string): L10n => ({
-  en: `amazon.com/dp/${asin}`,
-  ro: `amazon.de/dp/${asin}`,
-  de: `amazon.de/dp/${asin}`,
-});
-const shdcAmazonLinks: SpecEntryLink[] = [
-  {
-    href: shdcKindleHref,
-    text: amazonText(shdcKindleAsin),
-    suffix: same('.'),
-    newLine: true,
-    before: {
-      en: 'Kindle eBook, included in Kindle Unlimited: ',
-      ro: 'Ediția Kindle, inclusă în Kindle Unlimited: ',
-      de: 'Kindle-E-Book, enthalten in Kindle Unlimited: ',
-    },
+
+const hls: Book = {
+  title: 'Hardening Linux Servers',
+  companion: '/hls',
+  action: ui.books.preorder,
+  amazon: listing(
+    'https://www.amazon.com/dp/B0HV2D5F4Y?maas=maas_adg_602CFA37F2C45CB0BB40ED01A244889F_afap_abs&ref_=aa_maas&tag=maas',
+    'B0HV2D5F4Y',
+  ),
+  formats: {
+    en: 'January 4, 2027. Kindle Unlimited and 6×9 paperback (328 pages)',
+    ro: '4 ianuarie 2027. Kindle Unlimited și ediție tipărită 6×9 (328 de pagini)',
+    de: '4. Januar 2027. Kindle Unlimited und Taschenbuch (6×9 Zoll, 328 Seiten)',
   },
-  {
-    href: amazonHref(shdcPaperbackAsin),
-    text: amazonText(shdcPaperbackAsin),
-    suffix: same('.'),
-    newLine: true,
-    before: {
-      en: '6×9 paperback, 249 pages: ',
-      ro: 'Ediție tipărită 6×9, 249 de pagini: ',
-      de: 'Taschenbuch (6×9 Zoll), 249 Seiten: ',
-    },
-  },
-];
-const hlsKindleAsin = 'B0HV2D5F4Y';
-const hlsPaperbackAsin = 'B0HV2MZWJ2';
-const hlsKindleAttributionUrl =
-  'https://www.amazon.com/dp/B0HV2D5F4Y?maas=maas_adg_602CFA37F2C45CB0BB40ED01A244889F_afap_abs&ref_=aa_maas&tag=maas';
-const hlsKindleHref: L10n = {
-  en: hlsKindleAttributionUrl,
-  ro: `https://www.amazon.de/dp/${hlsKindleAsin}`,
-  de: `https://www.amazon.de/dp/${hlsKindleAsin}`,
 };
-const hlsAmazonLinks: SpecEntryLink[] = [
-  {
-    href: hlsKindleHref,
-    text: amazonText(hlsKindleAsin),
-    suffix: same('.'),
-    newLine: true,
-    before: {
-      en: 'Kindle eBook pre-order (releases Jan 4, 2027; included in Kindle Unlimited): ',
-      ro: 'Precomandă ediția Kindle (apare pe 4 ian. 2027; inclusă în Kindle Unlimited): ',
-      de: 'Kindle-E-Book vorbestellen (erscheint am 4. Jan. 2027; in Kindle Unlimited): ',
-    },
-  },
-  {
-    href: amazonHref(hlsPaperbackAsin),
-    text: amazonText(hlsPaperbackAsin),
-    suffix: same('.'),
-    newLine: true,
-    before: {
-      en: '6×9 paperback, 328 pages (releases Jan 4, 2027): ',
-      ro: 'Ediție tipărită 6×9, 328 de pagini (apare pe 4 ian. 2027): ',
-      de: 'Taschenbuch (6×9 Zoll), 328 Seiten (erscheint am 4. Jan. 2027): ',
-    },
-  },
-];
-const shdcLink: SpecEntryLink = { href: '/shdc', text: same('the-whiz.dev/shdc'), suffix: same('.') };
-const hlsLink: SpecEntryLink = { href: '/hls', text: same('the-whiz.dev/hls'), suffix: same('.') };
+
+const shdcLink: SpecEntryLink = { href: shdc.companion, text: same('the-whiz.dev/shdc'), suffix: same('.') };
 
 export const nowMeta = {
   /** Year and month (`YYYY-MM`) of the last /now update, formatted per locale. */
@@ -415,47 +386,28 @@ export const booksEntries: SpecEntry[] = [
   {
     label: { en: 'Book 1, out now', ro: 'Volumul 1, disponibil', de: 'Band 1, erschienen' },
     detail: {
-      en: 'Self-Hosting with Docker Compose. Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback.',
-      ro: 'Self-Hosting with Docker Compose. Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9.',
-      de: 'Self-Hosting with Docker Compose. Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. Erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll).',
+      en: 'Build and operate a private Linux home server with Ubuntu 26.04 LTS, Traefik, Tailscale, and automated backups. Out now on Kindle and in 6×9 paperback.',
+      ro: 'Construirea și operarea unui server Linux personal de acasă cu Ubuntu 26.04 LTS, Traefik, Tailscale și backup-uri automate. Disponibilă pe Kindle și în ediție tipărită 6×9.',
+      de: 'Aufbau und Betrieb eines privaten Linux-Heimservers mit Ubuntu 26.04 LTS, Traefik, Tailscale und automatisierten Backups. Erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll).',
     },
-    links: [
-      {
-        ...shdcLink,
-        before: {
-          en: ' Companion labs, source archive, and errata: ',
-          ro: ' Laboratoare, arhivă sursă și erată: ',
-          de: ' Begleit-Labs, Quellarchiv und Errata: ',
-        },
-      },
-      ...shdcAmazonLinks,
-    ],
+    book: shdc,
   },
   {
     label: { en: 'Book 2, pre-order', ro: 'Volumul 2, precomandă', de: 'Band 2, Vorbestellung' },
     detail: {
-      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
-      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
-      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patchen nach dem CISA-Katalog Known Exploited Vulnerabilities, SSH-Zertifikate, Host-Firewalls, Isolierung mit SELinux und AppArmor, systemd-Sandboxing, Kernel-Härtung per sysctl, auditd und AIDE sowie CIS-Compliance-Scans.',
+      en: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching driven by CISA\'s Known Exploited Vulnerabilities catalog, SSH certificates, host firewalls, SELinux and AppArmor confinement, systemd sandboxing, kernel sysctl hardening, auditd and AIDE, and CIS compliance scans.',
+      ro: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patching ghidat de catalogul CISA Known Exploited Vulnerabilities, certificate SSH, firewall-uri de host, izolare SELinux și AppArmor, sandboxing systemd, hardening sysctl pentru kernel, auditd și AIDE, plus scanări de conformitate CIS.',
+      de: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Patchen nach dem CISA-Katalog Known Exploited Vulnerabilities, SSH-Zertifikate, Host-Firewalls, Isolierung mit SELinux und AppArmor, systemd-Sandboxing, Kernel-Härtung per sysctl, auditd und AIDE sowie CIS-Compliance-Scans.',
     },
-    links: [
-      {
-        ...hlsLink,
-        before: {
-          en: ' Companion labs, source archive, and errata: ',
-          ro: ' Laboratoare, arhivă sursă și erată: ',
-          de: ' Begleit-Labs, Quellarchiv und Errata: ',
-        },
-      },
-      ...hlsAmazonLinks,
-    ],
+    book: hls,
   },
   {
+    heading: 'Kubernetes for Self-Hosters',
     label: { en: 'Book 3, Q2 2027', ro: 'Volumul 3, T2 2027', de: 'Band 3, Q2 2027' },
     detail: {
-      en: 'Kubernetes for Self-Hosters (working title). Moves the Book 1 Compose stack onto a three-node k3s cluster you own, on any hypervisor or VPS: persistent storage, secrets, and stateful databases first, then metrics and log pipelines, cluster backups with tested restore drills, and incident response.',
-      ro: 'Kubernetes for Self-Hosters (titlu provizoriu). Mută stack-ul Compose din volumul 1 pe un cluster k3s cu trei noduri, pe orice hypervisor sau VPS: mai întâi stocare persistentă, secrete și baze de date cu stare, apoi pipeline-uri de metrici și loguri, backup-uri de cluster cu teste de restaurare și răspuns la incidente.',
-      de: 'Kubernetes for Self-Hosters (Arbeitstitel). Überführt den Compose-Stack aus Band 1 auf einen eigenen k3s-Cluster mit drei Knoten, auf beliebigem Hypervisor oder VPS: zuerst persistenter Speicher, Secrets und zustandsbehaftete Datenbanken, dann Metrik- und Log-Pipelines, Cluster-Backups mit getesteten Wiederherstellungsübungen und Incident Response.',
+      en: 'Working title. Moves the Book 1 Compose stack onto a three-node k3s cluster you own, on any hypervisor or VPS: persistent storage, secrets, and stateful databases first, then metrics and log pipelines, cluster backups with tested restore drills, and incident response.',
+      ro: 'Titlu provizoriu. Mută stack-ul Compose din volumul 1 pe un cluster k3s cu trei noduri, pe orice hypervisor sau VPS: mai întâi stocare persistentă, secrete și baze de date cu stare, apoi pipeline-uri de metrici și loguri, backup-uri de cluster cu teste de restaurare și răspuns la incidente.',
+      de: 'Arbeitstitel. Überführt den Compose-Stack aus Band 1 auf einen eigenen k3s-Cluster mit drei Knoten, auf beliebigem Hypervisor oder VPS: zuerst persistenter Speicher, Secrets und zustandsbehaftete Datenbanken, dann Metrik- und Log-Pipelines, Cluster-Backups mit getesteten Wiederherstellungsübungen und Incident Response.',
     },
   },
 ];
@@ -469,11 +421,11 @@ export const shdcEntries: SpecEntry[] = [
   {
     label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
     detail: {
-      en: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, available on Kindle and in 6×9 paperback.',
-      ro: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, disponibil pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
-      de: 'Self-Hosting with Docker Compose: Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+      en: 'Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Book 1 of the Practical Systems Field Guides, available on Kindle and in 6×9 paperback.',
+      ro: 'Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Volumul 1 din seria Practical Systems Field Guides, disponibil pe Kindle și în ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Build and Operate a Private Linux Home Server with Ubuntu 26.04 LTS, Traefik, Tailscale, and Automated Backups. Band 1 der Reihe Practical Systems Field Guides, erhältlich als Kindle-E-Book und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
     },
-    links: shdcAmazonLinks,
+    book: shdc,
   },
   {
     label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },
@@ -541,11 +493,11 @@ export const hlsEntries: SpecEntry[] = [
   {
     label: { en: 'The Book', ro: 'Cartea', de: 'Das Buch' },
     detail: {
-      en: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Book 2 of the Practical Systems Field Guides, releasing January 4, 2027 on Kindle (pre-order live) and in 6×9 paperback.',
-      ro: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Volumul 2 din seria Practical Systems Field Guides, cu lansare pe 4 ianuarie 2027 pe Kindle (precomandă disponibilă) și în ediție tipărită 6×9. Cartea este în limba engleză.',
-      de: 'Hardening Linux Servers: Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Band 2 der Reihe Practical Systems Field Guides, erscheint am 4. Januar 2027 als Kindle-E-Book (Vorbestellung aktiv) und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
+      en: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Book 2 of the Practical Systems Field Guides, releasing January 4, 2027 on Kindle (pre-order live) and in 6×9 paperback.',
+      ro: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Volumul 2 din seria Practical Systems Field Guides, cu lansare pe 4 ianuarie 2027 pe Kindle (precomandă disponibilă) și în ediție tipărită 6×9. Cartea este în limba engleză.',
+      de: 'Patch Faster and Lock Down RHEL 10 and Ubuntu 26.04 LTS Against AI-Accelerated Exploits. Band 2 der Reihe Practical Systems Field Guides, erscheint am 4. Januar 2027 als Kindle-E-Book (Vorbestellung aktiv) und Taschenbuch (6×9 Zoll). Das Buch erscheint auf Englisch.',
     },
-    links: hlsAmazonLinks,
+    book: hls,
   },
   {
     label: { en: 'Lab Repository', ro: 'Repository laboratoare', de: 'Lab-Repository' },

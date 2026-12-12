@@ -15,28 +15,28 @@ interface Props {
 const { currentPath, switcherPath, locale } = Astro.props;
 
 const navLinkClass = (isActive: boolean) => [
-  'border-b-[1.5px] py-0.5 no-underline transition-colors',
+  'inline-flex min-h-11 min-w-11 items-center justify-center border-b-2 no-underline transition-colors',
   isActive
-    ? 'border-[var(--signal)] font-semibold text-[var(--signal)]'
-    : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--signal)]',
+    ? 'border-[var(--signal)] font-semibold text-[var(--signal-ink)]'
+    : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--signal-ink)]',
 ];
 
 const controlClass =
-  'cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]';
+  'cursor-pointer rounded-[3px] border border-[var(--rule)] bg-transparent font-mono text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-ink)]';
 ---
 
 <header class="w-full border-b border-[var(--rule)] bg-[var(--paper)] font-mono">
-  <div class="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-3 px-5 py-4 sm:gap-4 sm:px-8 lg:px-12">
+  <div class="mx-auto flex w-full max-w-[1360px] items-center justify-between gap-1 px-3 py-2.5 min-[380px]:px-5 sm:gap-4 sm:px-8 lg:px-12">
     <a
       href={localizePath(locale, '/')}
-      class="inline-flex min-w-0 items-center gap-3 text-sm font-semibold tracking-[0.03em] text-[var(--ink)] no-underline transition-colors hover:text-[var(--signal)]"
+      class="inline-flex min-h-11 min-w-11 items-center gap-1 min-[390px]:gap-3 text-sm font-semibold tracking-[0.03em] text-[var(--ink)] no-underline transition-colors hover:text-[var(--signal-ink)]"
     >
       <Monogram size={22} />
       {/* sr-only, not hidden: the monogram is aria-hidden, so this text is the link's name. */}
-      <span class="truncate max-[360px]:sr-only">THE-WHIZ.DEV</span>
+      <span class="whitespace-nowrap max-[360px]:sr-only">THE-WHIZ.DEV</span>
     </a>
 
-    <nav aria-label={ui.nav.primaryLabel[locale]} class="hidden items-center gap-7 text-[13px] sm:inline-flex">
+    <nav aria-label={ui.nav.primaryLabel[locale]} class="hidden items-center gap-5 text-[13px] md:inline-flex lg:gap-7">
       {
         navItems.map((item) => {
           const isActive = currentPath === item.href;
@@ -67,10 +67,10 @@ const controlClass =
               aria-label={LOCALE_META[l].name}
               aria-current={l === locale ? 'true' : undefined}
               class:list={[
-                'px-2 py-1.5 no-underline transition-colors',
+                'inline-flex size-11 items-center justify-center focus-visible:outline-offset-[-3px] no-underline transition-colors',
                 l === locale
                   ? 'bg-[var(--ink)] font-semibold text-[var(--paper)]'
-                  : 'text-[var(--ink-muted)] hover:text-[var(--signal)]',
+                  : 'text-[var(--ink-muted)] hover:text-[var(--signal-ink)]',
               ]}
             >
               {LOCALE_META[l].label}
@@ -84,7 +84,7 @@ const controlClass =
         aria-label={ui.theme.toggle[locale]}
         data-label-to-light={ui.theme.toLight[locale]}
         data-label-to-dark={ui.theme.toDark[locale]}
-        class:list={[controlClass, 'inline-flex items-center justify-center px-2.5']}
+        class:list={[controlClass, 'inline-flex min-w-11 items-center justify-center']}
       >
         <svg
           data-theme-icon="moon"
@@ -122,9 +122,9 @@ const controlClass =
 
   <nav
     aria-label={ui.nav.mobileLabel[locale]}
-    class="border-t border-[var(--rule)] bg-[var(--paper-alt)] sm:hidden"
+    class="border-t border-[var(--rule)] bg-[var(--paper-alt)] md:hidden"
   >
-    <div class="mx-auto flex w-full max-w-[1360px] items-center gap-6 px-5 py-2.5 text-[13px] max-[360px]:gap-4">
+    <div class="mx-auto flex w-full max-w-[1360px] items-center justify-between px-3 text-[13px] min-[360px]:px-5 min-[390px]:justify-start min-[390px]:gap-6 sm:px-8">
       {
         navItems.map((item) => {
           const isActive = currentPath === item.href;

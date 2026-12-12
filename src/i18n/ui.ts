@@ -82,9 +82,19 @@ export const ui = {
     },
     traceTitle: { en: 'Weekly activity', ro: 'Activitate săptămânală', de: 'Wöchentliche Aktivität' },
     traceLabel: {
-      en: '52-week GitHub contribution trace totaling {n} contributions',
-      ro: 'Activitate GitHub pe 52 de săptămâni, în total {n} contribuții',
-      de: 'GitHub-Beitragsverlauf über 52 Wochen mit insgesamt {n} Beiträgen',
+      en: 'Explore weekly GitHub activity',
+      ro: 'Explorează activitatea săptămânală pe GitHub',
+      de: 'Wöchentliche GitHub-Aktivität erkunden',
+    },
+    unavailable: {
+      en: 'Some activity is unavailable. See GitHub for details.',
+      ro: 'Unele date lipsesc. Detalii pe GitHub.',
+      de: 'Einige Daten fehlen. Details finden Sie auf GitHub.',
+    },
+    direct: {
+      en: 'See my latest activity on GitHub',
+      ro: 'Activitatea mea recentă pe GitHub',
+      de: 'Meine neuesten Aktivitäten auf GitHub',
     },
     quietWeek: { en: 'quiet week', ro: 'săptămână liniștită', de: 'ruhige Woche' },
     activityIndex: { en: 'activity index', ro: 'indice de activitate', de: 'Aktivitätsindex' },
@@ -156,6 +166,23 @@ export const ui = {
       en: 'Short, accurate disclosure',
       ro: 'Pe scurt și exact',
       de: 'Kurz und präzise',
+    },
+  },
+  books: {
+    amazon: {
+      en: 'View on Amazon',
+      ro: 'Vezi pe Amazon',
+      de: 'Auf Amazon ansehen',
+    },
+    preorder: {
+      en: 'Pre-order on Amazon',
+      ro: 'Precomandă pe Amazon',
+      de: 'Auf Amazon vorbestellen',
+    },
+    companion: {
+      en: 'Labs, archive and errata',
+      ro: 'Laboratoare, arhivă și erată',
+      de: 'Labs, Archiv und Errata',
     },
   },
   newsletter: {
