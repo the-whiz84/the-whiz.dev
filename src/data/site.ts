@@ -59,6 +59,7 @@ interface Book {
 export interface SpecEntry {
   label: L10n;
   detail: L10n;
+  command?: string;
   link?: SpecEntryLink;
   book?: Book;
   heading?: string;
@@ -412,8 +413,13 @@ export const booksEntries: SpecEntry[] = [
   },
 ];
 
+const cloneEntry = (repoUrl: string, directory: string): SpecEntry => ({
+  label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
+  detail: { en: 'Chapter 1', ro: 'Capitolul 1', de: 'Kapitel 1' },
+  command: `git clone ${repoUrl}.git ${directory}`,
+});
+
 const shdcRepoUrl = 'https://github.com/the-whiz84/self-hosting-docker-compose-labs';
-const shdcCloneCommand = 'git clone https://github.com/the-whiz84/self-hosting-docker-compose-labs.git ~/shdc-labs';
 const shdcTestedOn =
   'Ubuntu 26.04.1 LTS, Docker Engine 29.10.1, Docker Compose v5.8.0, Traefik v3.7.19, Tailscale v1.104.7, Restic v0.20.0, PostgreSQL 18.7';
 
@@ -449,14 +455,7 @@ export const shdcEntries: SpecEntry[] = [
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
   },
-  {
-    label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
-    detail: {
-      en: `Same command as Chapter 1: ${shdcCloneCommand}`,
-      ro: `Aceeași comandă ca în capitolul 1: ${shdcCloneCommand}`,
-      de: `Derselbe Befehl wie in Kapitel 1: ${shdcCloneCommand}`,
-    },
-  },
+  cloneEntry(shdcRepoUrl, '~/shdc-labs'),
   {
     label: { en: 'Tested On', ro: 'Testat pe', de: 'Getestet mit' },
     detail: {
@@ -485,7 +484,6 @@ export const shdcEntries: SpecEntry[] = [
 ];
 
 const hlsRepoUrl = 'https://github.com/the-whiz84/hardening-linux-servers-labs';
-const hlsCloneCommand = 'git clone https://github.com/the-whiz84/hardening-linux-servers-labs.git ~/hls-labs';
 const hlsTestedOn =
   'RHEL 10.3 (kernel 6.12.0-264.24.1.el10_3) and Ubuntu 26.04.1 LTS (kernel 7.0.0-44), with OpenSSH 9.9p1 and 10.2p1, firewalld 2.4.3, nftables 1.1.5 and 1.1.6, SELinux policy 42.1.27, AppArmor 5.0.2, systemd 257 and 259, audit 4.2.1 and 4.1.2, AIDE 0.19.2, and OpenSCAP 1.4.6 and 1.4.3';
 
@@ -521,14 +519,7 @@ export const hlsEntries: SpecEntry[] = [
       suffix: { en: '.', ro: '.', de: ' zum Download bereit.' },
     },
   },
-  {
-    label: { en: 'Clone', ro: 'Clonare', de: 'Klonen' },
-    detail: {
-      en: `Same command as Chapter 1: ${hlsCloneCommand}`,
-      ro: `Aceeași comandă ca în capitolul 1: ${hlsCloneCommand}`,
-      de: `Derselbe Befehl wie in Kapitel 1: ${hlsCloneCommand}`,
-    },
-  },
+  cloneEntry(hlsRepoUrl, '~/hls-labs'),
   {
     label: { en: 'References', ro: 'Referințe', de: 'Quellen' },
     detail: {

@@ -18,7 +18,7 @@ The site uses an industrial spec-sheet layout built on **Astro 7**, **Tailwind C
 - System-default Light and Dark theme (`prefers-color-scheme`) with zero first-paint flash and a `localStorage` toggle.
 - Edge-cached Astro Server Island (`server:defer`) showing live GitHub public repo count, latest updated code repository, recently pushed repos with their language, and a 52-week activity chart with keyboard, touch and pointer controls. A profile link is available while data loads. Missing metrics are marked and partial responses are not cached.
 - A two-row header below 768px, monogram-only branding below 360px, and an email link in every footer.
-- Book titles, self-hosted WebP cover thumbnails, companion resources, and one localized Amazon listing per book for both formats.
+- Book titles, self-hosted WebP cover thumbnails, companion resources, and one localized Amazon listing per book for both formats. The companion pages include copyable Chapter 1 clone commands.
 - Self-hosted typography (`Space Grotesk Variable` and `IBM Plex Mono`).
 - Zero-JS Buttondown newsletter signup (`src/components/NewsletterRow.astro`) on `/books`, `/shdc`, and `/hls` with per-page source tags (`books`, `shdc`, `hls`), double opt-in, and matching disclosures on `/privacy` (including plain outbound Amazon Attribution links for both books on US pages).
 - Cookieless performance telemetry via `@vercel/speed-insights/astro`.

@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../i18n/locales';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  caption: string;
+  command: string;
+  locale: Locale;
+}
+
+const { caption, command, locale } = Astro.props;
+const t = ui.books;
+---
+
+<div data-command class="rounded-[3px] border border-[var(--rule)] bg-[var(--paper-alt)] font-mono text-[13px]">
+  <div class="flex min-h-11 items-center justify-between border-b border-[var(--rule)] pl-4 text-[var(--ink-muted)]">
+    {caption}
+    <button
+      type="button"
+      hidden
+      data-copied={t.copied[locale]}
+      data-manual={t.manualCopy[locale]}
+      class="min-h-11 cursor-pointer px-4 font-medium text-[var(--ink)] transition-colors hover:text-[var(--signal-ink)] focus-visible:outline-offset-[-3px]"
+    >
+      <svg class="mr-1 inline-block align-text-bottom" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" />
+      </svg>
+      <span aria-live="polite">{t.copy[locale]}</span>
+    </button>
+  </div>
+  <pre class="m-0 p-4 text-[14px] leading-relaxed whitespace-pre-wrap wrap-anywhere"><code class="select-all">{command}</code></pre>
+  <p role="status" class="px-4 pb-3 text-[var(--ink-muted)] empty:hidden"></p>
+</div>
+
+<script>
+  for (const block of document.querySelectorAll('[data-command]')) {
+    const button = block.querySelector('button');
+    const label = button?.querySelector('span');
+    const code = block.querySelector('code');
+    const status = block.querySelector('p');
+    if (!button || !label || !code || !status) continue;
+
+    const original = label.textContent;
+    let timer: number | undefined;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        label.textContent = button.dataset.copied ?? original;
+        timer = window.setTimeout(() => { label.textContent = original; }, 2000);
+      } catch {
+        label.textContent = original;
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent = button.dataset.manual ?? '';
+      }
+    });
+  }
+</script>

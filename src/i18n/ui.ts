@@ -169,6 +169,13 @@ export const ui = {
     },
   },
   books: {
+    copy: { en: 'Copy', ro: 'Copiază', de: 'Kopieren' },
+    copied: { en: 'Copied', ro: 'Copiat', de: 'Kopiert' },
+    manualCopy: {
+      en: 'Copy the selected command manually.',
+      ro: 'Copiază manual comanda selectată.',
+      de: 'Kopieren Sie den markierten Befehl manuell.',
+    },
     amazon: {
       en: 'View on Amazon',
       ro: 'Vezi pe Amazon',
