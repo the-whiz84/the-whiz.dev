@@ -18,12 +18,10 @@ export interface ActivityWeek {
 export interface GitHubSnapshot {
   username: string;
   profileUrl: string;
-  publicReposCount: number;
-  latestRepo: RepoItem;
+  publicReposCount: number | null;
   recentRepos: RepoItem[];
-  yearlyContributions: number;
+  yearlyContributions: number | null;
   weeks: ActivityWeek[];
-  isFallback: boolean;
 }
 
 const GITHUB_USERNAME_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
@@ -123,60 +121,6 @@ export function computeDateRangeLabel(weeks: ActivityWeek[], locale: Locale): st
   return `${monthYear.format(utcDay(firstWeek.start))} – ${monthYear.format(utcDay(lastWeek.end))}`;
 }
 
-const FALLBACK_SCORES = [
-  0, 0, 0, 0, 0, 0, 1, 0, 0, 8, 4, 1, 2, 3, 6, 2, 1, 1, 0, 3, 1, 0, 1, 0, 0, 4,
-  1, 2, 0, 0, 0, 0, 3, 0, 0, 1, 4, 2, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 3, 0, 2,
-];
-
-function buildFallbackWeeks(): ActivityWeek[] {
-  const baseStart = Date.UTC(2025, 10, 25);
-  const raw = FALLBACK_SCORES.map((score, idx) => {
-    const s = new Date(baseStart + idx * 7 * 86_400_000).toISOString().slice(0, 10);
-    const e = new Date(baseStart + (idx * 7 + 6) * 86_400_000).toISOString().slice(0, 10);
-    return { start: s, end: e, score };
-  });
-  return buildWeeksFromScores(raw);
-}
-
-const FALLBACK_WEEKS = buildFallbackWeeks();
-const DEFAULT_USERNAME = profile.githubUsername;
-const DEFAULT_PROFILE_URL = `https://github.com/${encodeURIComponent(DEFAULT_USERNAME)}`;
-
-export const FALLBACK_GITHUB_SNAPSHOT: GitHubSnapshot = {
-  username: DEFAULT_USERNAME,
-  profileUrl: DEFAULT_PROFILE_URL,
-  publicReposCount: 10,
-  latestRepo: {
-    name: 'the-whiz.dev',
-    url: `${DEFAULT_PROFILE_URL}/the-whiz.dev`,
-    language: 'TypeScript',
-    pushedAt: '2026-11-23T15:00:16Z',
-  },
-  recentRepos: [
-    {
-      name: 'the-whiz.dev',
-      url: `${DEFAULT_PROFILE_URL}/the-whiz.dev`,
-      language: 'TypeScript',
-      pushedAt: '2026-11-23T15:00:16Z',
-    },
-    {
-      name: 'zero-dawn-v3',
-      url: `${DEFAULT_PROFILE_URL}/zero-dawn-v3`,
-      language: 'TypeScript',
-      pushedAt: '2026-11-21T16:23:05Z',
-    },
-    {
-      name: 'Python_Projects',
-      url: `${DEFAULT_PROFILE_URL}/Python_Projects`,
-      language: 'Python',
-      pushedAt: '2026-11-03T16:38:16Z',
-    },
-  ],
-  yearlyContributions: 345,
-  weeks: FALLBACK_WEEKS,
-  isFallback: true,
-};
-
 interface ParsedGitHubRepo {
   name: string;
   htmlUrl: unknown;
@@ -241,7 +185,7 @@ function parseContributionsHtml(html: string): {
     }
   }
 
-  if (dayMap.size < 350) {
+  if (dayMap.size < 364) {
     return { total, weeks: null };
   }
 
@@ -314,8 +258,7 @@ export async function fetchGitHubSnapshot(
     }),
   ]);
 
-  let publicReposCount = FALLBACK_GITHUB_SNAPSHOT.publicReposCount;
-  let userOk = false;
+  let publicReposCount: number | null = null;
   if (userRes.status === 'fulfilled' && userRes.value.ok) {
     try {
       const userData: unknown = await userRes.value.json();
@@ -326,15 +269,13 @@ export async function fetchGitHubSnapshot(
       ) {
         publicReposCount = (userData as Record<string, unknown>)
           .public_repos as number;
-        userOk = true;
       }
     } catch {
-      // Fallback kept
+      // Leave this metric unavailable.
     }
   }
 
-  let recentRepos = FALLBACK_GITHUB_SNAPSHOT.recentRepos;
-  let reposOk = false;
+  let recentRepos: RepoItem[] = [];
   if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
     try {
       const rawRepos: unknown = await reposRes.value.json();
@@ -347,7 +288,7 @@ export async function fetchGitHubSnapshot(
           }
         }
 
-        const filtered = parsedRepos
+        recentRepos = parsedRepos
           .filter((r) => r.name.toLowerCase() !== safeUsername.toLowerCase())
           .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt))
           .slice(0, 3)
@@ -361,46 +302,23 @@ export async function fetchGitHubSnapshot(
               pushedAt: r.pushedAt,
             };
           });
-
-        if (filtered.length > 0) {
-          recentRepos = filtered;
-          reposOk = true;
-        }
       }
     } catch {
-      // Fallback kept
+      // Leave this metric unavailable.
     }
   }
 
-  let yearlyContributions = FALLBACK_GITHUB_SNAPSHOT.yearlyContributions;
-  let weeks = FALLBACK_GITHUB_SNAPSHOT.weeks;
-  let contribOk = false;
+  let yearlyContributions: number | null = null;
+  let weeks: ActivityWeek[] = [];
   if (contribRes.status === 'fulfilled' && contribRes.value.ok) {
     try {
-      const html = await contribRes.value.text();
-      const parsed = parseContributionsHtml(html);
-      if (parsed.total !== null) {
-        yearlyContributions = parsed.total;
-      }
-      if (parsed.weeks !== null) {
-        weeks = parsed.weeks;
-      }
-      contribOk = parsed.total !== null || parsed.weeks !== null;
+      const parsed = parseContributionsHtml(await contribRes.value.text());
+      yearlyContributions = parsed.total;
+      weeks = parsed.weeks ?? [];
     } catch {
-      // Fallback kept
+      // A failed contribution request shouldn't hide the repository data.
     }
   }
 
-  const latestRepo = recentRepos[0] ?? FALLBACK_GITHUB_SNAPSHOT.latestRepo;
-
-  return {
-    username: safeUsername,
-    profileUrl,
-    publicReposCount,
-    latestRepo,
-    recentRepos,
-    yearlyContributions,
-    weeks,
-    isFallback: !(userOk && reposOk && contribOk),
-  };
+  return { username: safeUsername, profileUrl, publicReposCount, recentRepos, yearlyContributions, weeks };
 }

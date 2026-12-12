@@ -1,7 +1,8 @@
 ---
+import { profile } from '../data/site';
 import SectionHeader from './SectionHeader.astro';
 import type { Locale } from '../i18n/locales';
-import { fill, ui } from '../i18n/ui';
+import { ui } from '../i18n/ui';
 import {
   computeDateRangeLabel,
   computeMonthTicks,
@@ -11,19 +12,21 @@ import {
 } from '../lib/github';
 
 interface Props {
-  snapshot: GitHubSnapshot;
+  snapshot?: GitHubSnapshot;
   locale: Locale;
 }
 
 const { snapshot, locale } = Astro.props;
 const t = ui.github;
+const username = snapshot?.username ?? profile.githubUsername;
+const profileUrl = snapshot?.profileUrl ?? `https://github.com/${username}`;
+const latest = snapshot?.recentRepos[0];
+const weeks = snapshot?.weeks ?? [];
 const pushedLabel = (iso: string) => formatPushedDate(iso, locale) ?? t.recent[locale];
-const dateRangeLabel = computeDateRangeLabel(snapshot.weeks, locale) ?? t.last52[locale];
-// The readout shows the date range until a week bar is hovered or focused.
-const defaultReadout = dateRangeLabel;
-const monthLabels = computeMonthTicks(snapshot.weeks, locale);
+const defaultReadout = computeDateRangeLabel(weeks, locale) ?? t.last52[locale];
+const monthLabels = computeMonthTicks(weeks, locale);
 
-const bars = snapshot.weeks.map((w) => {
+const bars = weeks.map((w) => {
   const maxScore = Math.max(1, w.maxScore);
   const heightPct =
     w.score === 0 ? 11 : Math.min(100, 22 + Math.round((w.score / maxScore) * 78));
@@ -34,7 +37,7 @@ const bars = snapshot.weeks.map((w) => {
     w.score === 0
       ? `${range}: ${t.quietWeek[locale]}`
       : `${range}: ${t.activityIndex[locale]} ${w.score}/${w.maxScore}`;
-  return { ...w, heightPct, opacity, title };
+  return { score: w.score, heightPct, opacity, title };
 });
 ---
 
@@ -42,159 +45,182 @@ const bars = snapshot.weeks.map((w) => {
   <div class="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
     <SectionHeader id="github-heading" title={ui.sections.github[locale]}>
       <a
-        href={snapshot.profileUrl}
+        href={profileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="border-b border-[var(--rule)] font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+        class="border-b border-[var(--rule)] font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-ink)]"
       >
-        github.com/{snapshot.username}
+        github.com/{username}
       </a>
     </SectionHeader>
 
-    <div class="border border-[var(--rule)] bg-[var(--paper-alt)]">
-      <div class="grid grid-cols-1 border-b border-[var(--rule)] font-mono sm:grid-cols-[0.85fr_1.35fr_1fr]">
-        <div
-          class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
-            {t.publicRepos[locale]}
-          </span>
-          <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
-            {snapshot.publicReposCount}
-          </span>
-        </div>
-
-        <div
-          class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
-            {t.latestRepo[locale]}
-          </span>
-          <a
-            href={snapshot.latestRepo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="truncate font-sans text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--ink)] no-underline hover:text-[var(--signal)] sm:text-[24px]"
-          >
-            {snapshot.latestRepo.name}
-          </a>
-          <span class="text-[13px] text-[var(--ink-muted)]">
-            <span class="font-medium text-[var(--signal)]">{snapshot.latestRepo.language}</span>, {t.pushed[locale]}{' '}
-            {pushedLabel(snapshot.latestRepo.pushedAt)}
-          </span>
-        </div>
-
-        <div class="flex flex-col gap-1.5 px-5 py-4">
-          <span class="text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
-            {t.yearly[locale]}
-          </span>
-          <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
-            {snapshot.yearlyContributions}
-          </span>
-        </div>
+    {!snapshot ? (
+      <div class="flex min-h-[420px] items-center justify-center border border-[var(--rule)] bg-[var(--paper-alt)] p-5 sm:min-h-[320px]">
+        <a href={profileUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--signal-ink)] underline underline-offset-4">
+          {t.direct[locale]}
+        </a>
       </div>
-
-      <div class="px-5 pb-3.5 pt-4">
-        <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[13px]">
-          <span class="font-semibold text-[var(--signal)]">{t.traceTitle[locale]}</span>
-          <span
-            data-pulse-readout
-            data-default-readout={defaultReadout}
-            class="font-medium text-[var(--ink)]"
-            aria-live="polite"
+    ) : (
+      <div class="border border-[var(--rule)] bg-[var(--paper-alt)]">
+        <div class="grid grid-cols-1 border-b border-[var(--rule)] font-mono sm:grid-cols-[0.85fr_1.35fr_1fr]">
+          <div
+            class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
           >
-            {defaultReadout}
-          </span>
+            <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
+              {t.publicRepos[locale]}
+            </span>
+            <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
+              {snapshot.publicReposCount ?? '—'}
+            </span>
+          </div>
+
+          <div
+            class="flex flex-col gap-1.5 border-b border-[var(--rule)] px-5 py-4 sm:border-b-0 sm:border-r"
+          >
+            <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
+              {t.latestRepo[locale]}
+            </span>
+            {latest ? (
+              <>
+                <a
+                  href={latest.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wrap-anywhere font-sans text-[20px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--ink)] no-underline hover:text-[var(--signal-ink)] sm:text-[24px]"
+                >
+                  {latest.name}
+                </a>
+                <span class="text-[13px] text-[var(--ink-muted)]">
+                  <span class="font-medium text-[var(--signal-ink)]">{latest.language}</span>, {t.pushed[locale]}{' '}
+                  {pushedLabel(latest.pushedAt)}
+                </span>
+              </>
+            ) : <span>—</span>}
+          </div>
+
+          <div class="flex flex-col gap-1.5 px-5 py-4">
+            <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
+              {t.yearly[locale]}
+            </span>
+            <span class="font-sans text-[30px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)] sm:text-[34px]">
+              {snapshot.yearlyContributions ?? '—'}
+            </span>
+          </div>
         </div>
 
+        {(snapshot.publicReposCount === null || !latest || snapshot.yearlyContributions === null || !bars.length) && (
+          <a href={profileUrl} target="_blank" rel="noopener noreferrer" class="block px-5 py-4 text-[var(--signal-ink)] underline underline-offset-4">
+            {t.unavailable[locale]}
+          </a>
+        )}
+        {bars.length > 0 && (
+          <weekly-activity class="block px-5 pb-3.5 pt-4">
+            <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 font-mono text-[13px]">
+              <span class="font-semibold text-[var(--signal-ink)]">{t.traceTitle[locale]}</span>
+              <span
+                data-pulse-readout
+                data-default-readout={defaultReadout}
+                class="font-medium text-[var(--ink)]"
+              >
+                {defaultReadout}
+              </span>
+            </div>
+
+            <div class="relative grid h-14 grid-cols-[repeat(52,minmax(0,1fr))] items-end gap-0.5 border-b border-[var(--rule)] pb-0.5 sm:h-16 sm:gap-1">
+              {bars.map((w) => (
+                <span
+                  aria-hidden="true"
+                  data-label={w.title}
+                  style={`height: ${w.heightPct}%; opacity: ${w.opacity};`}
+                  class:list={['rounded-t-[1px]', w.score > 0 ? 'bg-[var(--signal)]' : 'bg-[var(--bar-idle)]']}
+                />
+              ))}
+              <input
+                type="range"
+                min="0"
+                max={bars.length - 1}
+                value={bars.length - 1}
+                aria-label={t.traceLabel[locale]}
+                aria-valuetext={bars.at(-1)?.title}
+                class="absolute inset-0 size-full cursor-crosshair touch-pan-y opacity-0"
+              />
+            </div>
+
+            <div class="mt-2 flex justify-between font-mono text-[13px] text-[var(--ink-muted)]">
+              {monthLabels.map((m) => <span>{m}</span>)}
+            </div>
+          </weekly-activity>
+        )}
+
         <div
-          data-pulse-bars
-          class="grid h-14 grid-cols-[repeat(52,minmax(0,1fr))] items-end gap-1 border-b border-[var(--rule)] pb-0.5 sm:h-16"
-          role="group"
-          aria-label={fill(t.traceLabel[locale], { n: snapshot.yearlyContributions })}
+          class="grid grid-cols-1 border-t border-[var(--rule)] bg-[var(--paper)] font-mono text-[13px] text-[var(--ink-muted)] sm:grid-cols-3"
         >
           {
-            bars.map((w) => (
-              <button
-                type="button"
-                data-pulse-bar
-                data-label={w.title}
-                title={w.title}
-                aria-label={w.title}
-                style={`height: ${w.heightPct}%; opacity: ${w.score > 0 ? w.opacity : 1};`}
-                class:list={[
-                  'w-full cursor-crosshair rounded-t-[1px] border-0 p-0 transition-opacity hover:opacity-75 focus-visible:opacity-100',
-                  w.score > 0 ? 'bg-[var(--signal)]' : 'bg-[var(--bar-idle)]',
-                ]}
-              />
+            snapshot.recentRepos.map((repo) => (
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex flex-col gap-1 xl:flex-row xl:flex-wrap xl:items-baseline xl:justify-between xl:gap-x-3 border-b border-[var(--rule)] px-5 py-3 text-[var(--ink-muted)] no-underline transition-colors last:border-b-0 hover:bg-[var(--paper-alt)] sm:border-b-0 sm:border-r sm:last:border-r-0"
+              >
+                <strong class="wrap-anywhere font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--signal-ink)]">{repo.name}</strong>
+                <span class="wrap-anywhere text-[13px]">
+                  {repo.language}, {pushedLabel(repo.pushedAt)}
+                </span>
+              </a>
             ))
           }
         </div>
-
-        <div class="mt-2 flex justify-between font-mono text-[13px] text-[var(--ink-muted)]">
-          {monthLabels.map((m) => <span>{m}</span>)}
-        </div>
       </div>
-
-      <div
-        class="grid grid-cols-1 border-t border-[var(--rule)] bg-[var(--paper)] font-mono text-[13px] text-[var(--ink-muted)] sm:grid-cols-3"
-      >
-        {
-          snapshot.recentRepos.map((repo) => (
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-baseline justify-between gap-3 border-b border-[var(--rule)] px-5 py-3 text-[var(--ink-muted)] no-underline transition-colors last:border-b-0 hover:bg-[var(--paper-alt)] sm:border-b-0 sm:border-r sm:last:border-r-0"
-            >
-              <strong class="truncate font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--signal)]">{repo.name}</strong>
-              <span class="shrink-0 text-[13px]">
-                {repo.language}, {pushedLabel(repo.pushedAt)}
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
+    )}
   </div>
 </section>
 
-<script>
-  if (!document.documentElement.dataset.pulseDelegated) {
-    document.documentElement.dataset.pulseDelegated = '1';
-
-    const updateReadout = (event: Event) => {
-      const target =
-        event.target instanceof Element
-          ? event.target.closest('[data-pulse-bar]')
-          : null;
-      if (!target) return;
-      const container = target.closest('[data-pulse-bars]')?.parentElement;
-      const readout = container?.querySelector('[data-pulse-readout]');
-      const label = target.getAttribute('data-label');
-      if (readout && label) {
-        readout.textContent = label;
-      }
-    };
-
-    document.addEventListener('mouseover', updateReadout);
-    document.addEventListener('focusin', updateReadout);
-
-    document.addEventListener('mouseout', (event) => {
-      const bars =
-        event.target instanceof Element
-          ? event.target.closest('[data-pulse-bars]')
-          : null;
-      if (!bars) return;
-      const next = event.relatedTarget;
-      if (next instanceof Node && bars.contains(next)) return;
-      const readout = bars.parentElement?.querySelector('[data-pulse-readout]');
-      if (readout) {
-        const defaultText = readout.getAttribute('data-default-readout');
-        if (defaultText) {
-          readout.textContent = defaultText;
-        }
-      }
-    });
+<style>
+  weekly-activity div:has(input:focus-visible) {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
   }
+
+  [data-selected] {
+    background: var(--ink);
+    opacity: 1 !important;
+  }
+</style>
+
+<script>
+  class WeeklyActivity extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input');
+      const readout = this.querySelector<HTMLElement>('[data-pulse-readout]');
+      const bars = this.querySelectorAll<HTMLElement>('[data-label]');
+      if (!input || !readout || !bars.length) return;
+
+      // The range covers the whole plot so touch and keyboard use the same week index.
+      const select = (index: number) => {
+        this.querySelector('[data-selected]')?.removeAttribute('data-selected');
+        const bar = bars[index];
+        const label = bar?.dataset.label;
+        readout.textContent = label ?? readout.dataset.defaultReadout ?? '';
+        if (bar && label) {
+          bar.dataset.selected = '';
+          input.value = String(index);
+          input.setAttribute('aria-valuetext', label);
+        }
+      };
+
+      input.oninput = input.onfocus = input.onclick = () => select(input.valueAsNumber);
+      input.onblur = () => select(-1);
+      input.onpointermove = (event) => {
+        if (event.pointerType !== 'mouse' || event.buttons) return;
+        const { left, width } = input.getBoundingClientRect();
+        select(Math.floor((event.clientX - left) * bars.length / width));
+      };
+      input.onpointerleave = (event) => {
+        if (event.pointerType === 'mouse' && document.activeElement !== input) select(-1);
+      };
+    }
+  }
+
+  customElements.define('weekly-activity', WeeklyActivity);
 </script>

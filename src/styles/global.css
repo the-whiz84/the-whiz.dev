@@ -18,7 +18,7 @@ html[data-theme='light'] {
   --rule: #d3cec2;
   --rule-strong: #141413;
   --signal: #d94e1f;
-  --signal-ink: #be441b;
+  --signal-ink: #b33f19;
   --signal-soft: rgba(217, 78, 31, 0.11);
   --bar-idle: #d6d1c5;
   --badge-bg: #e7e3d9;
@@ -95,10 +95,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 2px;
-}
-
-[data-pulse-bar]:focus-visible {
-  outline-offset: -2px;
 }
 
 html {

@@ -16,20 +16,26 @@ const buildYear = new Date().getFullYear();
   class="w-full border-t border-[var(--rule)] bg-[var(--paper-alt)] font-mono text-[13px] text-[var(--ink-muted)]"
 >
   <div
-    class="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12"
+    class="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 sm:px-8 lg:px-12"
   >
-    <span class="text-[var(--signal)]">
+    <span class="text-[var(--signal-ink)]">
       © <span data-current-year>{buildYear}</span> {profile.name} · {profile.handle}
     </span>
 
-    <div class="inline-flex flex-wrap items-center gap-5">
+    <div class="inline-flex flex-wrap items-center gap-x-4">
+      <a
+        href={`mailto:${profile.email}`}
+        class="inline-flex min-h-11 items-center text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:text-[var(--signal-ink)]"
+      >
+        {profile.email}
+      </a>
       {
         socials.map((item) => (
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="border-b border-[var(--rule)] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center text-[var(--ink)] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--signal)] hover:text-[var(--signal-ink)]"
           >
             {item.name}
           </a>
@@ -37,7 +43,7 @@ const buildYear = new Date().getFullYear();
       }
       <a
         href={localizePath(locale, '/privacy')}
-        class="border-b border-[var(--signal-soft)] font-medium text-[var(--signal-ink)] no-underline transition-colors hover:border-[var(--signal-ink)]"
+        class="inline-flex min-h-11 items-center font-medium text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current"
       >
         {ui.nav.privacy[locale]}
       </a>

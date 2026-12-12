@@ -22,10 +22,10 @@ const t = ui.notFound;
   <section class="w-full">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
       <div class="max-w-[720px]">
-        <p class="m-0 mb-3 font-mono text-[13px] font-semibold text-[var(--signal)] sm:text-[14px]">
+        <p class="m-0 mb-3 font-mono text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
           {t.eyebrow[locale]}
         </p>
-        <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[46px]">
+        <h1 class="m-0 text-[36px] font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-[44px]">
           {t.heading[locale]}
         </h1>
         <p class="my-5 max-w-[54ch] text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
@@ -35,7 +35,7 @@ const t = ui.notFound;
         <div class="mt-7 flex flex-wrap gap-2.5">
           <a
             href={localizePath(locale, '/')}
-            class="rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] hover:text-white"
+            class="inline-flex min-h-11 items-center justify-center rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal-ink)] hover:bg-[var(--signal-ink)] hover:text-[var(--paper)]"
           >
             {t.overview[locale]}
           </a>
@@ -45,7 +45,7 @@ const t = ui.notFound;
               .map((item) => (
                 <a
                   href={localizePath(locale, item.href)}
-                  class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                  class="rounded-[3px] border border-[var(--rule)] px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-ink)]"
                 >
                   {item.label[locale]}
                 </a>

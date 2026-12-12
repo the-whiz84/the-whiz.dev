@@ -14,11 +14,13 @@ The site uses an industrial spec-sheet layout built on **Astro 7**, **Tailwind C
 
 - Static-first pages (`/`, `/now`, `/books`, `/shdc`, `/hls`, `/colophon`, `/privacy`, `/404`) with native cross-document View Transitions.
 - English, Romanian, and German versions of every page (`/`, `/ro`, `/de`) with translated URL slugs (`/de/buecher`, `/ro/carti`), hreflang alternates, and a localized sitemap. The slug table is `SLUGS` in `src/i18n/locales.ts`; the old English-slug URLs under `/ro` and `/de` redirect to it. Copy lives in `src/data/site.ts` and `src/i18n/ui.ts`, with each string's translations side by side.
-- Plain spec-sheet design: sentence-case headings, one orange accent (`--signal`) for subheading labels, links on hover, the footer, and the scrollbar, and no uppercase eyebrows or `·`-separated keyword strings.
+- Plain spec-sheet design: sentence-case headings, one orange accent (`--signal` for graphics and `--signal-ink` for text) for subheading labels, links on hover, the footer, and the scrollbar, and no uppercase eyebrows or `·`-separated keyword strings.
 - System-default Light and Dark theme (`prefers-color-scheme`) with zero first-paint flash and a `localStorage` toggle.
-- Edge-cached Astro Server Island (`server:defer`) showing live GitHub public repo count, latest updated code repository, recently pushed repos with their language, and a 52-week contribution trace with interactive bar inspection and static fallback.
+- Edge-cached Astro Server Island (`server:defer`) showing live GitHub public repo count, latest updated code repository, recently pushed repos with their language, and a 52-week activity chart with keyboard, touch and pointer controls. A profile link is available while data loads. Missing metrics are marked and partial responses are not cached.
+- A two-row header below 768px, monogram-only branding below 360px, and an email link in every footer.
+- Book titles, self-hosted WebP cover thumbnails, companion resources, and one localized Amazon listing per book for both formats. The companion pages include copyable Chapter 1 clone commands.
 - Self-hosted typography (`Space Grotesk Variable` and `IBM Plex Mono`).
-- Zero-JS Buttondown newsletter signup (`src/components/NewsletterRow.astro`) on `/books`, `/shdc`, and `/hls` with per-page source tags (`books`, `shdc`, `hls`), double opt-in, and matching disclosures on `/privacy` (including plain outbound Amazon Attribution links on US Book 1 pages).
+- Zero-JS Buttondown newsletter signup (`src/components/NewsletterRow.astro`) on `/books`, `/shdc`, and `/hls` with per-page source tags (`books`, `shdc`, `hls`), double opt-in, and matching disclosures on `/privacy` (including plain outbound Amazon Attribution links for both books on US pages).
 - Cookieless performance telemetry via `@vercel/speed-insights/astro`.
 
 ## Tech stack
