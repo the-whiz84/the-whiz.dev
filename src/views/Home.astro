@@ -171,7 +171,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
                 <p class="my-1.5 font-mono text-[13px] text-[var(--signal-ink)] sm:text-[14px]">
                   {item.organization[locale]}
                 </p>
-                <p class="m-0 text-[16px] leading-[1.6] text-[var(--ink-muted)]">
+                <p class="m-0 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
                   {item.summary[locale]}
                 </p>
               </article>
@@ -201,7 +201,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
                   >
                     {repo.name}
                   </a>
-                  <p class="m-0 mt-1 text-[16px] leading-[1.6] text-[var(--ink-muted)]">
+                  <p class="m-0 mt-1 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
                     {repo.description[locale]}
                   </p>
                 </div>
@@ -211,7 +211,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
         </div>
 
         <div
-          class="mt-4 border-t border-dashed border-[var(--rule)] pt-3.5 font-mono text-[13px] leading-[1.7] text-[var(--ink-muted)]"
+          class="mt-4 border-t border-dashed border-[var(--rule)] pt-3.5 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]"
         >
           <strong class="font-semibold text-[var(--ink)]">{t.olderWork[locale]}</strong>
           {
@@ -222,7 +222,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="border-b border-[var(--rule)] text-[var(--ink-muted)] no-underline hover:border-[var(--signal)] hover:text-[var(--signal-ink)]"
+                  class="font-medium text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current"
                 >
                   {item.label}
                 </a>
