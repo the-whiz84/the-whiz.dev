@@ -4,15 +4,16 @@ import GitHubActivity from '../components/GitHubActivity.astro';
 import GitHubActivityView from '../components/GitHubActivityView.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import {
-  career,
-  certifications,
-  portfolioArchive,
+  credentials,
+  earlierSites,
+  hls,
+  jobs,
   personSchema,
   profile,
-  publicRepos,
-  socials,
+  projects,
+  restoreDrill,
+  shdc,
 } from '../data/site';
-import { formatBucharestClock } from '../lib/clock';
 import { localizePath, type Locale } from '../i18n/locales';
 import { ui } from '../i18n/ui';
 
@@ -22,9 +23,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui.home;
-const initialClock = formatBucharestClock(new Date(), locale);
-// PROTOTYPE: home page layouts on the dev server, see src/prototype/home/Prototype.astro.
-const Prototype = import.meta.env.DEV && locale === 'en' ? (await import('../prototype/home/Prototype.astro')).default : undefined;
+
+const band = 'mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12';
+const link =
+  'text-[var(--ink)] underline decoration-[var(--signal)] underline-offset-4 transition-colors hover:text-[var(--signal-ink)]';
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+// Work and projects share these columns, so their descriptions line up.
+const row = 'grid gap-x-10 gap-y-1 border-b border-[var(--rule)] py-6';
+// Splitting on a capture group puts the link names at the odd positions.
+const credentialParts = credentials.text[locale].split(/\{(\w+)\}/);
 ---
 
 <BaseLayout
@@ -34,265 +41,106 @@ const Prototype = import.meta.env.DEV && locale === 'en' ? (await import('../pro
   locale={locale}
   schema={personSchema}
 >
-  <!-- Hero (full-bleed band, 2-column spec sheet split) -->
   <section class="w-full border-b border-[var(--rule)]">
-    <div
-      class="mx-auto grid w-full max-w-[1360px] grid-cols-1 px-5 sm:px-8 lg:px-12 md:grid-cols-[1.65fr_1fr]"
-    >
-      <div
-        class="flex flex-col justify-center border-b border-[var(--rule)] py-12 sm:py-16 lg:py-20 md:border-b-0 md:border-r md:pr-10 lg:pr-14"
-      >
-        <h1
-          class="m-0 text-[clamp(2.875rem,5.6vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[var(--ink)] lg:whitespace-nowrap"
-        >
+    <div class:list={[band, 'grid gap-x-16 gap-y-12 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:py-20']}>
+      <div class="self-center">
+        <h1 class="m-0 text-[clamp(2.875rem,5.6vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.04em]">
           {profile.name}
         </h1>
-        <p class="m-0 mt-3 font-mono text-base text-[var(--ink-muted)] sm:text-lg">
-          {t.onlineAs[locale]} <span class="font-semibold text-[var(--signal-ink)]">{profile.handle}</span>
-        </p>
-        <p
-          class="my-6 max-w-[56ch] text-[16px] leading-[1.6] text-[var(--ink-muted)] sm:text-[18px]"
-        >
-          {profile.lead[locale]} <a
-            href={localizePath(locale, '/books')}
-            class="font-medium text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current"
-          >{profile.guides[locale]}</a>{profile.leadEnd[locale]}
-        </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            class="inline-flex min-h-11 items-center justify-center rounded-[3px] border border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-mono text-[13px] text-[var(--paper)] no-underline transition-colors hover:border-[var(--signal-ink)] hover:bg-[var(--signal-ink)] hover:text-[var(--paper)]"
-          >
-            {t.emailCta[locale]} {profile.email}
-          </a>
-          <a
-            href={profile.resumeUrl[locale]}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center justify-center rounded-[3px] border border-[var(--rule)] bg-transparent px-4 py-2.5 font-mono text-[13px] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-ink)]"
-          >
-            {t.resume[locale]}
-          </a>
-        </div>
+        <p class="mt-7 max-w-[36ch] text-[22px] leading-[1.4] sm:text-[26px]">{profile.lead[locale]}</p>
+        <ul class="m-0 mt-5 list-none p-0 text-[17px]">
+          <li><a class:list={[link, 'inline-flex min-h-11 items-center']} href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a class:list={[link, 'inline-flex min-h-11 items-center']} href={profile.resumeUrl[locale]} {...external}>{t.resume[locale]}</a></li>
+        </ul>
       </div>
-
-      <aside aria-label={t.summaryLabel[locale]} class="grid grid-rows-4 font-mono">
-        <div
-          class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
-            {t.currently[locale]}
-          </span>
-          <span class="text-[15px] font-medium text-[var(--ink)]">
-            {profile.currently[locale]}
-          </span>
-        </div>
-        <div
-          class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
-            {t.basedIn[locale]}
-          </span>
-          <span class="text-[15px] font-medium text-[var(--ink)]">
-            <a
-              href={profile.locationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[var(--ink)] no-underline hover:text-[var(--signal-ink)]"
-            >
-              {profile.location[locale]}
-            </a><span class="text-[var(--ink-muted)]">, </span><span class="text-[var(--ink-muted)]" data-sibiu-clock>{initialClock}</span>
-          </span>
-        </div>
-        <div
-          class="flex flex-col justify-center gap-1.5 border-b border-[var(--rule)] py-4 md:pl-8 lg:pl-10"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
-            {t.worksWith[locale]}
-          </span>
-          <span class="text-[15px] font-medium text-[var(--ink)]">
-            {profile.worksWith[locale]}
-          </span>
-        </div>
-        <div
-          class="flex flex-col justify-center gap-1.5 py-4 md:pl-8 lg:pl-10"
-        >
-          <span class="text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
-            {t.findMeOn[locale]}
-          </span>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-medium">
-            {
-              socials.map((item) => (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="border-b border-[var(--rule)] text-[var(--ink)] no-underline transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-ink)]"
-                >
-                  {item.name}
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </aside>
+      <ul class="m-0 grid list-none grid-cols-[repeat(2,minmax(0,270px))] gap-5 p-0 sm:gap-8">
+        {[shdc, hls].map((book) => (
+          <li>
+            <a href={localizePath(locale, book.companion)} class="group block text-[var(--ink)] no-underline">
+              <img
+                src={`/covers${book.companion}-640.webp`}
+                srcset={`/covers${book.companion}.webp 320w, /covers${book.companion}-640.webp 640w`}
+                sizes="(min-width: 632px) 270px, calc(50vw - 30px)"
+                width="640"
+                height="1024"
+                alt=""
+                class="block h-auto w-full shadow-[0_10px_30px_rgb(0_0_0/0.28)]"
+              />
+              <strong lang="en" class="mt-5 block text-[17px] font-semibold leading-tight transition-colors group-hover:text-[var(--signal-ink)] sm:text-[19px]">
+                {book.title}
+              </strong>
+            </a>
+            <span class="mt-1.5 block text-[16px] leading-snug text-[var(--ink-muted)]">{book.release[locale]}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- GitHub activity (edge-cached Astro Server Island) -->
+  <!-- Edge-cached Astro Server Island -->
   <GitHubActivity server:defer locale={locale}>
     <GitHubActivityView slot="fallback" locale={locale} />
   </GitHubActivity>
 
-  <!-- Experience and projects -->
-  <section class="w-full border-b border-[var(--rule)]">
-    <div
-      class="mx-auto grid w-full max-w-[1360px] grid-cols-1 px-5 sm:px-8 lg:px-12 md:grid-cols-[1.08fr_1fr]"
-    >
-      <div
-        class="border-b border-[var(--rule)] py-10 sm:py-12 md:border-b-0 md:border-r md:pr-10 lg:pr-12"
-        aria-labelledby="career-heading"
-      >
-        <SectionHeader id="career-heading" title={ui.sections.career[locale]} />
-
-        <div>
-          {
-            career.map((item, idx) => (
-              <article
-                class:list={[
-                  'border-t py-4',
-                  idx === 0 ? 'border-[var(--rule-strong)]' : 'border-[var(--rule)]',
-                ]}
-              >
-                <div class="flex items-baseline justify-between gap-3">
-                  <h3 class="m-0 text-[16px] font-semibold text-[var(--ink)] sm:text-[17px]">
-                    {item.role}
-                  </h3>
-                  <span class="shrink-0 font-mono text-[13px] text-[var(--ink-muted)]">
-                    {item.period[locale]}
-                  </span>
-                </div>
-                <p class="my-1.5 font-mono text-[13px] text-[var(--signal-ink)] sm:text-[14px]">
-                  {item.organization[locale]}
-                </p>
-                <p class="m-0 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
-                  {item.summary[locale]}
-                </p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-
-      <div class="py-10 sm:py-12 md:pl-10 lg:pl-12" aria-labelledby="repos-heading">
-        <SectionHeader id="repos-heading" title={ui.sections.repos[locale]} />
-
-        <div>
-          {
-            publicRepos.map((repo, idx) => (
-              <div
-                class:list={[
-                  'border-t py-4',
-                  idx === 0 ? 'border-[var(--rule-strong)]' : 'border-[var(--rule)]',
-                ]}
-              >
-                <div>
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[16px] font-semibold text-[var(--ink)] no-underline hover:text-[var(--signal-ink)] sm:text-[17px]"
-                  >
-                    {repo.name}
-                  </a>
-                  <p class="m-0 mt-1 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]">
-                    {repo.description[locale]}
-                  </p>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-
-        <div
-          class="mt-4 border-t border-dashed border-[var(--rule)] pt-3.5 text-[16px] leading-[1.65] text-[var(--ink-muted)] sm:text-[17px]"
-        >
-          <strong class="font-semibold text-[var(--ink)]">{t.olderWork[locale]}</strong>
-          {
-            portfolioArchive.map((item, idx) => (
-              <>
-                {' '}
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-medium text-[var(--signal-ink)] underline decoration-[var(--signal-soft)] underline-offset-4 hover:decoration-current"
-                >
-                  {item.label}
-                </a>
-                {idx < portfolioArchive.length - 1 ? ',' : '.'}
-              </>
-            ))
-          }
-        </div>
-      </div>
+  <section class="w-full border-b border-[var(--rule)]" aria-labelledby="script-heading">
+    <div class:list={[band, 'py-10 sm:py-12']}>
+      <SectionHeader id="script-heading" title={ui.sections.script[locale]}>
+        <p class="m-0 font-mono text-[13px] leading-[1.7] text-[var(--ink-muted)]">
+          <a class={link} href={restoreDrill.url} {...external}>{restoreDrill.path}</a> {t.scriptFrom[locale]} <span lang="en">{shdc.title}</span>
+        </p>
+      </SectionHeader>
+      <ol class="m-0 list-none border-t border-[var(--rule-strong)] p-0">
+        {restoreDrill.steps.map((step) => (
+          <li class="grid border-b border-[var(--rule)] lg:grid-cols-[1.7fr_1fr]">
+            <pre class="m-0 whitespace-pre-wrap bg-[var(--paper-alt)] p-5 font-mono text-[14px] leading-[1.75] wrap-anywhere sm:p-7 sm:text-[17px]"><code>{step.code}</code></pre>
+            <p class="m-0 self-center py-5 text-[17px] leading-[1.55] lg:px-9">{step.note[locale]}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- Certifications -->
-  <section class="w-full" aria-labelledby="certs-heading">
-    <div class="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
-      <SectionHeader id="certs-heading" title={ui.sections.certs[locale]} />
-
-      <div class="grid grid-cols-1 border border-[var(--rule)] sm:grid-cols-3">
-        {
-          certifications.map((cert) => (
-            <a
-              href={cert.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col justify-between gap-3.5 border-b border-[var(--rule)] p-5 text-left no-underline transition-colors last:border-b-0 hover:bg-[var(--paper-alt)] sm:border-b-0 sm:border-r sm:p-6 sm:last:border-r-0"
-            >
-              <div>
-                <div class="font-mono text-[13px] font-semibold text-[var(--signal-ink)] sm:text-[14px]">
-                  {cert.issuer}
-                </div>
-                <div class="mt-1.5 text-[16px] font-semibold leading-[1.35] text-[var(--ink)] sm:text-[17px]">
-                  {cert.title}
-                </div>
-              </div>
-              <span class="font-mono text-[13px] text-[var(--ink-muted)] group-hover:text-[var(--signal-ink)]">
-                {cert.linkLabel[locale]}
-              </span>
-            </a>
-          ))
-        }
-      </div>
+  <section class="w-full" aria-labelledby="work-heading">
+    <div class:list={[band, 'pt-10 sm:pt-12']}>
+      <SectionHeader id="work-heading" title={ui.sections.work[locale]} />
+      <dl class="m-0 border-t border-[var(--rule-strong)]">
+        {jobs.map((job) => (
+          <div class:list={[row, 'md:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_19rem_1fr]']}>
+            <dt class="font-mono text-[15px] leading-[1.7] text-[var(--ink-muted)]">{job.period[locale]}</dt>
+            <dd class="m-0">
+              <strong class="block text-[18px] font-semibold">{job.role[locale]}</strong>
+              <span class="text-[var(--ink-muted)]">{job.organization[locale]}</span>
+            </dd>
+            <dd class="m-0 max-w-[62ch] text-[17px] leading-[1.6] max-lg:mt-2 md:max-lg:col-start-2">{job.summary[locale]}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
-  {Prototype && <Prototype />}
+
+  <section class="w-full" aria-labelledby="projects-heading">
+    <div class:list={[band, 'pb-16 pt-12 sm:pb-20 sm:pt-16']}>
+      <SectionHeader id="projects-heading" title={ui.sections.projects[locale]} />
+      <dl class="m-0 border-t border-[var(--rule-strong)]">
+        {projects.map((project) => (
+          <div class:list={[row, 'md:grid-cols-[17rem_1fr] lg:grid-cols-[30.5rem_1fr]']}>
+            <dt class="text-[18px] font-semibold"><a class={link} href={project.url} {...external}>{project.name}</a></dt>
+            <dd class="m-0 max-w-[62ch] text-[17px] leading-[1.6]">{project.description[locale]}</dd>
+          </div>
+        ))}
+        <div class:list={[row, 'md:grid-cols-[17rem_1fr] lg:grid-cols-[30.5rem_1fr]']}>
+          <dt class="text-[18px] font-semibold">{t.earlierSites[locale]}</dt>
+          <dd class="m-0 flex flex-wrap gap-x-6 gap-y-1 text-[17px] leading-[1.6]">
+            {earlierSites.map((site) => <a class={link} href={site.url} {...external}>{site.text[locale]}</a>)}
+          </dd>
+        </div>
+      </dl>
+      <p class="mt-8 max-w-[68ch] text-[17px] leading-[1.7]">
+        {credentialParts.map((part, i) => {
+          const target = i % 2 ? credentials.links[part] : undefined;
+          return target ? <a class={link} href={target.url} {...external}>{target.text[locale]}</a> : part;
+        })}
+      </p>
+    </div>
+  </section>
 </BaseLayout>
-
-<script>
-  import { isLocale } from '../i18n/locales';
-  import { formatBucharestClock } from '../lib/clock';
-
-  const lang = document.documentElement.lang;
-  const locale = isLocale(lang) ? lang : 'en';
-
-  const clockEls = document.querySelectorAll<HTMLElement>('[data-sibiu-clock]');
-  if (clockEls.length > 0) {
-    const updateClock = () => {
-      try {
-        const formatted = formatBucharestClock(new Date(), locale);
-        if (formatted) {
-          clockEls.forEach((el) => {
-            el.textContent = formatted;
-          });
-        }
-      } catch {}
-    };
-    updateClock();
-    window.setInterval(updateClock, 30_000);
-  }
-</script>
