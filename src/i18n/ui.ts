@@ -51,21 +51,21 @@ export const ui = {
     },
   },
   home: {
-    onlineAs: { en: 'Online as', ro: 'Online ca', de: 'Online als' },
-    emailCta: { en: 'Email', ro: 'E-mail', de: 'E-Mail' },
-    resume: { en: 'Resume.pdf', ro: 'CV.pdf', de: 'Lebenslauf.pdf' },
-    summaryLabel: { en: 'Engineering summary', ro: 'Rezumat tehnic', de: 'Technische Übersicht' },
-    currently: { en: 'Currently', ro: 'În prezent', de: 'Aktuell' },
-    basedIn: { en: 'Based in', ro: 'Bazat în', de: 'Standort' },
-    worksWith: { en: 'Works with', ro: 'Lucrează cu', de: 'Arbeitet mit' },
-    findMeOn: { en: 'Find me on', ro: 'Prezent pe', de: 'Zu finden auf' },
-    olderWork: { en: 'Older work:', ro: 'Proiecte mai vechi:', de: 'Ältere Arbeiten:' },
+    resume: { en: 'Resume (PDF)', ro: 'CV (PDF)', de: 'Lebenslauf (PDF)' },
+    scriptFrom: { en: 'from', ro: 'din', de: 'aus' },
+    /** Follows the live year count: "14 years in IT, since August 2012". */
+    inItSince: { en: 'in IT, since August 2012', ro: 'în IT, din august 2012', de: 'in der IT, seit August 2012' },
+    earlierSites: {
+      en: 'Earlier versions of this site',
+      ro: 'Versiuni anterioare ale site-ului',
+      de: 'Frühere Versionen dieser Website',
+    },
   },
   sections: {
     github: { en: 'On GitHub', ro: 'Pe GitHub', de: 'Auf GitHub' },
-    career: { en: 'Experience', ro: 'Experiență', de: 'Berufserfahrung' },
-    repos: { en: 'Projects', ro: 'Proiecte', de: 'Projekte' },
-    certs: { en: 'Certifications', ro: 'Certificări', de: 'Zertifizierungen' },
+    script: { en: 'How I test a backup', ro: 'Cum testez un backup', de: 'So teste ich ein Backup' },
+    work: { en: 'Work', ro: 'Experiență', de: 'Berufserfahrung' },
+    projects: { en: 'Projects', ro: 'Proiecte', de: 'Projekte' },
   },
   github: {
     publicRepos: {
@@ -103,9 +103,9 @@ export const ui = {
   },
   meta: {
     homeDescription: {
-      en: 'HPC & Linux Infrastructure Engineer in Romania. Fifteen years across hardware diagnostics, Okta IAM, RHEL fleet automation, Puppet, and AWS architecture.',
-      ro: 'HPC & Linux Infrastructure Engineer în România. Cincisprezece ani de diagnoză hardware, Okta IAM, automatizare a flotelor RHEL, Puppet și arhitectură AWS.',
-      de: 'HPC & Linux Infrastructure Engineer in Rumänien. Fünfzehn Jahre Erfahrung in Hardware-Diagnose, Okta IAM, RHEL-Flottenautomatisierung, Puppet und AWS-Architektur.',
+      en: "Radu Chiriac looks after Red Hat servers for a German carmaker's HPC project and writes books about running your own Linux servers.",
+      ro: 'Radu Chiriac se ocupă de serverele Red Hat din proiectul HPC al unui producător auto german și scrie cărți despre administrarea unui server Linux propriu.',
+      de: 'Radu Chiriac betreut Red-Hat-Server für das HPC-Projekt eines deutschen Autoherstellers und schreibt Bücher über den Betrieb eigener Linux-Server.',
     },
     nowDescription: {
       en: 'What Radu Chiriac is currently focused on in infrastructure, study, and off-hours tinkering.',
@@ -158,9 +158,9 @@ export const ui = {
       de: 'Wie {domain} gebaut und ausgeliefert wird',
     },
     privacyDescription: {
-      en: 'Privacy policy for the-whiz.dev: no advertising cookies, no personal tracking, cookieless Vercel Speed Insights performance telemetry.',
-      ro: 'Politica de confidențialitate pentru the-whiz.dev: fără cookie-uri publicitare, fără urmărire personală, telemetrie de performanță Vercel Speed Insights fără cookie-uri.',
-      de: 'Datenschutzerklärung für the-whiz.dev: keine Werbe-Cookies, kein personenbezogenes Tracking, cookielose Performance-Telemetrie über Vercel Speed Insights.',
+      en: 'Privacy policy for the-whiz.dev: no advertising cookies or personal tracking, a Cloudflare bot check, and cookieless performance data from Vercel Speed Insights.',
+      ro: 'Politica de confidențialitate pentru the-whiz.dev: fără cookie-uri publicitare sau urmărire personală, cu verificare anti-bot Cloudflare și date de performanță fără cookie-uri prin Vercel Speed Insights.',
+      de: 'Datenschutzerklärung für the-whiz.dev: keine Werbe-Cookies, kein personenbezogenes Tracking, eine Bot-Prüfung durch Cloudflare und cookielose Leistungsdaten über Vercel Speed Insights.',
     },
     privacySubtitle: {
       en: 'Short, accurate disclosure',
