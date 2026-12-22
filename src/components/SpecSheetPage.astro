@@ -85,7 +85,7 @@ const proseType = 'font-sans text-[16px] leading-[1.65] sm:text-[17px]';
                         {rowTitle}
                       </h2>
                     )}
-                    <p class:list={[proseType, 'col-span-full m-0 wrap-anywhere text-[var(--ink-muted)]']}>
+                    <p class:list={[proseType, 'col-span-full m-0 wrap-anywhere']}>
                       {lines(detail[locale]).map((line, i) => <>{i > 0 && <br />}{line}</>)}
                       {link && href && (
                         <><a
