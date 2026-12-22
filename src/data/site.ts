@@ -130,8 +130,7 @@ export const jobs: Job[] = [
 ];
 
 export const earlierSites: TextLink[] = [
-  { text: { en: 'v3, still online', ro: 'v3, încă online', de: 'v3, noch online' }, url: 'https://v3.the-whiz.dev' },
-  { text: { en: 'v3 source', ro: 'codul v3', de: 'v3-Quellcode' }, url: 'https://github.com/the-whiz84/zero-dawn-v3' },
+  { text: same('v3 (Next.js)'), url: 'https://github.com/the-whiz84/zero-dawn-v3' },
   { text: same('v2 (Flask)'), url: 'https://github.com/the-whiz84/zero-dawn-v2' },
   { text: same('v1 (Hugo)'), url: 'https://github.com/the-whiz84/zero-dawn-v1' },
 ];
@@ -349,9 +348,9 @@ export const nowMeta = {
     {
       label: { en: 'Off-Hours', ro: 'Timp liber', de: 'Freizeit' },
       detail: {
-        en: 'Linux tinkering, refining local editor and terminal tooling (Zed, Ghostty), and diving into deep videogames.',
-        ro: 'Experimente cu Linux, rafinarea uneltelor locale de editor și terminal (Zed, Ghostty) și jocuri video cu profunzime.',
-        de: 'Linux-Basteleien, Feinschliff an lokalem Editor- und Terminal-Tooling (Zed, Ghostty) und tiefgründige Videospiele.',
+        en: 'I tinker with Linux at home too, and my Zed and Ghostty settings are never quite finished. The rest of the time goes to video games, the kind with a lot to figure out.',
+        ro: 'Și acasă experimentez cu Linux, iar setările mele din Zed și Ghostty nu sunt niciodată chiar gata. Restul timpului se duce pe jocuri video, din cele cu multe de descoperit.',
+        de: 'Auch zu Hause bastle ich an Linux, und meine Einstellungen für Zed und Ghostty sind nie ganz fertig. Die übrige Zeit gehört Videospielen, in denen es viel zu ergründen gibt.',
       },
     },
   ] satisfies SpecEntry[],
