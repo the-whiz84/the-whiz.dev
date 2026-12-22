@@ -15,7 +15,7 @@ export interface NavItem {
 }
 
 export interface Job {
-  role: L10n;
+  role: string;
   period: L10n;
   organization: L10n;
   summary: L10n;
@@ -90,7 +90,7 @@ export const socials: SocialLink[] = [
 
 export const jobs: Job[] = [
   {
-    role: same('HPC Technical Engineer'),
+    role: 'HPC Technical Engineer',
     period: { en: '2022 to now', ro: 'din 2022', de: 'seit 2022' },
     organization: {
       en: 'Bull Romania, before that Eviden and Atos',
@@ -104,7 +104,7 @@ export const jobs: Job[] = [
     },
   },
   {
-    role: same('Technical Support Engineer, Okta'),
+    role: 'Technical Support Engineer, Okta',
     period: { en: '2020 to 2022', ro: '2020–2022', de: '2020–2022' },
     organization: same('CGS Romania'),
     summary: {
@@ -114,7 +114,7 @@ export const jobs: Job[] = [
     },
   },
   {
-    role: { en: 'Support, then L2 mentor', ro: 'Suport, apoi mentor L2', de: 'Support, dann L2-Mentor' },
+    role: 'Technical Support and L2 Mentor',
     period: { en: '2012 to 2020', ro: '2012–2020', de: '2012–2020' },
     organization: {
       en: 'CGS Romania, for Sprint, Lenovo and Dell',

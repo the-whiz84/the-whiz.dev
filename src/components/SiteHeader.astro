@@ -67,6 +67,7 @@ const controlClass =
               href={localizePath(l, switcherPath)}
               hreflang={l}
               lang={l}
+              aria-label={`${LOCALE_META[l].label}, ${LOCALE_META[l].name}`}
               title={LOCALE_META[l].name}
               aria-current={l === locale ? 'true' : undefined}
               class:list={[

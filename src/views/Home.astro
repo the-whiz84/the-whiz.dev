@@ -113,7 +113,7 @@ const credentialParts = credentials.text[locale].split(/\{(\w+)\}/);
           <div class:list={[row, 'md:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_19rem_1fr]']}>
             <dt class="font-mono text-[15px] leading-[1.7] text-[var(--ink-muted)]">{job.period[locale]}</dt>
             <dd class="m-0">
-              <strong class="block text-[18px] font-semibold">{job.role[locale]}</strong>
+              <strong lang="en" class="block text-[18px] font-semibold">{job.role}</strong>
               <span class="text-[var(--ink-muted)]">{job.organization[locale]}</span>
             </dd>
             <dd class="m-0 max-w-[62ch] text-[17px] leading-[1.6] max-lg:mt-2 md:max-lg:col-start-2">{job.summary[locale]}</dd>
@@ -148,14 +148,14 @@ const credentialParts = credentials.text[locale].split(/\{(\w+)\}/);
       </p>
     </div>
   </section>
+
+  <script>
+    import { DEFAULT_LOCALE, isLocale } from '../i18n/locales';
+    import { formatYearsInIt } from '../lib/experience';
+
+    // The page is static, so recount on load in case the last build is from an earlier year.
+    const lang = document.documentElement.lang;
+    const years = document.querySelector('[data-years-in-it]');
+    if (years) years.textContent = formatYearsInIt(isLocale(lang) ? lang : DEFAULT_LOCALE);
+  </script>
 </BaseLayout>
-
-<script>
-  import { DEFAULT_LOCALE, isLocale } from '../i18n/locales';
-  import { formatYearsInIt } from '../lib/experience';
-
-  // The page is static, so recount on load in case the last build is from an earlier year.
-  const lang = document.documentElement.lang;
-  const years = document.querySelector('[data-years-in-it]');
-  if (years) years.textContent = formatYearsInIt(isLocale(lang) ? lang : DEFAULT_LOCALE);
-</script>
