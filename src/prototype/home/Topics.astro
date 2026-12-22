@@ -1,0 +1,84 @@
+---
+// PROTOTYPE variant C. One table: the same topics at work and in the books.
+// Lab folders are real paths in the two companion repos.
+import { profile } from '../../data/site';
+import { books } from './facts';
+
+const [shdc, hls] = [books[0]!, books[1]!];
+const rows = [
+  {
+    topic: 'Patching',
+    work: 'Puppet patches the RHEL servers. I moved them from 7.9 to 8.10.',
+    book: hls, path: '02-intel/kev-match.sh', does: "compares your server with CISA's list of vulnerabilities under attack.",
+  },
+  {
+    topic: 'Configuration',
+    work: 'Puppet keeps every server on the same settings.',
+    book: hls, path: '10-kernel/sysctl-verify.sh', does: 'reads the live kernel settings and compares them with the file.',
+  },
+  {
+    topic: 'Monitoring',
+    work: 'I moved our monitoring from Fujitsu MN4DCM to Icinga.',
+    book: hls, path: '11-audit/50-hardening.rules', does: 'logs what people run as root.',
+  },
+  {
+    topic: 'Access',
+    work: 'Two years of Okta tickets: single sign-on, MFA, SAML and SCIM.',
+    book: hls, path: '05-ssh/sign-user.sh', does: 'signs an SSH certificate for a user.',
+  },
+  {
+    topic: 'Recovery',
+    work: 'Eight years of finding out why Dell and Lenovo machines had failed.',
+    book: shdc, path: '07-backups/restore-drill.sh', does: 'restores the last backup and checks it.',
+  },
+];
+const link = 'text-[var(--ink)] underline decoration-[var(--signal)] underline-offset-4 hover:text-[var(--signal-ink)]';
+---
+
+<section class="mx-auto w-full max-w-[1360px] px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+  <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+    <h1 class="m-0 text-[clamp(2.5rem,4.6vw,4.25rem)] font-bold leading-none tracking-[-0.04em]">{profile.name}</h1>
+    <p class="m-0 max-w-[46ch] text-[18px] leading-[1.5]">
+      Linux servers, in a German carmaker's HPC project and in two books. The topics are the same.
+    </p>
+  </div>
+
+  <table class="mt-10 w-full border-collapse text-left text-[17px] leading-[1.5] sm:mt-14 max-md:block">
+    <thead class="max-md:sr-only">
+      <tr class="align-bottom">
+        <td class="w-[17%] border-b border-[var(--rule-strong)]"></td>
+        <th scope="col" class="w-[36%] border-b border-[var(--rule-strong)] pb-4 pr-8 text-[26px] font-semibold tracking-[-0.015em]">At work</th>
+        <th scope="col" class="border-b border-[var(--rule-strong)] pb-4 text-[26px] font-semibold tracking-[-0.015em]">In the books</th>
+      </tr>
+    </thead>
+    <tbody class="max-md:block">
+      {rows.map((row) => (
+        <tr class="border-b border-[var(--rule)] align-top max-md:block max-md:py-6">
+          <th scope="row" class="text-[20px] font-semibold text-[var(--signal-ink)] max-md:block md:py-6 md:pr-6">{row.topic}</th>
+          <td class="max-md:mt-2 max-md:block md:py-6 md:pr-12">{row.work}</td>
+          <td class="max-md:mt-3 max-md:block md:py-6">
+            <a class={`${link} font-mono text-[15px] wrap-anywhere`} href={`${row.book.labs}/blob/main/${row.path}`} target="_blank" rel="noopener noreferrer">{row.path}</a>
+            {' '}{row.does}
+            <span class="block text-[16px] text-[var(--ink-muted)]">{row.book.title}</span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div class="mt-14 grid gap-12 md:grid-cols-[17%_1fr] md:gap-0">
+    <h2 class="m-0 text-[26px] font-semibold tracking-[-0.015em]">The books</h2>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1fr_auto]">
+      {books.map((book) => (
+        <a href={book.companion} class="group grid grid-cols-[110px_1fr] gap-5 text-[var(--ink)] no-underline">
+          <img src={`/covers${book.companion}.webp`} width="320" height="512" alt="" class="block h-auto w-full" />
+          <span><strong class="block text-[20px] font-semibold leading-tight group-hover:text-[var(--signal-ink)]">{book.title}</strong><span class="mt-2 block text-[16px] text-[var(--ink-muted)]">{book.when}</span></span>
+        </a>
+      ))}
+      <p class="m-0 text-[17px] leading-[1.9]">
+        <a class={link} href={profile.resumeUrl.en} target="_blank" rel="noopener noreferrer">Resume (PDF)</a><br />
+        <a class={link} href={`mailto:${profile.email}`}>{profile.email}</a>
+      </p>
+    </div>
+  </div>
+</section>

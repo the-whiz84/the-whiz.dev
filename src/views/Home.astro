@@ -23,6 +23,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = ui.home;
 const initialClock = formatBucharestClock(new Date(), locale);
+// PROTOTYPE: home page layouts on the dev server, see src/prototype/home/Prototype.astro.
+const Prototype = import.meta.env.DEV && locale === 'en' ? (await import('../prototype/home/Prototype.astro')).default : undefined;
 ---
 
 <BaseLayout
@@ -268,6 +270,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
       </div>
     </div>
   </section>
+  {Prototype && <Prototype />}
 </BaseLayout>
 
 <script>

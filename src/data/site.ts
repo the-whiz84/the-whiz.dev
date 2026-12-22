@@ -265,7 +265,7 @@ const listing = (us: string, asin: string): L10n => ({
   de: `https://www.amazon.de/dp/${asin}`,
 });
 
-const shdc: Book = {
+export const shdc: Book = {
   title: 'Self-Hosting with Docker Compose',
   companion: '/shdc',
   action: ui.books.amazon,
@@ -280,7 +280,7 @@ const shdc: Book = {
   },
 };
 
-const hls: Book = {
+export const hls: Book = {
   title: 'Hardening Linux Servers',
   companion: '/hls',
   action: ui.books.preorder,

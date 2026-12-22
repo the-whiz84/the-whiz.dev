@@ -1,0 +1,64 @@
+---
+// PROTOTYPE variant B. The page opens with real work: a script from the labs, with notes beside its lines.
+// Script: self-hosting-docker-compose-labs/07-backups/restore-drill.sh, unedited (first echo to the end).
+import { profile } from '../../data/site';
+import { books, jobs } from './facts';
+
+const steps = [
+  {
+    code: `echo "=== Restore latest snapshot to $TARGET ==="\nrestic restore latest --target "$TARGET"`,
+    note: 'Restore for real, into an empty folder. A backup job that exits with 0 has only shown that it ran.',
+  },
+  {
+    code: `echo "=== Verify restored stack files and DB dump ==="\nls -lh "$TARGET/srv/backups/staging"\ntest -s "$TARGET/srv/backups/staging/miniflux.pg.dump"`,
+    note: 'test -s fails if the database dump is missing or empty, and set -e at the top of the script stops the drill there.',
+  },
+  {
+    code: `echo "=== Verify Restic repository integrity (read 5% data) ==="\nrestic check --read-data-subset=5%`,
+    note: 'Read back 5% of the stored data. That is quick enough to repeat often.',
+  },
+];
+const link = 'text-[var(--ink)] underline decoration-[var(--signal)] underline-offset-4 hover:text-[var(--signal-ink)]';
+---
+
+<section class="mx-auto w-full max-w-[1360px] px-5 pt-10 sm:px-8 sm:pt-14 lg:px-12">
+  <h1 class="m-0 max-w-[24ch] text-[clamp(2.1rem,4.4vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em]">
+    {profile.name} keeps Linux servers running, and writes down how.
+  </h1>
+  <p class="mb-3 mt-10 font-mono text-[14px] text-[var(--ink-muted)] sm:mt-14">
+    <a class={link} href={`${books[0]!.labs}/blob/main/07-backups/restore-drill.sh`} target="_blank" rel="noopener noreferrer">07-backups/restore-drill.sh</a> from {books[0]!.title}
+  </p>
+  <ol class="m-0 list-none border-t border-[var(--rule-strong)] p-0">
+    {steps.map((step) => (
+      <li class="grid border-b border-[var(--rule)] lg:grid-cols-[1.7fr_1fr]">
+        <pre class="m-0 whitespace-pre-wrap bg-[var(--paper-alt)] p-5 font-mono text-[14px] leading-[1.75] wrap-anywhere sm:p-7 sm:text-[17px]"><code>{step.code}</code></pre>
+        <p class="m-0 self-center px-0 py-5 text-[17px] leading-[1.55] lg:px-9">{step.note}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="mx-auto grid w-full max-w-[1360px] gap-x-16 gap-y-14 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24">
+  <div>
+    <h2 class="m-0 text-[30px] font-semibold tracking-[-0.02em]">At work</h2>
+    <p class="mt-4 text-[18px] leading-[1.6]">{jobs[0]!.what}</p>
+    <p class="mt-4 text-[17px] leading-[1.6] text-[var(--ink-muted)]">HPC Technical Engineer at Bull Romania, in Sibiu. Before that, two years of Okta support and eight years of hardware and OS support.</p>
+    <p class="mt-6 text-[17px] leading-[1.9]">
+      <a class={link} href={profile.resumeUrl.en} target="_blank" rel="noopener noreferrer">Resume (PDF)</a><br />
+      <a class={link} href={`mailto:${profile.email}`}>{profile.email}</a>
+    </p>
+  </div>
+  <div>
+    <h2 class="m-0 text-[30px] font-semibold tracking-[-0.02em]">In the books</h2>
+    {books.map((book) => (
+      <a href={book.companion} class="group mt-5 grid grid-cols-[92px_1fr] gap-5 text-[var(--ink)] no-underline">
+        <img src={`/covers${book.companion}.webp`} width="320" height="512" alt="" class="block h-auto w-full" />
+        <span>
+          <strong class="block text-[20px] font-semibold leading-tight group-hover:text-[var(--signal-ink)]">{book.title}</strong>
+          <span class="mt-1 block text-[16px] text-[var(--signal-ink)]">{book.when}</span>
+          <span class="mt-2 block text-[16px] leading-[1.5] text-[var(--ink-muted)]">{book.about}</span>
+        </span>
+      </a>
+    ))}
+  </div>
+</section>
