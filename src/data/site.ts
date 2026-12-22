@@ -129,45 +129,6 @@ export const jobs: Job[] = [
   },
 ];
 
-export const projects: Project[] = [
-  {
-    name: 'Python Projects (100 Days)',
-    description: {
-      en: 'Automation scripts, data analysis with Pandas and Matplotlib, Selenium tools and Flask apps from the 100 Days of Code course.',
-      ro: 'Scripturi de automatizare, analiză de date cu Pandas și Matplotlib, unelte Selenium și aplicații Flask din cursul 100 Days of Code.',
-      de: 'Automatisierungsskripte, Datenanalyse mit Pandas und Matplotlib, Selenium-Tools und Flask-Apps aus dem Kurs 100 Days of Code.',
-    },
-    url: 'https://github.com/the-whiz84/Python_Projects',
-  },
-  {
-    name: 'Bash Scripting',
-    description: {
-      en: 'Shell scripting exercises and small tools for administering Linux systems.',
-      ro: 'Exerciții de shell scripting și unelte mici pentru administrarea sistemelor Linux.',
-      de: 'Übungen zum Shell-Scripting und kleine Tools für die Administration von Linux-Systemen.',
-    },
-    url: 'https://github.com/the-whiz84/Bash_Scripting',
-  },
-  {
-    name: 'OrganizeIt',
-    description: {
-      en: 'A to-do app in Flask and PostgreSQL, with user accounts and due dates.',
-      ro: 'O aplicație to-do în Flask și PostgreSQL, cu conturi de utilizator și termene-limită.',
-      de: 'Eine To-do-App auf Basis von Flask und PostgreSQL, mit Benutzerkonten und Fälligkeitsterminen.',
-    },
-    url: 'https://github.com/the-whiz84/Flask-ToDo-App',
-  },
-  {
-    name: 'Capstone Blog',
-    description: {
-      en: 'A blog in Flask and SQLAlchemy, with registration, login, posts and comments.',
-      ro: 'Un blog în Flask și SQLAlchemy, cu înregistrare, autentificare, articole și comentarii.',
-      de: 'Ein Blog auf Basis von Flask und SQLAlchemy, mit Registrierung, Login, Beiträgen und Kommentaren.',
-    },
-    url: 'https://github.com/the-whiz84/Capstone_Blog_Project',
-  },
-];
-
 export const earlierSites: TextLink[] = [
   { text: { en: 'v3, still online', ro: 'v3, încă online', de: 'v3, noch online' }, url: 'https://v3.the-whiz.dev' },
   { text: { en: 'v3 source', ro: 'codul v3', de: 'v3-Quellcode' }, url: 'https://github.com/the-whiz84/zero-dawn-v3' },
@@ -239,6 +200,36 @@ export const hls: Book = {
   },
 };
 
+export const projects: Project[] = [
+  {
+    name: 'Self-Hosting with Docker Compose labs',
+    description: {
+      en: 'Compose files and scripts for a private home server: Traefik, Tailscale, Restic backups, upgrades and rollbacks.',
+      ro: 'Fișiere Compose și scripturi pentru un server privat acasă: Traefik, Tailscale, backupuri Restic, upgrade și rollback.',
+      de: 'Compose-Dateien und Skripte für einen privaten Heimserver: Traefik, Tailscale, Restic-Backups, Upgrades und Rollbacks.',
+    },
+    url: shdc.labsUrl,
+  },
+  {
+    name: 'Hardening Linux Servers labs',
+    description: {
+      en: 'Scripts and configuration for RHEL and Ubuntu: patching, SSH, firewalls, SELinux and AppArmor, audit logs and incident checks.',
+      ro: 'Scripturi și configurații pentru RHEL și Ubuntu: actualizări de securitate, SSH, firewall, SELinux și AppArmor, loguri de audit și verificări după incidente.',
+      de: 'Skripte und Konfiguration für RHEL und Ubuntu: Patches, SSH, Firewalls, SELinux und AppArmor, Audit-Logs und Prüfungen nach Vorfällen.',
+    },
+    url: hls.labsUrl,
+  },
+  {
+    name: 'the-whiz.dev',
+    description: {
+      en: 'The source of this site, built with Astro, TypeScript and Tailwind CSS in three languages.',
+      ro: 'Codul acestui site, făcut cu Astro, TypeScript și Tailwind CSS, în trei limbi.',
+      de: 'Der Quellcode dieser Website, gebaut mit Astro, TypeScript und Tailwind CSS, in drei Sprachen.',
+    },
+    url: 'https://github.com/the-whiz84/the-whiz.dev',
+  },
+];
+
 /** Lines from the lab repository, copied as they are. Update them with the file. */
 export const restoreDrill = {
   path: '07-backups/restore-drill.sh',
@@ -278,9 +269,9 @@ restic check --read-data-subset=5%`,
 /** Last paragraph of the home page. `{name}` marks where each link goes. */
 export const credentials = {
   text: {
-    en: 'I hold {aws} and {linux}. Every file from the books is public: the {shdc} and the {hls}.',
-    ro: 'Am certificările {aws} și {linux}. Toate fișierele din cărți sunt publice: {shdc} și {hls}.',
-    de: 'Ich habe die Zertifikate {aws} und {linux}. Alle Dateien aus den Büchern sind öffentlich: die {shdc} und die {hls}.',
+    en: 'I hold {aws} and {linux}.',
+    ro: 'Am certificările {aws} și {linux}.',
+    de: 'Ich habe die Zertifikate {aws} und {linux}.',
   } satisfies L10n,
   links: {
     aws: {
@@ -290,14 +281,6 @@ export const credentials = {
     linux: {
       text: same('CompTIA Linux+'),
       url: 'https://www.credly.com/badges/ee106ea6-ba34-440b-9f29-3f2a59239e9d/public_url',
-    },
-    shdc: {
-      text: { en: 'self-hosting labs', ro: 'laboratoarele de self-hosting', de: 'Self-Hosting-Labs' },
-      url: shdc.labsUrl,
-    },
-    hls: {
-      text: { en: 'hardening labs', ro: 'laboratoarele de hardening', de: 'Hardening-Labs' },
-      url: hls.labsUrl,
     },
   } as Record<string, TextLink>,
 };
