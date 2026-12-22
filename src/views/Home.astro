@@ -7,6 +7,7 @@ import {
   career,
   certifications,
   portfolioArchive,
+  personSchema,
   profile,
   publicRepos,
   socials,
@@ -29,6 +30,7 @@ const initialClock = formatBucharestClock(new Date(), locale);
   description={ui.meta.homeDescription[locale]}
   canonicalPath="/"
   locale={locale}
+  schema={personSchema}
 >
   <!-- Hero (full-bleed band, 2-column spec sheet split) -->
   <section class="w-full border-b border-[var(--rule)]">

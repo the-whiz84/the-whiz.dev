@@ -240,6 +240,17 @@ export const certifications: Certification[] = [
   },
 ];
 
+const siteUrl = `https://${profile.domain}`;
+const person = { '@type': 'Person', name: profile.name, url: siteUrl };
+
+export const personSchema = {
+  ...person,
+  alternateName: profile.handle,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: 'Bull Romania' },
+  sameAs: socials.map((social) => social.url),
+};
+
 export const newsletter = {
   provider: 'Buttondown',
   username: 'the-whiz',
@@ -283,6 +294,21 @@ const hls: Book = {
     de: '4. Januar 2027. Kindle Unlimited und Taschenbuch (6×9 Zoll, 328 Seiten)',
   },
 };
+
+const bookSchema = (book: Book, position: number, pages: number) => ({
+  '@type': 'Book',
+  name: book.title,
+  author: person,
+  inLanguage: 'en',
+  numberOfPages: pages,
+  url: `${siteUrl}${book.companion}`,
+  image: `${siteUrl}/covers${book.companion}.webp`,
+  isPartOf: { '@type': 'BookSeries', name: 'Practical Systems Field Guides' },
+  position,
+});
+
+export const shdcSchema = bookSchema(shdc, 1, 249);
+export const hlsSchema = { ...bookSchema(hls, 2, 328), datePublished: '2027-01-04' };
 
 const shdcLink: SpecEntryLink = { href: shdc.companion, text: same('the-whiz.dev/shdc'), suffix: same('.') };
 

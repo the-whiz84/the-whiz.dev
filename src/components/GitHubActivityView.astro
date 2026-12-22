@@ -222,5 +222,6 @@ const bars = weeks.map((w) => {
     }
   }
 
-  customElements.define('weekly-activity', WeeklyActivity);
+  // The server island brings this script a second time, after the fallback has already run it.
+  if (!customElements.get('weekly-activity')) customElements.define('weekly-activity', WeeklyActivity);
 </script>

@@ -13,6 +13,7 @@ interface Props {
   heading: string;
   subtitle: string;
   entries: SpecEntry[];
+  schema?: Record<string, unknown>;
   /** Link above the heading. Defaults to the overview; /shdc points readers to /books instead. */
   back?: { path: RoutePath; label: L10n };
 }
@@ -25,6 +26,7 @@ const {
   heading,
   subtitle,
   entries,
+  schema,
   back = { path: '/', label: ui.nav.back },
 } = Astro.props;
 // Copy may hold `\n` line breaks (one book per line on /now).
@@ -32,7 +34,7 @@ const lines = (text: string) => text.split('\n');
 const proseType = 'font-sans text-[16px] leading-[1.65] sm:text-[17px]';
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={canonicalPath} locale={locale}>
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} locale={locale} schema={schema}>
   <section class="w-full">
     <div class="mx-auto w-full max-w-[1360px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
       <div class="max-w-[860px]">

@@ -13,9 +13,11 @@ interface Props {
   canonicalPath: RoutePath | '/404';
   locale: Locale;
   noindex?: boolean;
+  /** schema.org object for search engines. */
+  schema?: Record<string, unknown> | undefined;
 }
 
-const { title, description, canonicalPath, locale, noindex = false } = Astro.props;
+const { title, description, canonicalPath, locale, noindex = false, schema } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${profile.domain}`;
 const route = canonicalPath === '/404' ? undefined : canonicalPath;
@@ -84,6 +86,15 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {
+      schema && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)]">
     <div class="flex min-h-dvh w-full flex-col bg-[var(--paper)] text-[var(--ink)]">
