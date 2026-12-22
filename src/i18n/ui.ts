@@ -53,6 +53,8 @@ export const ui = {
   home: {
     resume: { en: 'Resume (PDF)', ro: 'CV (PDF)', de: 'Lebenslauf (PDF)' },
     scriptFrom: { en: 'from', ro: 'din', de: 'aus' },
+    /** Follows the live year count: "14 years in IT, since August 2012". */
+    inItSince: { en: 'in IT, since August 2012', ro: 'în IT, din august 2012', de: 'in der IT, seit August 2012' },
     earlierSites: {
       en: 'Earlier versions of this site',
       ro: 'Versiuni anterioare ale site-ului',

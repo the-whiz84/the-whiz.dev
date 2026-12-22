@@ -15,6 +15,7 @@ import {
   shdc,
 } from '../data/site';
 import { localizePath, type Locale } from '../i18n/locales';
+import { formatYearsInIt } from '../lib/experience';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -102,7 +103,11 @@ const credentialParts = credentials.text[locale].split(/\{(\w+)\}/);
 
   <section class="w-full" aria-labelledby="work-heading">
     <div class:list={[band, 'pt-10 sm:pt-12']}>
-      <SectionHeader id="work-heading" title={ui.sections.work[locale]} />
+      <SectionHeader id="work-heading" title={ui.sections.work[locale]}>
+        <p class="m-0 font-mono text-[13px] leading-[1.7] text-[var(--ink-muted)]">
+          <span data-years-in-it class="font-semibold text-[var(--signal-ink)]">{formatYearsInIt(locale)}</span> {t.inItSince[locale]}
+        </p>
+      </SectionHeader>
       <dl class="m-0 border-t border-[var(--rule-strong)]">
         {jobs.map((job) => (
           <div class:list={[row, 'md:grid-cols-[9rem_1fr] lg:grid-cols-[9rem_19rem_1fr]']}>
@@ -144,3 +149,13 @@ const credentialParts = credentials.text[locale].split(/\{(\w+)\}/);
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { DEFAULT_LOCALE, isLocale } from '../i18n/locales';
+  import { formatYearsInIt } from '../lib/experience';
+
+  // The page is static, so recount on load in case the last build is from an earlier year.
+  const lang = document.documentElement.lang;
+  const years = document.querySelector('[data-years-in-it]');
+  if (years) years.textContent = formatYearsInIt(isLocale(lang) ? lang : DEFAULT_LOCALE);
+</script>
