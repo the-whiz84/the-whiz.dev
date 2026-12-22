@@ -76,7 +76,7 @@ export const profile = {
 } as const satisfies Record<string, string | L10n>;
 
 export const navItems: NavItem[] = [
-  { label: { en: 'Overview', ro: 'Prezentare', de: 'Übersicht' }, href: '/' },
+  { label: ui.nav.overview, href: '/' },
   { label: ui.pages.now, href: '/now' },
   { label: ui.pages.books, href: '/books' },
   { label: ui.pages.colophon, href: '/colophon' },
@@ -187,9 +187,6 @@ export const personSchema = {
 };
 
 export const newsletter = {
-  provider: 'Buttondown',
-  username: 'the-whiz',
-  url: 'https://buttondown.com/the-whiz',
   actionUrl: 'https://buttondown.com/api/emails/embed-subscribe/the-whiz',
 } as const;
 
