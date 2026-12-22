@@ -152,7 +152,7 @@ EN = Resume(
     summary=[
         "I keep mission-critical HPC infrastructure reliable for a major German automaker. Since 2022, through Atos, Eviden and now Bull, I have supported the Red Hat Enterprise Linux server fleet behind one of its most critical projects.",
         "Day to day, that means configuration management and automated patching with Puppet, datacenter monitoring and platform migrations. Most recently I migrated servers from RHEL 7.9 to 8.10 and our monitoring from Fujitsu MN4DCM to Icinga, after earlier RHV-Manager to vSphere cluster migrations.",
-        "I got here the long way: more than 15 years in IT, starting as a Level 1 call center agent. Along the way I mentored support engineers as an L2 Technical Mentor, diagnosed hardware and OS issues for Dell and Lenovo customers, and resolved escalated Okta identity tickets across SAML, OIDC, SCIM and MFA.",
+        "I got here the long way: in IT since 2012, starting as a Level 1 call center agent. Along the way I mentored support engineers as an L2 Technical Mentor, diagnosed hardware and OS issues for Dell and Lenovo customers, and resolved escalated Okta identity tickets across SAML, OIDC, SCIM and MFA.",
         "I keep learning and building. I am AWS Certified Solutions Architect – Associate and CompTIA Linux+ certified, I am preparing for AWS Certified DevOps Engineer – Professional, and I write automation in Python and Bash.",
     ],
     linkedin_extra=[
@@ -244,7 +244,7 @@ RO = Resume(
     summary=[
         "Asigur funcționarea fiabilă a infrastructurii HPC critice pentru un mare producător auto german. Din 2022, prin Atos, Eviden și acum Bull, susțin flota de servere Red Hat Enterprise Linux din spatele unuia dintre cele mai critice proiecte ale acestuia.",
         "Concret, asta înseamnă managementul configurației și patching automatizat cu Puppet, monitorizare de datacenter și migrări de platformă. Recent am migrat serverele de la RHEL 7.9 la 8.10 și monitorizarea de la Fujitsu MN4DCM la Icinga, după migrările anterioare de clustere din RHV-Manager în vSphere.",
-        "Am ajuns aici pe drumul lung: peste 15 ani în IT, începând ca agent de call center de nivel 1. Pe parcurs am fost L2 Technical Mentor pentru inginerii de suport, am diagnosticat probleme hardware și de sistem de operare pentru clienți Dell și Lenovo și am rezolvat tichete Okta escaladate, pe SAML, OIDC, SCIM și MFA.",
+        "Am ajuns aici pe drumul lung: în IT din 2012, începând ca agent de call center de nivel 1. Pe parcurs am fost L2 Technical Mentor pentru inginerii de suport, am diagnosticat probleme hardware și de sistem de operare pentru clienți Dell și Lenovo și am rezolvat tichete Okta escaladate, pe SAML, OIDC, SCIM și MFA.",
         "Continui să învăț și să construiesc. Am certificările AWS Certified Solutions Architect – Associate și CompTIA Linux+, mă pregătesc pentru AWS Certified DevOps Engineer – Professional și scriu automatizări în Python și Bash.",
     ],
     linkedin_extra=[
@@ -336,7 +336,7 @@ DE = Resume(
     summary=[
         "Ich sorge für den zuverlässigen Betrieb geschäftskritischer HPC-Infrastruktur eines großen deutschen Automobilherstellers. Seit 2022 – über Atos, Eviden und heute Bull – betreue ich die Red-Hat-Enterprise-Linux-Serverflotte hinter einem seiner kritischsten Projekte.",
         "Im Alltag heißt das: Konfigurationsmanagement und automatisiertes Patching mit Puppet, Rechenzentrums-Monitoring und Plattformmigrationen. Zuletzt habe ich Server von RHEL 7.9 auf 8.10 und das Monitoring von Fujitsu MN4DCM auf Icinga migriert, nach früheren Cluster-Migrationen von RHV-Manager zu vSphere.",
-        "Mein Weg dorthin war lang: über 15 Jahre in der IT, angefangen als First-Level-Agent im Callcenter. Unterwegs habe ich als L2 Technical Mentor Support-Engineers fachlich angeleitet, Hardware- und Betriebssystemprobleme für Dell- und Lenovo-Kunden diagnostiziert und eskalierte Okta-Tickets rund um SAML, OIDC, SCIM und MFA gelöst.",
+        "Mein Weg dorthin war lang: seit 2012 in der IT, angefangen als First-Level-Agent im Callcenter. Unterwegs habe ich als L2 Technical Mentor Support-Engineers fachlich angeleitet, Hardware- und Betriebssystemprobleme für Dell- und Lenovo-Kunden diagnostiziert und eskalierte Okta-Tickets rund um SAML, OIDC, SCIM und MFA gelöst.",
         "Ich lerne und baue weiter. Ich bin als AWS Certified Solutions Architect – Associate und CompTIA Linux+ zertifiziert, bereite mich auf den AWS Certified DevOps Engineer – Professional vor und schreibe Automatisierungen in Python und Bash.",
     ],
     linkedin_extra=[
