@@ -1,5 +1,6 @@
 import { same, type L10n, type RoutePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
+import { largeCover } from '../lib/covers';
 
 // Translations sit next to the English source so an edit to one shows the
 // others. Job titles, product names, and book titles stay in English.
@@ -300,7 +301,7 @@ const bookSchema = (book: Book, position: number, pages: number) => ({
   inLanguage: 'en',
   numberOfPages: pages,
   url: `${siteUrl}${book.companion}`,
-  image: `${siteUrl}/covers${book.companion}.webp`,
+  image: `${siteUrl}${largeCover(book.companion)}`,
   isPartOf: { '@type': 'BookSeries', name: 'Practical Systems Field Guides' },
   position,
 });
