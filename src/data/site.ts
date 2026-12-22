@@ -235,6 +235,8 @@ export const projects: Project[] = [
       ro: 'Scripturi de automatizare, analiză de date cu Pandas și Matplotlib, unelte Selenium și aplicații Flask din cursul 100 Days of Code.',
       de: 'Automatisierungsskripte, Datenanalyse mit Pandas und Matplotlib, Selenium-Tools und Flask-Apps aus dem Kurs 100 Days of Code.',
     },
+    url: 'https://github.com/the-whiz84/Python_Projects',
+  },
 ];
 
 /** Lines from the lab repository, copied as they are. Update them with the file. */
