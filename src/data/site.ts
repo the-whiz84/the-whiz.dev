@@ -348,9 +348,9 @@ export const nowMeta = {
     {
       label: { en: 'Off-Hours', ro: 'Timp liber', de: 'Freizeit' },
       detail: {
-        en: 'I tinker with Linux at home too, and my Zed and Ghostty settings are never quite finished. The rest of the time goes to video games, the kind with a lot to figure out.',
-        ro: 'Și acasă experimentez cu Linux, iar setările mele din Zed și Ghostty nu sunt niciodată chiar gata. Restul timpului se duce pe jocuri video, din cele cu multe de descoperit.',
-        de: 'Auch zu Hause bastle ich an Linux, und meine Einstellungen für Zed und Ghostty sind nie ganz fertig. Die übrige Zeit gehört Videospielen, in denen es viel zu ergründen gibt.',
+        en: "I tinker with Linux VMs and the self-hosted Docker containers on my homelab server, and I write books. I don't have much time for video games anymore, but when I do play, it's RPGs or turn-based strategy.",
+        ro: 'Meșteresc la mașini virtuale Linux și la containerele Docker self-hosted de pe serverul meu de homelab și scriu cărți. Pentru jocuri video nu mai am mult timp, dar când joc, prefer RPG-urile sau strategiile pe ture.',
+        de: 'Ich bastle an Linux-VMs und an den selbst gehosteten Docker-Containern auf meinem Homelab-Server, und ich schreibe Bücher. Für Videospiele bleibt nicht mehr viel Zeit, aber wenn ich spiele, dann am liebsten RPGs oder rundenbasierte Strategie.',
       },
     },
   ] satisfies SpecEntry[],
