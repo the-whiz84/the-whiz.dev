@@ -117,9 +117,9 @@ const ogImageAlt = `${profile.name}. ${profile.lead.en} Beside the text are the 
       if (!connection?.saveData) {
         window.addEventListener('load', () => setTimeout(() => {
           for (const companion of COVERS) {
-            Object.assign(new Image(), { fetchPriority: 'low', src: smallCover(companion) });
-            const { sizes, srcset, src } = largeCover(companion);
-            Object.assign(new Image(), { fetchPriority: 'low', sizes, srcset, src });
+            for (const src of [smallCover(companion), largeCover(companion)]) {
+              Object.assign(new Image(), { fetchPriority: 'low', src });
+            }
           }
         }));
       }
