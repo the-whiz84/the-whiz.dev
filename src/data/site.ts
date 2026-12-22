@@ -109,7 +109,7 @@ export const jobs: Job[] = [
     organization: same('CGS Romania'),
     summary: {
       en: 'I fixed escalated tickets on single sign-on, MFA, SAML, OIDC, SCIM and Okta Access Gateway.',
-      ro: 'Am rezolvat tichete escaladate despre single sign-on, MFA, SAML, OIDC, SCIM și Okta Access Gateway.',
+      ro: 'Am rezolvat tichete escaladate legate de single sign-on, MFA, SAML, OIDC, SCIM și Okta Access Gateway.',
       de: 'Ich habe eskalierte Tickets zu Single Sign-on, MFA, SAML, OIDC, SCIM und Okta Access Gateway gelöst.',
     },
   },
@@ -152,8 +152,8 @@ export const projects: Project[] = [
     name: 'OrganizeIt',
     description: {
       en: 'A to-do app in Flask and PostgreSQL, with user accounts and due dates.',
-      ro: 'O aplicație to-do în Flask și PostgreSQL, cu conturi de utilizator și termene limită.',
-      de: 'Eine To-do-App mit Flask und PostgreSQL, mit Benutzerkonten und Fälligkeitsterminen.',
+      ro: 'O aplicație to-do în Flask și PostgreSQL, cu conturi de utilizator și termene-limită.',
+      de: 'Eine To-do-App auf Basis von Flask und PostgreSQL, mit Benutzerkonten und Fälligkeitsterminen.',
     },
     url: 'https://github.com/the-whiz84/Flask-ToDo-App',
   },
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     description: {
       en: 'A blog in Flask and SQLAlchemy, with registration, login, posts and comments.',
       ro: 'Un blog în Flask și SQLAlchemy, cu înregistrare, autentificare, articole și comentarii.',
-      de: 'Ein Blog mit Flask und SQLAlchemy, mit Registrierung, Login, Beiträgen und Kommentaren.',
+      de: 'Ein Blog auf Basis von Flask und SQLAlchemy, mit Registrierung, Login, Beiträgen und Kommentaren.',
     },
     url: 'https://github.com/the-whiz84/Capstone_Blog_Project',
   },
@@ -271,7 +271,7 @@ test -s "$TARGET/srv/backups/staging/miniflux.pg.dump"`,
 restic check --read-data-subset=5%`,
       note: {
         en: 'Read back 5% of the stored data. That is quick enough to repeat often.',
-        ro: 'Se citesc înapoi 5% din datele stocate. Durează puțin, deci testul se poate repeta des.',
+        ro: 'Se recitesc 5% din datele stocate. Durează puțin, deci testul se poate repeta des.',
         de: '5 % der gespeicherten Daten zurücklesen. Das geht schnell genug, um es oft zu wiederholen.',
       },
     },
@@ -287,7 +287,7 @@ export const credentials = {
   } satisfies L10n,
   links: {
     aws: {
-      text: same('AWS Certified Solutions Architect Associate'),
+      text: same('AWS Certified Solutions Architect – Associate'),
       url: 'https://www.credly.com/badges/c70d8dc4-ebff-4573-b317-cb802b1fbf31/public_url',
     },
     linux: {
@@ -373,7 +373,7 @@ export const colophonEntries: SpecEntry[] = [
     label: { en: 'Home Page', ro: 'Prima pagină', de: 'Startseite' },
     detail: {
       en: 'The two books come first, then live GitHub activity, then a backup script copied as is from the public labs. Work and projects follow as plain lists.',
-      ro: 'Întâi cele două cărți, apoi activitatea GitHub live, apoi un script de backup copiat neschimbat din laboratoarele publice. Urmează experiența și proiectele, ca liste simple.',
+      ro: 'Întâi cele două cărți, apoi activitatea GitHub live, apoi un script de backup preluat ca atare din laboratoarele publice. Urmează experiența și proiectele, ca liste simple.',
       de: 'Zuerst die beiden Bücher, dann die Live-Aktivität auf GitHub, dann ein Backup-Skript, unverändert aus den öffentlichen Labs übernommen. Danach folgen Berufserfahrung und Projekte als einfache Listen.',
     },
   },
@@ -414,7 +414,7 @@ export const colophonEntries: SpecEntry[] = [
     detail: {
       en: 'Deployed on Vercel with Bun, zero heavy client UI runtime, native CSS View Transitions, and cookieless Core Web Vitals via Vercel Speed Insights. Cloudflare sits in front of it and checks for bots.',
       ro: 'Publicat pe Vercel cu Bun, fără runtime UI greu pe client, cu View Transitions CSS native și Core Web Vitals fără cookie-uri prin Vercel Speed Insights. În fața lui, Cloudflare verifică traficul de boți.',
-      de: 'Bereitgestellt auf Vercel mit Bun, ohne schwere Client-UI-Runtime, mit nativen CSS View Transitions und cookielosen Core Web Vitals über Vercel Speed Insights. Davor prüft Cloudflare auf Bots.',
+      de: 'Bereitgestellt auf Vercel mit Bun, ohne schwere Client-UI-Runtime, mit nativen CSS View Transitions und cookielosen Core Web Vitals über Vercel Speed Insights. Cloudflare ist vorgeschaltet und prüft auf Bots.',
     },
   },
 ];
@@ -622,7 +622,7 @@ export const privacyEntries: SpecEntry[] = [
     label: { en: 'Bot Check', ro: 'Verificare anti-bot', de: 'Bot-Prüfung' },
     detail: {
       en: 'Cloudflare, which sits in front of this site, checks whether a visitor is a person or a bot. For that it runs a small script and sets a cookie named cf_clearance, which holds the result and lasts up to a year. It may also set __cf_bm, which expires after 30 minutes without activity.',
-      ro: 'Cloudflare, prin care trece traficul acestui site, verifică dacă vizitatorul este o persoană sau un bot. Pentru asta rulează un script mic și setează un cookie numit cf_clearance, care păstrează rezultatul cel mult un an. Poate seta și __cf_bm, care expiră după 30 de minute fără activitate.',
+      ro: 'Cloudflare, prin care trece traficul acestui site, verifică dacă vizitatorul este o persoană sau un bot. Pentru asta rulează un script mic și setează un cookie numit cf_clearance, care păstrează rezultatul cel mult un an. Poate seta și __cf_bm, care expiră după 30 de minute de inactivitate.',
       de: 'Cloudflare ist dieser Website vorgeschaltet und prüft, ob ein Besuch von einem Menschen oder einem Bot stammt. Dafür führt Cloudflare ein kleines Skript aus und setzt ein Cookie namens cf_clearance, das das Ergebnis bis zu einem Jahr speichert. Zusätzlich kann __cf_bm gesetzt werden, das nach 30 Minuten ohne Aktivität abläuft.',
     },
   },

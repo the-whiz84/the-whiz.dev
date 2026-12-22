@@ -28,6 +28,8 @@ const alternates = LOCALES.map((l) => ({ hreflang: l, href: pageUrl(l) }));
 // The 404 page has no translated twin, so switch languages via the overview.
 const switcherPath: RoutePath = route ?? '/';
 const ogImageUrl = `${siteOrigin}/og-card.png`;
+// The card is one English image for every locale.
+const ogImageAlt = `${profile.name}. ${profile.lead.en} Beside the text are the covers of both books.`;
 ---
 
 <!doctype html>
@@ -79,7 +81,7 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name} — ${profile.role}`} />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />

@@ -159,7 +159,7 @@ export const ui = {
     },
     privacyDescription: {
       en: 'Privacy policy for the-whiz.dev: no advertising cookies or personal tracking, a Cloudflare bot check, and cookieless performance data from Vercel Speed Insights.',
-      ro: 'Politica de confidențialitate pentru the-whiz.dev: fără cookie-uri publicitare sau urmărire personală, cu verificare anti-bot Cloudflare și date de performanță Vercel Speed Insights fără cookie-uri.',
+      ro: 'Politica de confidențialitate pentru the-whiz.dev: fără cookie-uri publicitare sau urmărire personală, cu verificare anti-bot Cloudflare și date de performanță fără cookie-uri prin Vercel Speed Insights.',
       de: 'Datenschutzerklärung für the-whiz.dev: keine Werbe-Cookies, kein personenbezogenes Tracking, eine Bot-Prüfung durch Cloudflare und cookielose Leistungsdaten über Vercel Speed Insights.',
     },
     privacySubtitle: {
