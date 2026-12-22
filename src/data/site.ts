@@ -228,6 +228,13 @@ export const projects: Project[] = [
     },
     url: 'https://github.com/the-whiz84/the-whiz.dev',
   },
+  {
+    name: 'Python Projects (100 Days)',
+    description: {
+      en: 'Automation scripts, data analysis with Pandas and Matplotlib, Selenium tools and Flask apps from the 100 Days of Code course.',
+      ro: 'Scripturi de automatizare, analiză de date cu Pandas și Matplotlib, unelte Selenium și aplicații Flask din cursul 100 Days of Code.',
+      de: 'Automatisierungsskripte, Datenanalyse mit Pandas und Matplotlib, Selenium-Tools und Flask-Apps aus dem Kurs 100 Days of Code.',
+    },
 ];
 
 /** Lines from the lab repository, copied as they are. Update them with the file. */
