@@ -110,6 +110,22 @@ const ogImageAlt = `${profile.name}. ${profile.lead.en} Beside the text are the 
     <SpeedInsights />
 
     <script>
+      import { COVERS, largeCover, smallCover } from '../lib/covers';
+
+      // Fetch the covers other pages show, so they don't pop in after a click.
+      const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+      if (!connection?.saveData) {
+        window.addEventListener('load', () => setTimeout(() => {
+          for (const companion of COVERS) {
+            Object.assign(new Image(), { fetchPriority: 'low', src: smallCover(companion) });
+            const { sizes, srcset, src } = largeCover(companion);
+            Object.assign(new Image(), { fetchPriority: 'low', sizes, srcset, src });
+          }
+        }));
+      }
+    </script>
+
+    <script>
       const THEME_KEY = 'tw-theme';
       const root = document.documentElement;
       const mq = window.matchMedia('(prefers-color-scheme: dark)');

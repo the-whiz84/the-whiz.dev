@@ -4,6 +4,7 @@ import CommandBlock from './CommandBlock.astro';
 import type { SpecEntry } from '../data/site';
 import { localizeHref, localizePath, type L10n, type Locale, type RoutePath } from '../i18n/locales';
 import { ui } from '../i18n/ui';
+import { smallCover } from '../lib/covers';
 
 interface Props {
   title: string;
@@ -64,7 +65,8 @@ const proseType = 'font-sans text-[16px] leading-[1.65] sm:text-[17px]';
                 ]}>
                   {book && (
                     <img
-                      src={`/covers${book.companion}.webp`}
+                      src={smallCover(book.companion)}
+                      decoding="sync"
                       alt=""
                       width="320"
                       height="512"
